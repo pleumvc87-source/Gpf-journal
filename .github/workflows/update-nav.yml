@@ -1,0 +1,36 @@
+name: Update GPF NAV
+
+on:
+  schedule:
+    # รันจันทร์-ศุกร์ เวลา 19:00 น. และ 21:00 น. (เวลาไทย = UTC+7)
+    - cron: '0 12,14 * * 1-5'
+  workflow_dispatch: # ให้กดสั่งรันเองได้จากหน้า GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-nav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install cheerio
+        run: npm install --no-save cheerio
+
+      - name: Fetch GPF NAV
+        run: node scripts/fetch-nav.mjs
+
+      - name: Commit & Push updated NAV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/nav-latest.json data/nav-history.json
+          git diff --staged --quiet || git commit -m "chore: update GPF NAV $(date +'%Y-%m-%d')"
+          git push
