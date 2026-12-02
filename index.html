@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html lang="th" class="light">
+<html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#059669" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GPF Journal" />
   <title>GPF Journal — สมุดบันทึกพอร์ต กบข.</title>
 
-  <!-- Google Fonts: Prompt (Thai) & Inter (Numbers/Latin) -->
+  <!-- Inline SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 48V26m0 0c0-8 7-13 15-13 0 8-5 13-15 13zm0 4c0-7-6-12-14-12 0 7 5 12 14 12z' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23059669'/%3E%3Cpath d='M90 136V72m0 0c0-22 20-36 42-36 0 22-14 36-42 36zm0 12c0-20-18-34-40-34 0 20 14 34 40 34z' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Prompt & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,20 +28,6 @@
           fontFamily: {
             sans: ['Prompt', 'Inter', 'sans-serif'],
             num: ['Inter', 'Prompt', 'sans-serif'],
-          },
-          colors: {
-            emerald: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              300: '#6ee7b7',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
           },
         },
       },
@@ -56,7 +47,6 @@
       font-family: 'Inter', 'Prompt', sans-serif;
       font-variant-numeric: tabular-nums;
     }
-    /* Custom Range Slider */
     input[type='range'] {
       -webkit-appearance: none;
       appearance: none;
@@ -74,12 +64,17 @@
       width: 18px;
       height: 18px;
       border-radius: 9999px;
-      background: #059669;
+      background: #10b981;
       cursor: pointer;
       border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
-    /* Smooth scrollbar */
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .pt-safe {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -88,238 +83,248 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #475569;
       border-radius: 9999px;
-    }
-    .dark ::-webkit-scrollbar-thumb {
-      background: #334155;
-    }
-    .pb-safe {
-      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-  <!-- App Shell -->
   <div class="flex min-h-screen">
-
-    <!-- Desktop Sidebar -->
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30">
-      <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-200 dark:border-slate-800">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 px-5 h-16 border-b border-slate-200 dark:border-slate-800">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm shrink-0">
           <i data-lucide="sprout" class="w-5 h-5"></i>
         </div>
-        <div>
-          <h1 class="font-bold text-base leading-tight tracking-tight">GPF Journal</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">สมุดบันทึกพอร์ต กบข.</p>
+        <div class="min-w-0">
+          <h1 class="font-bold text-base leading-tight tracking-tight truncate">GPF Journal</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">สมุดบันทึกพอร์ต กบข.</p>
         </div>
       </div>
 
-      <nav class="flex-1 px-3 py-4 space-y-1" id="desktop-nav">
-        <!-- Populated by JS -->
-      </nav>
+      <!-- Navigation Links -->
+      <nav class="flex-1 px-3 py-4 space-y-1" id="desktop-nav"></nav>
 
+      <!-- Sidebar Footer: Live NAV Status & Theme -->
       <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
-          <span class="text-slate-500 dark:text-slate-400">อัปเดต NAV ล่าสุด</span>
-          <span class="font-medium num text-emerald-600 dark:text-emerald-400" id="sidebar-nav-date">-</span>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 dark:text-slate-400">NAV ล่าสุด</span>
+            <span class="font-semibold num text-emerald-600 dark:text-emerald-400" id="sidebar-nav-date">-</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="sidebar-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span>รอซิงค์</span>
+            </span>
+            <button onclick="manualSyncFeed()" title="ซิงค์ราคา NAV ล่าสุด" class="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="sidebar-sync-icon"></i>
+            </button>
+          </div>
         </div>
+
         <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <span class="flex items-center gap-2.5">
             <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-            <span id="theme-label-desktop">โหมดกลางคืน</span>
+            <span id="theme-label-desktop">โหมดกลางวัน</span>
           </span>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700" id="theme-badge-desktop">Light</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 font-medium" id="theme-badge-desktop">Dark</span>
         </button>
       </div>
     </aside>
 
-    <!-- Main Content Area -->
+    <!-- ==================== MAIN CONTENT SHELL ==================== -->
     <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
 
       <!-- Mobile Top Header -->
-      <header class="lg:hidden sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 h-14 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm">
-            <i data-lucide="sprout" class="w-4 h-4"></i>
+      <header class="lg:hidden sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 pt-safe">
+        <div class="px-4 h-14 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-sm">
+              <i data-lucide="sprout" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h1 class="font-bold text-sm leading-tight">GPF Journal</h1>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 num" id="mobile-nav-date">NAV: -</p>
+            </div>
           </div>
-          <div>
-            <h1 class="font-bold text-sm leading-tight">GPF Journal</h1>
-            <p class="text-[10px] text-slate-500 dark:text-slate-400">สมุดบันทึกพอร์ต กบข.</p>
+          <div class="flex items-center gap-1.5">
+            <button onclick="manualSyncFeed()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-medium inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="mobile-sync-icon"></i>
+              <span>ซิงค์ NAV</span>
+            </button>
+            <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="สลับธีม">
+              <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+              <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+            </button>
           </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openNavUpdateModal()" class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-1">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>NAV</span>
-          </button>
-          <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="สลับธีม">
-            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
-          </button>
         </div>
       </header>
 
       <!-- Demo Mode Banner -->
-      <div id="demo-banner" class="hidden bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/60 px-4 py-2.5">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+      <div id="demo-banner" class="hidden bg-amber-500/10 border-b border-amber-500/30 px-4 py-2.5">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm">
           <div class="flex items-center gap-2 text-amber-800 dark:text-amber-200">
-            <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400"></i>
-            <span><strong>กำลังแสดงข้อมูลตัวอย่าง</strong> — ลองกดดูกราฟและฟีเจอร์ต่างๆ ได้เลย หรือเริ่มบันทึกพอร์ตจริงของคุณ</span>
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-amber-500"></i>
+            <span>กำลังแสดงข้อมูลตัวอย่าง — ลองกดดูกราฟและฟีเจอร์ต่างๆ ได้เลย หรือเริ่มบันทึกพอร์ตจริงของคุณ</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="promptStartFresh()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-xs transition shadow-sm">
+            <button onclick="promptStartFresh()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs transition shadow-sm">
               เริ่มบันทึกพอร์ตจริงของคุณ
             </button>
-            <button onclick="dismissDemoBanner()" class="p-1.5 rounded-lg text-amber-700 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/50" title="ซ่อนแถบนี้ชั่วคราว">
+            <button onclick="dismissDemoBanner()" class="p-1.5 rounded-lg text-amber-700 dark:text-amber-300 hover:bg-amber-500/20" aria-label="ปิดแถบแจ้งเตือน">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Page Content Container -->
+      <!-- Main Views Container -->
       <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 lg:pb-10">
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="tab-dashboard" class="tab-section space-y-6">
-          <!-- Hero Summary Card -->
-          <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-5 sm:p-7 shadow-lg relative overflow-hidden">
-            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
-            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <div class="flex items-center gap-2 text-emerald-300 text-xs sm:text-sm font-medium mb-1">
-                  <i data-lucide="wallet" class="w-4 h-4"></i>
-                  <span>มูลค่าพอร์ต กบข. ปัจจุบัน</span>
-                </div>
-                <div class="flex flex-wrap items-baseline gap-3">
-                  <h2 class="text-3xl sm:text-4xl font-bold num tracking-tight" id="dash-total-value">฿0.00</h2>
-                  <span id="dash-return-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-sm font-semibold num bg-emerald-500/20 text-emerald-300">
-                    +฿0.00 (+0.00%)
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1.5">คำนวณจากจำนวนหน่วยลงทุน × ราคา NAV ล่าสุด ณ วันที่ <span class="num text-slate-300" id="dash-nav-date">-</span></p>
-              </div>
-
-              <!-- Quick Actions -->
-              <div class="flex flex-wrap gap-2">
-                <button onclick="openContributionModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-sm">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                  <span>บันทึกนำส่งรายเดือน</span>
-                </button>
-                <button onclick="openSyncModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm transition backdrop-blur-sm">
-                  <i data-lucide="smartphone" class="w-4 h-4"></i>
-                  <span>อัปเดตจาก My GPF</span>
-                </button>
-                <button onclick="openNavUpdateModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm transition backdrop-blur-sm">
-                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                  <span>อัปเดต NAV</span>
-                </button>
-              </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ภาพรวมพอร์ต กบข.</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คำนวณมูลค่าจากจำนวนหน่วย × ราคา NAV ณ วันที่ <span class="num font-medium text-emerald-600 dark:text-emerald-400" id="dash-nav-date">-</span></p>
             </div>
-
-            <!-- 3-Column Sub-metrics -->
-            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/10">
-              <div class="bg-white/5 rounded-xl p-3.5">
-                <p class="text-xs text-slate-400">เงินนำส่งสะสมรวม (เงินต้น)</p>
-                <p class="text-lg sm:text-xl font-semibold num mt-0.5" id="dash-total-principal">฿0.00</p>
-              </div>
-              <div class="bg-white/5 rounded-xl p-3.5">
-                <p class="text-xs text-slate-400">เงินสะสมของคุณ (สมาชิก)</p>
-                <p class="text-lg sm:text-xl font-semibold num mt-0.5 text-emerald-300" id="dash-member-principal">฿0.00</p>
-              </div>
-              <div class="bg-white/5 rounded-xl p-3.5">
-                <p class="text-xs text-slate-400">เงินสมทบ / ชดเชยจากรัฐ</p>
-                <p class="text-lg sm:text-xl font-semibold num mt-0.5 text-sky-300" id="dash-gov-principal">฿0.00</p>
-              </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="goToJournalMode('sync')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition shadow-sm">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>อัปเดตจาก My GPF</span>
+              </button>
+              <button onclick="goToJournalMode('dca')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i>
+                <span>บันทึกนำส่งรายเดือน</span>
+              </button>
             </div>
           </div>
 
-          <!-- Empty State (Shown when no holdings) -->
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- KPI 1: Total Value -->
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-5 shadow-md">
+              <div class="flex items-center justify-between text-emerald-100 text-xs font-medium">
+                <span>มูลค่าพอร์ตปัจจุบัน</span>
+                <i data-lucide="wallet" class="w-4 h-4 opacity-80"></i>
+              </div>
+              <p class="text-2xl sm:text-3xl font-bold num mt-2 tracking-tight" id="kpi-total-value">฿0.00</p>
+              <p class="text-[11px] text-emerald-100/80 mt-1.5" id="kpi-total-plans">ถือครอง 0 แผนการลงทุน</p>
+            </div>
+
+            <!-- KPI 2: Net Profit / Loss -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>กำไร / ขาดทุนสุทธิ</span>
+                <i data-lucide="trending-up" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <p class="text-2xl font-bold num mt-2 tracking-tight" id="kpi-gain-baht">฿0.00</p>
+              <div class="mt-1.5">
+                <span id="kpi-gain-pct" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold num bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">+0.00%</span>
+              </div>
+            </div>
+
+            <!-- KPI 3: Principal Breakdown -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>เงินต้นสะสมรวม</span>
+                <i data-lucide="piggy-bank" class="w-4 h-4 text-sky-500"></i>
+              </div>
+              <p class="text-2xl font-bold num mt-2 tracking-tight" id="kpi-principal-total">฿0.00</p>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 gap-2">
+                <span>สะสม <strong class="num text-slate-700 dark:text-slate-200" id="kpi-principal-personal">฿0</strong></span>
+                <span>รัฐ <strong class="num text-sky-600 dark:text-sky-400" id="kpi-principal-gov">฿0</strong></span>
+              </div>
+            </div>
+
+            <!-- KPI 4: Top Holding -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>แผนหลักที่ถือครอง</span>
+                <i data-lucide="pie-chart" class="w-4 h-4 text-violet-500"></i>
+              </div>
+              <p class="text-base sm:text-lg font-bold mt-2 truncate" id="kpi-top-plan-name">-</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 num mt-1.5" id="kpi-top-plan-sub">สัดส่วน 0.0% ของพอร์ต</p>
+            </div>
+          </div>
+
+          <!-- Empty State -->
           <div id="dash-empty-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 p-8 sm:p-12 text-center">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4">
               <i data-lucide="book-open" class="w-7 h-7"></i>
             </div>
-            <h3 class="text-lg font-semibold">ยังไม่มีข้อมูลพอร์ต กบข. ในสมุดบันทึก</h3>
+            <h3 class="text-lg font-semibold">ยังไม่มีข้อมูลพอร์ต กบข.</h3>
             <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1.5">
-              เริ่มต้นง่ายๆ ด้วยการกรอกจำนวนหน่วยลงทุนและเงินต้นปัจจุบันจากแอป My GPF หรือบันทึกเงินนำส่งรายเดือนได้เลย
+              เริ่มต้นง่ายๆ ด้วยการกรอกจำนวนหน่วยลงทุนและเงินต้นสะสมปัจจุบันจากแอป My GPF เพื่อคำนวณพอร์ตจริงของคุณ
             </p>
             <div class="flex flex-wrap justify-center gap-3 mt-6">
-              <button onclick="openSyncModal()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm transition shadow-sm inline-flex items-center gap-2">
+              <button onclick="goToJournalMode('sync')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm transition shadow-sm inline-flex items-center gap-2">
                 <i data-lucide="smartphone" class="w-4 h-4"></i>
-                <span>กรอกยอดปัจจุบันจาก My GPF</span>
+                <span>ตั้งต้นยอดจาก My GPF</span>
               </button>
-              <button onclick="openContributionModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-sm transition inline-flex items-center gap-2">
+              <button onclick="goToJournalMode('dca')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-sm transition inline-flex items-center gap-2">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>บันทึกเงินนำส่งรายเดือน</span>
+                <span>บันทึกนำส่งรายเดือน</span>
               </button>
             </div>
           </div>
 
-          <!-- Dashboard Charts & Holdings (Hidden when empty) -->
+          <!-- Dashboard Charts & Holdings -->
           <div id="dash-content" class="space-y-6">
-            <!-- Growth Chart Card -->
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div>
-                  <h3 class="font-semibold text-base">การเติบโตของพอร์ตเทียบกับเงินนำส่งสะสม</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบมูลค่าพอร์ตจริงกับเงินต้นรายเดือน</p>
-                </div>
-                <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 self-start" id="chart-timeframe-pills">
-                  <button onclick="setChartTimeframe('6m')" data-tf="6m" class="tf-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">6 เดือน</button>
-                  <button onclick="setChartTimeframe('1y')" data-tf="1y" class="tf-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">1 ปี</button>
-                  <button onclick="setChartTimeframe('all')" data-tf="all" class="tf-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">ทั้งหมด</button>
-                </div>
-              </div>
-              <div class="h-64 sm:h-72 w-full relative">
-                <canvas id="growthChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Allocation & Holdings Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <!-- Allocation Doughnut -->
-              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col">
-                <h3 class="font-semibold text-base mb-1">สัดส่วนแผนการลงทุน</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">รองรับแผนเดี่ยวและแผนจัดสัดส่วนเอง (DIY)</p>
-                <div class="h-52 w-full relative flex items-center justify-center">
-                  <canvas id="allocationChart"></canvas>
-                </div>
-                <div id="allocation-legend" class="mt-4 space-y-2 text-xs">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-
-              <!-- Holdings List -->
+              <!-- Growth Line Chart -->
               <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
                   <div>
-                    <h3 class="font-semibold text-base">รายละเอียดแผนที่ถือครอง</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">จำนวนหน่วย มูลค่าปัจจุบัน และกำไร/ขาดทุนแยกตามแผน</p>
+                    <h3 class="font-semibold text-base">การเติบโตของพอร์ตเทียบกับเงินต้นสะสม</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบมูลค่าพอร์ตจริงกับยอดเงินนำส่งสะสมย้อนหลัง</p>
                   </div>
-                  <button onclick="openSwitchModal()" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
-                    <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
-                    <span>สับเปลี่ยนแผน</span>
-                  </button>
                 </div>
-                <div class="overflow-x-auto -mx-5 px-5">
-                  <table class="w-full text-left border-collapse min-w-[540px]">
-                    <thead>
-                      <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        <th class="pb-2.5 font-medium">แผนการลงทุน</th>
-                        <th class="pb-2.5 font-medium text-right">จำนวนหน่วย</th>
-                        <th class="pb-2.5 font-medium text-right">NAV ล่าสุด</th>
-                        <th class="pb-2.5 font-medium text-right">มูลค่าปัจจุบัน</th>
-                        <th class="pb-2.5 font-medium text-right">กำไร/ขาดทุน</th>
-                      </tr>
-                    </thead>
-                    <tbody id="holdings-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
-                      <!-- Populated by JS -->
-                    </tbody>
-                  </table>
+                <div class="h-64 sm:h-72 w-full relative">
+                  <canvas id="growthChart"></canvas>
                 </div>
+              </div>
+
+              <!-- Asset Allocation Doughnut -->
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col">
+                <h3 class="font-semibold text-base mb-1">สัดส่วนแผนที่ถือครอง</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">รองรับแผนเดี่ยวและแผนผสมเอง (DIY)</p>
+                <div class="h-48 w-full relative flex items-center justify-center">
+                  <canvas id="allocationChart"></canvas>
+                </div>
+                <div id="allocation-legend" class="mt-4 space-y-2 text-xs max-h-32 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+
+            <!-- Holdings Table -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-semibold text-base">รายละเอียดหน่วยลงทุนที่ถือครอง</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">แสดงจำนวนหน่วย 4 ทศนิยม ราคา NAV ล่าสุด และสัดส่วนพอร์ต</p>
+                </div>
+                <button onclick="goToJournalMode('switch')" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+                  <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+                  <span>สับเปลี่ยนแผน</span>
+                </button>
+              </div>
+              <div class="overflow-x-auto -mx-5 px-5">
+                <table class="w-full text-left border-collapse min-w-[560px]">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <th class="pb-2.5 font-medium">แผนการลงทุน</th>
+                      <th class="pb-2.5 font-medium text-right">จำนวนหน่วยลงทุน</th>
+                      <th class="pb-2.5 font-medium text-right">NAV ล่าสุด</th>
+                      <th class="pb-2.5 font-medium text-right">มูลค่าปัจจุบัน</th>
+                      <th class="pb-2.5 font-medium text-right">สัดส่วน</th>
+                    </tr>
+                  </thead>
+                  <tbody id="holdings-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm"></tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -327,55 +332,189 @@
 
         <!-- ==================== TAB 2: JOURNAL & TRANSACTIONS ==================== -->
         <section id="tab-journal" class="tab-section hidden space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-xl font-bold">บันทึกและประวัติรายการ</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">บันทึกเงินนำส่งรายเดือน อัปเดตยอดจาก My GPF และประวัติการสับเปลี่ยนแผน</p>
-            </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">บันทึกและประวัติรายการ</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ตั้งต้นยอดจาก My GPF บันทึกเงินนำส่งรายเดือน หรือบันทึกการสับเปลี่ยนแผน</p>
           </div>
 
-          <!-- 3 Mode Action Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <button onclick="openContributionModal()" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition shadow-sm group">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-                <i data-lucide="coins" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-semibold text-sm">บันทึกเงินนำส่งรายเดือน</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ใส่เงินสะสม + สมทบ/ชดเชย คำนวณหน่วยอัตโนมัติตามสัดส่วนแผน</p>
+          <!-- Segmented Control -->
+          <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <button onclick="setJournalMode('sync')" id="jmode-btn-sync" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">
+              อัปเดตจาก My GPF
             </button>
-
-            <button onclick="openSyncModal()" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 dark:hover:border-sky-500 transition shadow-sm group">
-              <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-                <i data-lucide="smartphone" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-semibold text-sm">อัปเดตยอดจาก My GPF</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">กรอกจำนวนหน่วยและเงินต้นปัจจุบันตรงจากแอปเพื่อซิงก์พอร์ตทันที</p>
+            <button onclick="setJournalMode('dca')" id="jmode-btn-dca" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">
+              นำส่งรายเดือน (DCA)
             </button>
-
-            <button onclick="openSwitchModal()" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 dark:hover:border-violet-500 transition shadow-sm group">
-              <div class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-                <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-semibold text-sm">บันทึกการสับเปลี่ยนแผน</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ย้ายหน่วยลงทุนระหว่างแผน หรือปรับสมดุลพอร์ต (Rebalance)</p>
+            <button onclick="setJournalMode('switch')" id="jmode-btn-switch" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">
+              สับเปลี่ยนแผน
             </button>
           </div>
 
-          <!-- Filter & History List -->
+          <!-- MODE 1: SYNC FROM MY GPF -->
+          <div id="jpanel-sync" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-semibold text-base mb-1">ตั้งต้น / อัปเดตยอดตรงจากแอป My GPF</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">กรอกยอดเงินต้นสะสมและจำนวนหน่วยปัจจุบันของแผนที่ถืออยู่เพื่อซิงก์พอร์ตให้ตรงกับแอป My GPF 100%</p>
+            <form onsubmit="submitSyncForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่อัปเดต</label>
+                  <input type="date" id="sync-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสะสมของคุณรวม (บาท)</label>
+                  <input type="number" id="sync-personal" min="0" step="0.01" required placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสมทบ/ชดเชย/ประเดิม (บาท)</label>
+                  <input type="number" id="sync-gov" min="0" step="0.01" required placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                </div>
+              </div>
+
+              <!-- Dynamic Multi-Plan Units -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-medium text-slate-600 dark:text-slate-400">จำนวนหน่วยลงทุนที่ถือครอง (เพิ่มได้หลายแผน DIY)</label>
+                  <button type="button" onclick="addSyncPlanRow()" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>เพิ่มแผน</span>
+                  </button>
+                </div>
+                <div id="sync-plan-rows" class="space-y-2"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">หมายเหตุ (ไม่บังคับ)</label>
+                <input type="text" id="sync-note" placeholder="เช่น ตั้งต้นยอดจากแอป My GPF ณ สิ้นเดือน" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-sm">
+                  บันทึกและซิงก์พอร์ตทันที
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- MODE 2: MONTHLY DCA -->
+          <div id="jpanel-dca" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-semibold text-base mb-1">บันทึกเงินนำส่งรายเดือน (Monthly DCA)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ระบบจะคำนวณจำนวนหน่วยลงทุนที่ซื้อได้จากราคา NAV ล่าสุดและบวกเพิ่มเข้าพอร์ตอัตโนมัติ</p>
+            <form onsubmit="submitDcaForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่นำส่ง</label>
+                  <input type="date" id="dca-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสะสมของคุณ (บาท)</label>
+                  <input type="number" id="dca-personal" min="0" step="0.01" required placeholder="4,200" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสมทบ/ชดเชยรัฐ (บาท)</label>
+                  <input type="number" id="dca-gov" min="0" step="0.01" required placeholder="1,800" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                </div>
+              </div>
+
+              <!-- Allocation Type -->
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-xs font-medium text-slate-600 dark:text-slate-400">สัดส่วนการจัดสรรเข้าแผน</label>
+                  <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+                    <button type="button" onclick="setDcaAllocType('single')" id="dca-type-single" class="px-2.5 py-1 rounded-md font-medium transition">แผนเดียว 100%</button>
+                    <button type="button" onclick="setDcaAllocType('split')" id="dca-type-split" class="px-2.5 py-1 rounded-md font-medium transition">แบ่งหลายแผน (%)</button>
+                  </div>
+                </div>
+
+                <!-- Single Plan Select -->
+                <div id="dca-single-box">
+                  <select id="dca-single-plan" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+                </div>
+
+                <!-- Split Plan Rows -->
+                <div id="dca-split-box" class="hidden space-y-2">
+                  <div id="dca-split-rows" class="space-y-2"></div>
+                  <div class="flex items-center justify-between text-xs pt-1">
+                    <button type="button" onclick="addDcaSplitRow()" class="text-emerald-600 dark:text-emerald-400 font-medium hover:underline inline-flex items-center gap-1">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      <span>เพิ่มแผน</span>
+                    </button>
+                    <span class="num">รวมสัดส่วน: <strong id="dca-split-sum" class="text-emerald-500">100%</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">หมายเหตุ (ไม่บังคับ)</label>
+                <input type="text" id="dca-note" placeholder="เช่น นำส่งประจำเดือน ธ.ค. 69" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-sm">
+                  บันทึกเงินนำส่งรายเดือน
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- MODE 3: SWITCH / REBALANCE -->
+          <div id="jpanel-switch" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-semibold text-base mb-1">บันทึกการสับเปลี่ยนแผน (Switch / Rebalance)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ย้ายหน่วยลงทุนจากแผนที่ถืออยู่ไปยังแผนปลายทางโดยคำนวณตามราคา NAV ล่าสุด</p>
+            <form onsubmit="submitSwitchForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่สับเปลี่ยน</label>
+                  <input type="date" id="switch-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ย้ายออกจากแผน (ต้นทาง)</label>
+                  <select id="switch-from" onchange="updateSwitchInfo()" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ย้ายเข้าสู่แผน (ปลายทาง)</label>
+                  <select id="switch-to" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300" id="switch-holding-info">
+                เลือกแผนต้นทางเพื่อดูจำนวนหน่วยคงเหลือ
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">รูปแบบการย้าย</label>
+                  <select id="switch-mode" onchange="updateSwitchModeUI()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    <option value="pct">ระบุเป็นเปอร์เซ็นต์ (%)</option>
+                    <option value="units">ระบุจำนวนหน่วยลงทุน</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1" id="switch-val-label">สัดส่วนที่ต้องการย้าย (%)</label>
+                  <div class="flex gap-2">
+                    <input type="number" id="switch-val" min="0.0001" step="0.0001" required placeholder="100" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                    <button type="button" onclick="setSwitchQuickPct(50)" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700">50%</button>
+                    <button type="button" onclick="setSwitchQuickPct(100)" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700">100%</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">หมายเหตุ (ไม่บังคับ)</label>
+                <input type="text" id="switch-note" placeholder="เช่น ปรับสัดส่วนพอร์ตประจำไตรมาส" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition shadow-sm">
+                  ยืนยันการสับเปลี่ยนแผน
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Transaction History -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <h3 class="font-semibold text-base">ประวัติการทำรายการ</h3>
-              <div class="flex flex-wrap gap-1.5" id="tx-filter-pills">
-                <button onclick="setTxFilter('all')" data-filter="all" class="tx-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">ทั้งหมด</button>
-                <button onclick="setTxFilter('contribution')" data-filter="contribution" class="tx-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">นำส่งรายเดือน</button>
-                <button onclick="setTxFilter('switch')" data-filter="switch" class="tx-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">สับเปลี่ยนแผน</button>
-                <button onclick="setTxFilter('sync')" data-filter="sync" class="tx-pill px-3 py-1.5 rounded-lg text-xs font-medium transition">อัปเดตยอด</button>
-              </div>
-            </div>
-
-            <div id="tx-list" class="divide-y divide-slate-100 dark:divide-slate-800">
-              <!-- Populated by JS -->
-            </div>
+            <h3 class="font-semibold text-base mb-4">ประวัติการทำรายการทั้งหมด</h3>
+            <div id="tx-list" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
           </div>
         </section>
 
@@ -383,38 +522,56 @@
         <section id="tab-nav" class="tab-section hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-bold">ราคา NAV & เปรียบเทียบแผน กบข.</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คลิกที่หัวตารางเพื่อจัดอันดับแผนตามผลตอบแทนหรือระดับความเสี่ยง (ข้อมูล ณ <span class="num font-medium" id="nav-tab-date">-</span>)</p>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ราคา NAV & 14 แผนการลงทุน กบข.</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                ข้อมูล ณ วันที่ <span class="num font-semibold text-emerald-600 dark:text-emerald-400" id="nav-tab-date">-</span>
+                <span class="mx-1.5">•</span>
+                <span id="nav-tab-status">พร้อมใช้งาน</span>
+              </p>
             </div>
-            <button onclick="openNavUpdateModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm transition shadow-sm">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-              <span>อัปเดตราคา NAV</span>
+            <button onclick="manualSyncFeed()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm transition shadow-sm">
+              <i data-lucide="refresh-cw" class="w-4 h-4" id="nav-tab-sync-icon"></i>
+              <span>ซิงค์ราคาล่าสุดจากฟีด</span>
             </button>
           </div>
 
-          <!-- Search & Table Card -->
+          <!-- Search & Sortable Table -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-            <div class="relative max-w-sm">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="nav-search-input" oninput="renderNavTable()" placeholder="ค้นหาชื่อแผน กบข. ..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="relative flex-1 max-w-sm">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="nav-search" oninput="renderNavTable()" placeholder="ค้นหาชื่อแผน กบข. ..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <button onclick="togglePasteBox()" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto">
+                <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                <span>วางข้อความจากเว็บ gpf.or.th เพื่ออัปเดตหลายแผน</span>
+              </button>
+            </div>
+
+            <!-- Expandable Smart Paste Tool -->
+            <div id="nav-paste-box" class="hidden p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                คัดลอกตารางราคา NAV จากหน้าเว็บ <strong>gpf.or.th</strong> แล้ววางลงด้านล่าง ระบบจะจับคู่ชื่อแผนทั้ง 14 แผนกับตัวเลขทศนิยม 4 ตำแหน่งให้อัตโนมัติ
+              </p>
+              <textarea id="nav-paste-text" rows="5" placeholder="ตัวอย่าง:&#10;แผนหุ้นต่างประเทศ 27.8420&#10;แผนทองคำ 22.9150&#10;แผนลงทุนพื้นฐานทั่วไป 28.4520" class="w-full p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="togglePasteBox()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-medium">ปิด</button>
+                <button type="button" onclick="parsePastedNav()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">วิเคราะห์และอัปเดตราคา</button>
+              </div>
             </div>
 
             <div class="overflow-x-auto -mx-5 px-5">
-              <table class="w-full text-left border-collapse min-w-[680px]">
+              <table class="w-full text-left border-collapse min-w-[640px]">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 select-none">
-                    <th class="pb-3 font-medium cursor-pointer hover:text-emerald-600" onclick="sortNavTable('name')">ชื่อแผนการลงทุน <span class="sort-ind" data-col="name"></span></th>
-                    <th class="pb-3 font-medium text-center cursor-pointer hover:text-emerald-600" onclick="sortNavTable('risk')">ความเสี่ยง <span class="sort-ind" data-col="risk"></span></th>
-                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-600" onclick="sortNavTable('nav')">ราคา NAV <span class="sort-ind" data-col="nav"></span></th>
-                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-600" onclick="sortNavTable('chg1d')">1 วัน <span class="sort-ind" data-col="chg1d"></span></th>
-                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-600" onclick="sortNavTable('chg1m')">1 เดือน <span class="sort-ind" data-col="chg1m"></span></th>
-                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-600" onclick="sortNavTable('ytd')">YTD <span class="sort-ind" data-col="ytd"></span></th>
-                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-600" onclick="sortNavTable('chg1y')">1 ปี <span class="sort-ind" data-col="chg1y"></span></th>
+                    <th class="pb-3 font-medium cursor-pointer hover:text-emerald-500" onclick="sortNav('name')">ชื่อแผนการลงทุน <span class="nav-sort-ind" data-col="name"></span></th>
+                    <th class="pb-3 font-medium cursor-pointer hover:text-emerald-500" onclick="sortNav('riskLevel')">ระดับความเสี่ยง <span class="nav-sort-ind" data-col="riskLevel"></span></th>
+                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-500" onclick="sortNav('nav')">NAV ล่าสุด <span class="nav-sort-ind" data-col="nav"></span></th>
+                    <th class="pb-3 font-medium text-right cursor-pointer hover:text-emerald-500" onclick="sortNav('chg1d')">% วันนี้ <span class="nav-sort-ind" data-col="chg1d"></span></th>
+                    <th class="pb-3 font-medium text-right">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody id="nav-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
-                  <!-- Populated by JS -->
-                </tbody>
+                <tbody id="nav-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm"></tbody>
               </table>
             </div>
           </div>
@@ -423,113 +580,92 @@
         <!-- ==================== TAB 4: RETIREMENT SIMULATOR ==================== -->
         <section id="tab-retirement" class="tab-section hidden space-y-6">
           <div>
-            <h2 class="text-xl font-bold">จำลองเงินก้อน กบข. ตอนเกษียณ</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ออกแบบเฉพาะสำหรับข้าราชการไทย คำนวณผลประโยชน์ทบต้นจากเงินสะสมและเงินสมทบ/ชดเชยจากรัฐ</p>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">จำลองเงินก้อน กบข. ตอนเกษียณ</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">วางแผนการออมเพิ่มและผลตอบแทนทบต้นสำหรับข้าราชการไทย</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Inputs Panel -->
+            <!-- Inputs -->
             <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">อายุปัจจุบัน (ปี)</label>
-                  <input type="number" id="ret-age" min="18" max="59" oninput="updateRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
+                  <input type="number" id="ret-age" min="18" max="59" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">อายุเกษียณ (ปี)</label>
-                  <input type="number" id="ret-target-age" min="40" max="70" oninput="updateRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
+                  <input type="number" id="ret-target-age" min="40" max="70" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
                 </div>
               </div>
 
-              <!-- Current GPF Balance -->
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-xs font-medium text-slate-600 dark:text-slate-400">เงิน กบข. ปัจจุบัน (บาท)</label>
-                  <label class="inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 cursor-pointer">
-                    <input type="checkbox" id="ret-link-port" onchange="updateRetirement()" class="rounded text-emerald-600 focus:ring-emerald-500" />
-                    <span>ดึงจากพอร์ตจริง</span>
-                  </label>
+                  <label class="text-xs font-medium text-slate-600 dark:text-slate-400">มูลค่าพอร์ต กบข. ปัจจุบัน (บาท)</label>
+                  <button type="button" onclick="pullLivePortToRetirement()" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline">ดึงยอดจากหน้าภาพรวม</button>
                 </div>
-                <input type="number" id="ret-current-port" min="0" step="10000" oninput="updateRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium disabled:opacity-60" />
+                <input type="number" id="ret-current-port" min="0" step="10000" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินเดือนปัจจุบัน (บาท)</label>
-                  <input type="number" id="ret-salary" min="5000" step="500" oninput="updateRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
+                  <input type="number" id="ret-salary" min="5000" step="500" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินเดือนขึ้นเฉลี่ย (%/ปี)</label>
-                  <input type="number" id="ret-salary-growth" min="0" max="15" step="0.5" oninput="updateRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินเดือนขึ้นต่อปี (%)</label>
+                  <input type="number" id="ret-salary-growth" min="0" max="15" step="0.5" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium" />
                 </div>
               </div>
 
-              <!-- Member Contribution Rate Slider -->
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="font-medium text-slate-600 dark:text-slate-400">อัตราเงินสะสมของคุณ (รวมออมเพิ่ม)</span>
-                  <span class="font-bold num text-emerald-600 dark:text-emerald-400"><span id="ret-member-rate-lbl">15</span>%</span>
+                  <span class="text-slate-600 dark:text-slate-400">เงินสะสม กบข. ของคุณ (3–30%)</span>
+                  <span class="font-bold num text-emerald-500"><span id="ret-member-lbl">15</span>%</span>
                 </div>
-                <input type="range" id="ret-member-rate" min="3" max="30" step="1" oninput="updateRetirement()" class="w-full" />
-                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5 num">
-                  <span>3% (ขั้นต่ำ)</span>
-                  <span>15%</span>
-                  <span>30% (สูงสุด)</span>
-                </div>
+                <input type="range" id="ret-member-rate" min="3" max="30" step="1" oninput="calcRetirement()" class="w-full" />
               </div>
 
-              <!-- Gov Contribution Rate -->
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="font-medium text-slate-600 dark:text-slate-400">อัตราสมทบ + ชดเชยจากรัฐ</span>
-                  <span class="font-bold num text-sky-600 dark:text-sky-400"><span id="ret-gov-rate-lbl">5</span>%</span>
+                  <span class="text-slate-600 dark:text-slate-400">เงินสมทบ + ชดเชยจากรัฐ</span>
+                  <span class="font-bold num text-sky-500"><span id="ret-gov-lbl">5</span>%</span>
                 </div>
-                <input type="range" id="ret-gov-rate" min="3" max="5" step="1" oninput="updateRetirement()" class="w-full" />
-                <p class="text-[10px] text-slate-400 mt-0.5">ปกติรัฐสมทบ 3% + เงินชดเชย 2% = 5%</p>
+                <input type="range" id="ret-gov-rate" min="3" max="5" step="1" oninput="calcRetirement()" class="w-full" />
               </div>
 
-              <!-- Expected Return -->
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="font-medium text-slate-600 dark:text-slate-400">ผลตอบแทนคาดหวังต่อปี</span>
-                  <span class="font-bold num text-emerald-600 dark:text-emerald-400"><span id="ret-return-lbl">7.0</span>%</span>
+                  <span class="text-slate-600 dark:text-slate-400">ผลตอบแทนคาดหวังต่อปี</span>
+                  <span class="font-bold num text-emerald-500"><span id="ret-return-lbl">7.0</span>%</span>
                 </div>
-                <input type="range" id="ret-return" min="1" max="12" step="0.5" oninput="updateRetirement()" class="w-full" />
-                <div class="flex flex-wrap gap-1.5 mt-2">
-                  <button onclick="setRetPreset(3)" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition">อนุรักษ์นิยม 3%</button>
-                  <button onclick="setRetPreset(5.5)" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition">ปานกลาง 5.5%</button>
-                  <button onclick="setRetPreset(8)" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition">เชิงรุก/หุ้น ตปท. 8%</button>
-                </div>
+                <input type="range" id="ret-return" min="1" max="12" step="0.5" oninput="calcRetirement()" class="w-full" />
               </div>
             </div>
 
-            <!-- Results & Chart Panel -->
+            <!-- Output & Chart -->
             <div class="lg:col-span-7 space-y-5">
-              <!-- Highlight Output Card -->
               <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-5 sm:p-6 shadow-md">
                 <p class="text-xs sm:text-sm text-emerald-100">ประมาณการเงินก้อน กบข. ณ อายุ <span id="ret-out-age" class="font-bold num">60</span> ปี (อีก <span id="ret-out-years" class="font-bold num">30</span> ปี)</p>
                 <h3 class="text-3xl sm:text-4xl font-bold num mt-1 tracking-tight" id="ret-out-total">฿0</h3>
-
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5 pt-4 border-t border-white/15">
                   <div>
-                    <p class="text-[11px] text-emerald-100">เงินต้น + นำส่งทั้งหมด</p>
+                    <p class="text-[11px] text-emerald-100">เงินต้น + นำส่งรวม</p>
                     <p class="text-base sm:text-lg font-semibold num" id="ret-out-principal">฿0</p>
                   </div>
                   <div>
-                    <p class="text-[11px] text-emerald-100">ผลประโยชน์ดอกเบี้ยทบต้น</p>
-                    <p class="text-base sm:text-lg font-semibold num text-amber-200" id="ret-out-gains">฿0</p>
+                    <p class="text-[11px] text-emerald-100">ผลตอบแทนจากการลงทุน</p>
+                    <p class="text-base sm:text-lg font-semibold num text-amber-200" id="ret-out-gain">฿0</p>
                   </div>
                   <div class="col-span-2 sm:col-span-1">
-                    <p class="text-[11px] text-emerald-100">ใช้จ่ายหลังเกษียณ (กฎ 4%)</p>
+                    <p class="text-[11px] text-emerald-100">ถอนใช้ได้ (กฎ 4%)</p>
                     <p class="text-base sm:text-lg font-semibold num" id="ret-out-monthly">฿0 / เดือน</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Stacked Projection Chart -->
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                <h3 class="font-semibold text-base mb-1">กราฟจำลองการเติบโตของเงิน กบข. รายปี</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">แสดงสัดส่วนเงินต้นสะสมเทียบกับพลังของดอกเบี้ยทบต้น</p>
+                <h3 class="font-semibold text-base mb-1">กราฟจำลองการเติบโตของเงิน กบข.</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">เปรียบเทียบเงินต้นสะสมกับผลตอบแทนทบต้นรายปี</p>
                 <div class="h-64 sm:h-72 w-full relative">
                   <canvas id="retirementChart"></canvas>
                 </div>
@@ -541,25 +677,24 @@
         <!-- ==================== TAB 5: SETTINGS & BACKUP ==================== -->
         <section id="tab-settings" class="tab-section hidden space-y-6">
           <div>
-            <h2 class="text-xl font-bold">ตั้งค่า & สำรองข้อมูล</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ข้อมูลทั้งหมดถูกเก็บไว้ในเครื่องของคุณอย่างปลอดภัย (LocalStorage) ไม่มีการส่งออกไปยังเซิร์ฟเวอร์ภายนอก</p>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ตั้งค่า & สำรองข้อมูล</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ข้อมูลพอร์ตของคุณถูกเก็บไว้ในเครื่องอย่างปลอดภัย (LocalStorage) ไม่มีการส่งออกไปยังเซิร์ฟเวอร์ภายนอก</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Backup & Restore -->
+            <!-- Card 1: Backup & Restore -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
                   <i data-lucide="hard-drive-download" class="w-5 h-5"></i>
                 </div>
                 <div>
                   <h3 class="font-semibold text-base">สำรองและกู้คืนข้อมูล</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">ส่งออกไฟล์เก็บไว้ หรือย้ายข้อมูลไปเปิดบนอุปกรณ์อื่น</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ส่งออกไฟล์เก็บไว้ หรือย้ายไปเปิดบนอุปกรณ์อื่น</p>
                 </div>
               </div>
-
               <div class="flex flex-wrap gap-2.5">
-                <button onclick="exportJSON()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
+                <button onclick="exportJSON()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition">
                   <i data-lucide="file-json" class="w-4 h-4"></i>
                   <span>Export JSON (เต็มระบบ)</span>
                 </button>
@@ -568,59 +703,67 @@
                   <span>Export CSV (ประวัติ)</span>
                 </button>
               </div>
-
               <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-2">นำเข้าข้อมูลจากไฟล์สำรอง (.json)</label>
-                <input type="file" id="import-json-input" accept=".json" onchange="importJSON(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-emerald-50 file:text-emerald-700 dark:file:bg-emerald-900/40 dark:file:text-emerald-300 hover:file:bg-emerald-100 cursor-pointer" />
+                <input type="file" accept=".json" onchange="importJSON(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-emerald-500/15 file:text-emerald-600 dark:file:text-emerald-400 hover:file:bg-emerald-500/25 cursor-pointer" />
               </div>
             </div>
 
-            <!-- Custom NAV JSON Feed -->
+            <!-- Card 2: Automated NAV Feed -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
                   <i data-lucide="rss" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h3 class="font-semibold text-base">เชื่อมต่อฟีดราคา NAV อัตโนมัติ (ขั้นสูง)</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">ใส่ URL ของไฟล์ JSON จาก GitHub Actions / Cloudflare Worker</p>
+                  <h3 class="font-semibold text-base">เชื่อมต่อฟีดราคา NAV อัตโนมัติ</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ดึงราคาจาก GitHub Actions (`./data/nav-latest.json`)</p>
                 </div>
               </div>
 
               <div class="flex gap-2">
-                <input type="url" id="nav-feed-url" placeholder="https://example.com/gpf-nav.json" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <button onclick="fetchNavFeed()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition shrink-0">
-                  ทดสอบดึงข้อมูล
+                <input type="text" id="settings-feed-url" placeholder="./data/nav-latest.json" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button onclick="saveAndTestFeed()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition shrink-0">
+                  ทดสอบดึงข้อมูล & บันทึก
                 </button>
               </div>
 
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-[11px] font-mono text-slate-600 dark:text-slate-300 overflow-x-auto">
-                <p class="font-sans text-slate-500 dark:text-slate-400 mb-1">รูปแบบ JSON ที่รองรับ:</p>
-                <code>{ "updatedAt": "2026-11-30", "plans": { "foreign_equity": 25.4821, "gold": 21.8540 } }</code>
+              <label class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="settings-auto-fetch" onchange="toggleAutoFetch()" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4" />
+                <span>ดึงราคาล่าสุดอัตโนมัติเมื่อเปิดแอป</span>
+              </label>
+
+              <div id="settings-feed-result" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300">
+                สถานะ: รอการตรวจสอบ
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 overflow-x-auto">
+                <p class="font-sans text-slate-500 mb-1">รองรับทั้งรูปแบบ Array (fetch-nav.mjs) และ Object:</p>
+                <code>{ "navDate": "2026-12-01", "plans": [ { "id": "global-equity", "nav": 27.8420 } ] }</code>
               </div>
             </div>
 
-            <!-- PWA Install Guide -->
+            <!-- Card 3: PWA Install Guide -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0">
                   <i data-lucide="smartphone" class="w-5 h-5"></i>
                 </div>
                 <div>
                   <h3 class="font-semibold text-base">ติดตั้งลงหน้าจอมือถือเหมือนแอป</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">เปิดใช้งานเต็มจอได้สะดวกทุกวัน</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">เปิดใช้งานเต็มจอไม่มีแถบ URL</p>
                 </div>
               </div>
               <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
-                <li><strong>iPhone (Safari):</strong> กดปุ่ม <em>แชร์ (Share)</em> ด้านล่าง แล้วเลือก <em>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</em></li>
-                <li><strong>Android (Chrome):</strong> กดปุ่มเมนู <em>จุด 3 จุด</em> มุมขวาบน แล้วเลือก <em>"เพิ่มลงในหน้าจอหลัก" (Install App)</em></li>
+                <li><strong>iPhone (Safari):</strong> กดปุ่ม <em>แชร์ (Share)</em> ด้านล่าง → เลือก <em>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</em> → กด <em>เพิ่ม</em></li>
+                <li><strong>Android (Chrome):</strong> กดปุ่มเมนู <em>จุด 3 จุด</em> มุมขวาบน → เลือก <em>"เพิ่มลงในหน้าจอหลัก" (Install App)</em></li>
               </ul>
             </div>
 
-            <!-- Danger Zone / Reset -->
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 p-5 shadow-sm space-y-4">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <!-- Card 4: Reset / Demo -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-rose-500/30 p-5 shadow-sm space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
                   <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
                 </div>
                 <div>
@@ -632,307 +775,151 @@
                 <button onclick="promptResetDemo()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium transition">
                   โหลดข้อมูลตัวอย่างอีกครั้ง
                 </button>
-                <button onclick="promptStartFresh()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
+                <button onclick="promptStartFresh()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-medium transition">
                   ล้างข้อมูลทั้งหมด (เริ่มใหม่)
                 </button>
               </div>
             </div>
           </div>
         </section>
-
       </main>
     </div>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-30 pb-safe">
-      <div class="grid grid-cols-5 h-16" id="mobile-nav">
-        <!-- Populated by JS -->
-      </div>
+      <div class="grid grid-cols-5 h-16" id="mobile-nav"></div>
     </nav>
   </div>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Modal Backdrop -->
-  <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeAllModals()">
-
-    <!-- 1. Monthly Contribution Modal -->
-    <div id="modal-contribution" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-lg">บันทึกเงินนำส่งรายเดือน</h3>
-        <button onclick="closeAllModals()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <form onsubmit="submitContribution(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่นำส่ง</label>
-          <input type="date" id="contrib-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสะสมของคุณ (บาท)</label>
-            <input type="number" id="contrib-member" min="0" step="0.01" required placeholder="3,500" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสมทบ/ชดเชยรัฐ (บาท)</label>
-            <input type="number" id="contrib-gov" min="0" step="0.01" required placeholder="1,500" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">จัดสรรเข้าแผนการลงทุน</label>
-          <select id="contrib-plan" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
-            <!-- Populated by JS -->
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">บันทึกเพิ่มเติม (ไม่บังคับ)</label>
-          <input type="text" id="contrib-note" placeholder="เช่น นำส่งประจำเดือน พ.ย. 69" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm">บันทึกรายการ</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- 2. Sync from My GPF Modal -->
-    <div id="modal-sync" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 class="font-bold text-lg">อัปเดตยอดตรงจากแอป My GPF</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">กรอกจำนวนหน่วยปัจจุบันและเงินต้นสะสมเพื่อซิงก์พอร์ตให้ตรง 100%</p>
-        </div>
-        <button onclick="closeAllModals()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <form onsubmit="submitSync(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่อัปเดต</label>
-            <input type="date" id="sync-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เงินสะสมรวม (บาท)</label>
-            <input type="number" id="sync-member" min="0" step="0.01" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">สมทบ+ชดเชยรัฐ (บาท)</label>
-            <input type="number" id="sync-gov" min="0" step="0.01" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-2">จำนวนหน่วยลงทุนที่ถือครอง (ใส่ 0 หากไม่ได้ถือแผนนั้น)</label>
-          <div id="sync-plans-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">หมายเหตุ</label>
-          <input type="text" id="sync-note" placeholder="เช่น ซิงก์ยอดจากแอป My GPF สิ้นเดือน" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium shadow-sm">บันทึกและซิงก์พอร์ต</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- 3. Switch / Rebalance Modal -->
-    <div id="modal-switch" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-lg">บันทึกการสับเปลี่ยนแผน</h3>
-        <button onclick="closeAllModals()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <form onsubmit="submitSwitch(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่ทำรายการ</label>
-          <input type="date" id="switch-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ย้ายออกจากแผน (ต้นทาง)</label>
-          <select id="switch-from" onchange="updateSwitchHint()" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
-          <p class="text-[11px] text-slate-500 mt-1" id="switch-from-hint">-</p>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ย้ายเข้าสู่แผน (ปลายทาง)</label>
-          <select id="switch-to" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">จำนวนเงินที่ต้องการสับเปลี่ยน (บาท)</label>
-          <div class="flex gap-2">
-            <input type="number" id="switch-amount" min="1" step="0.01" required class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
-            <button type="button" onclick="fillSwitchAll()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700">ทั้งหมด</button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เหตุผล / บันทึกช่วยจำ</label>
-          <input type="text" id="switch-note" placeholder="เช่น ปรับพอร์ตเพิ่มสัดส่วนหุ้นต่างประเทศ" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium shadow-sm">ยืนยันสับเปลี่ยนแผน</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- 4. Update NAV Modal (Manual + Smart Paste) -->
-    <div id="modal-nav" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-lg">อัปเดตราคา NAV</h3>
-        <button onclick="closeAllModals()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-
-      <!-- Mode Tabs -->
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
-        <button type="button" onclick="switchNavModalTab('manual')" id="nav-tab-btn-manual" class="py-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-900 shadow-xs">แก้ไขรายแผน</button>
-        <button type="button" onclick="switchNavModalTab('paste')" id="nav-tab-btn-paste" class="py-2 rounded-lg text-xs font-semibold transition text-slate-500">วางข้อความจาก gpf.or.th</button>
-      </div>
-
-      <!-- Manual Tab -->
-      <form id="nav-panel-manual" onsubmit="submitManualNav(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">วันที่ประกาศ NAV</label>
-          <input type="date" id="nav-manual-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div id="nav-manual-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-          <!-- Populated by JS -->
-        </div>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm">บันทึกราคา NAV</button>
-        </div>
-      </form>
-
-      <!-- Smart Paste Tab -->
-      <div id="nav-panel-paste" class="hidden space-y-4">
-        <p class="text-xs text-slate-500 dark:text-slate-400">
-          คัดลอกตารางราคา NAV จากหน้าเว็บ <strong>gpf.or.th</strong> แล้ววางลงในช่องด้านล่าง ระบบจะจับคู่ชื่อแผนและตัวเลข NAV ให้โดยอัตโนมัติ
-        </p>
-        <textarea id="nav-paste-input" rows="7" placeholder="ตัวอย่าง:&#10;แผนหุ้นต่างประเทศ 25.8412&#10;แผนทองคำ 22.1050&#10;แผนหลัก 29.2100" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-        <div class="flex gap-2.5">
-          <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-          <button type="button" onclick="parseAndApplyNav()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm">วิเคราะห์และอัปเดต</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Generic Confirm Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <!-- Confirm Modal -->
     <div id="modal-confirm" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
       <h3 class="font-bold text-lg" id="confirm-title">ยืนยันการทำรายการ</h3>
       <p class="text-sm text-slate-600 dark:text-slate-400 mt-2" id="confirm-message"></p>
       <div class="flex gap-2.5 mt-5">
-        <button onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
-        <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium shadow-sm">ยืนยัน</button>
+        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
+        <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">ยืนยัน</button>
       </div>
+    </div>
+
+    <!-- Single Plan NAV Edit Modal -->
+    <div id="modal-edit-nav" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <h3 class="font-bold text-lg mb-1">แก้ไขราคา NAV</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" id="edit-nav-plan-name">-</p>
+      <form onsubmit="submitSingleNavEdit(event)" class="space-y-4">
+        <input type="hidden" id="edit-nav-plan-id" />
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ราคา NAV ใหม่ (ทศนิยม 4 ตำแหน่ง)</label>
+          <input type="number" id="edit-nav-value" min="0.0001" step="0.0001" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-semibold" />
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-medium">ยกเลิก</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">บันทึก</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    // =========================================================================
-    // 1. CONSTANTS & DEFAULT DEMO DATA
-    // =========================================================================
-    const STORAGE_KEY = 'gpf_journal_app_v1';
+    const STORAGE_KEY = 'gpf_journal_v2';
 
+    // Exact 14 GPF Plans matching fetch-nav.mjs
     const DEFAULT_PLANS = [
-      { id: 'foreign_equity', name: 'แผนหุ้นต่างประเทศ', short: 'หุ้น ตปท.', risk: 6, nav: 25.4821, chg1d: 0.42, chg1m: 3.15, ytd: 16.84, chg1y: 21.40, color: '#059669' },
-      { id: 'gold', name: 'แผนทองคำ', short: 'ทองคำ', risk: 8, nav: 21.8540, chg1d: 0.65, chg1m: 4.20, ytd: 24.10, chg1y: 28.50, color: '#f59e0b' },
-      { id: 'high_equity', name: 'แผนผสมหุ้นทวี', short: 'ผสมหุ้นทวี', risk: 5, nav: 18.9215, chg1d: 0.18, chg1m: 1.45, ytd: 8.20, chg1y: 10.15, color: '#10b981' },
-      { id: 'thai_equity', name: 'แผนหุ้นไทย', short: 'หุ้นไทย', risk: 6, nav: 14.3210, chg1d: -0.25, chg1m: -1.10, ytd: -2.40, chg1y: 1.80, color: '#6366f1' },
-      { id: 'main', name: 'แผนหลัก', short: 'แผนหลัก', risk: 4, nav: 29.1045, chg1d: 0.08, chg1m: 0.65, ytd: 4.12, chg1y: 5.25, color: '#0ea5e9' },
-      { id: 'life_path', name: 'แผนสมดุลตามอายุ', short: 'สมดุลตามอายุ', risk: 5, nav: 22.4180, chg1d: 0.15, chg1m: 1.20, ytd: 7.45, chg1y: 9.60, color: '#14b8a6' },
-      { id: 'foreign_fixed', name: 'แผนตราสารหนี้ต่างประเทศ', short: 'ตราสารหนี้ ตปท.', risk: 4, nav: 15.6320, chg1d: 0.05, chg1m: 0.48, ytd: 3.85, chg1y: 4.90, color: '#3b82f6' },
-      { id: 'fixed_income', name: 'แผนตราสารหนี้', short: 'ตราสารหนี้', risk: 4, nav: 16.4150, chg1d: 0.02, chg1m: 0.22, ytd: 2.15, chg1y: 2.60, color: '#64748b' },
-      { id: 'thai_reit', name: 'แผนอสังหาริมทรัพย์ไทย', short: 'อสังหาฯ ไทย', risk: 7, nav: 11.8420, chg1d: -0.10, chg1m: 0.85, ytd: 3.10, chg1y: 4.20, color: '#8b5cf6' },
-      { id: 'money_market', name: 'แผนตลาดเงิน', short: 'ตลาดเงิน', risk: 1, nav: 13.1250, chg1d: 0.01, chg1m: 0.18, ytd: 1.95, chg1y: 2.15, color: '#94a3b8' },
+      { id: 'main', name: 'แผนลงทุนพื้นฐานทั่วไป', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 28.4520, chg1d: null, color: '#0ea5e9' },
+      { id: 'growth-20', name: 'แผนเชิงรุก 20', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 11.2450, chg1d: null, color: '#06b6d4' },
+      { id: 'equity-plus', name: 'แผนเชิงรุก 35', risk: 'ความเสี่ยงปานกลาง-สูง', riskLevel: 5, nav: 12.6810, chg1d: null, color: '#14b8a6' },
+      { id: 'growth-65', name: 'แผนเชิงรุก 65', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 13.8920, chg1d: null, color: '#10b981' },
+      { id: 'target-date', name: 'แผนเชิงรุก 75', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 14.3210, chg1d: null, color: '#22c55e' },
+      { id: 'thai-equity', name: 'แผนหุ้นไทย', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 21.1450, chg1d: null, color: '#6366f1' },
+      { id: 'global-equity', name: 'แผนหุ้นต่างประเทศ', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 27.8420, chg1d: null, color: '#059669' },
+      { id: 'gold', name: 'แผนทองคำ', risk: 'ความเสี่ยงสูงมาก', riskLevel: 8, nav: 22.9150, chg1d: null, color: '#f59e0b' },
+      { id: 'bond', name: 'แผนตราสารหนี้', risk: 'ความเสี่ยงต่ำ-ปานกลาง', riskLevel: 3, nav: 19.6540, chg1d: null, color: '#3b82f6' },
+      { id: 'global-bond', name: 'แผนตราสารหนี้ต่างประเทศ', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 12.1040, chg1d: null, color: '#8b5cf6' },
+      { id: 'money-market', name: 'แผนเงินฝากและตราสารหนี้ระยะสั้น', risk: 'ความเสี่ยงต่ำ', riskLevel: 1, nav: 14.8720, chg1d: null, color: '#94a3b8' },
+      { id: 'thai-reit', name: 'แผนกองทุนอสังหาริมทรัพย์ไทย', risk: 'ความเสี่ยงสูง', riskLevel: 7, nav: 10.4280, chg1d: null, color: '#ec4899' },
+      { id: 'vayupak', name: 'แผนกองทุนรวมวายุภักษ์', risk: 'ความเสี่ยงปานกลาง-สูง', riskLevel: 5, nav: 11.0530, chg1d: null, color: '#f97316' },
+      { id: 'shariah', name: 'แผนการลงทุนตามหลักชะรีอะฮ์', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 16.2190, chg1d: null, color: '#84cc16' },
     ];
 
+    const LEGACY_ID_MAP = {
+      foreign_equity: 'global-equity',
+      thai_equity: 'thai-equity',
+      money_market: 'money-market',
+      thai_reit: 'thai-reit',
+      fixed_income: 'bond',
+      foreign_fixed: 'global-bond',
+      high_equity: 'equity-plus',
+      life_path: 'target-date',
+    };
+
     function getTodayISO() {
-      const d = new Date();
-      return d.toISOString().split('T')[0];
+      return new Date().toISOString().split('T')[0];
     }
 
     function createDemoState() {
-      const plans = JSON.parse(JSON.stringify(DEFAULT_PLANS));
       return {
         isDemo: true,
         demoBannerDismissed: false,
-        theme: 'light',
-        navUpdatedAt: '2026-11-30',
-        navFeedUrl: '',
-        plans,
+        theme: 'dark',
+        navFeedUrl: './data/nav-latest.json',
+        autoFetchNav: true,
+        navDate: getTodayISO(),
+        navSyncStatus: 'demo',
+        plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
         holdings: {
-          foreign_equity: { units: 11250.4520, cost: 235000 },
-          foreign_fixed: { units: 4820.1200, cost: 70000 },
-          gold: { units: 2650.8000, cost: 45000 },
+          'global-equity': 10250.4520,
+          'gold': 2480.2500,
+          'bond': 4150.0000,
         },
-        principal: {
-          member: 245000,
-          gov: 105000,
-        },
+        principal: { personal: 252000, gov: 108000 },
         snapshots: [
-          { date: '2025-12-31', value: 308500, principal: 284000 },
-          { date: '2026-01-31', value: 318200, principal: 290000 },
-          { date: '2026-02-28', value: 326400, principal: 296000 },
-          { date: '2026-03-31', value: 334900, principal: 302000 },
-          { date: '2026-04-30', value: 342100, principal: 308000 },
-          { date: '2026-05-31', value: 355800, principal: 314000 },
-          { date: '2026-06-30', value: 364200, principal: 320000 },
-          { date: '2026-07-31', value: 376500, principal: 326000 },
-          { date: '2026-08-31', value: 382900, principal: 332000 },
-          { date: '2026-09-30', value: 396400, principal: 338000 },
-          { date: '2026-10-31', value: 408900, principal: 344000 },
-          { date: '2026-11-30', value: 419963, principal: 350000 },
+          { date: '2026-06-30', value: 368500, principal: 324000 },
+          { date: '2026-07-31', value: 379200, principal: 330000 },
+          { date: '2026-08-31', value: 388400, principal: 336000 },
+          { date: '2026-09-30', value: 401200, principal: 342000 },
+          { date: '2026-10-31', value: 414800, principal: 348000 },
+          { date: '2026-11-30', value: 423791, principal: 360000 },
         ],
         transactions: [
           {
             id: 'tx_demo_1',
             date: '2026-11-28',
-            type: 'contribution',
-            memberAmt: 4200,
-            govAmt: 1800,
-            totalAmt: 6000,
-            details: 'จัดสรรตามสัดส่วน DIY (หุ้น ตปท. / ตราสารหนี้ ตปท. / ทองคำ)',
-            note: 'นำส่งประจำเดือน พ.ย. 69 (ออมเพิ่ม 15%)',
+            type: 'dca',
+            personal: 4200,
+            gov: 1800,
+            totalValue: 6000,
+            summary: 'นำส่งรายเดือน: แผนหุ้นต่างประเทศ (70%), แผนทองคำ (30%)',
+            note: 'นำส่งประจำเดือน พ.ย. 69',
           },
           {
             id: 'tx_demo_2',
-            date: '2026-10-28',
-            type: 'contribution',
-            memberAmt: 4200,
-            govAmt: 1800,
-            totalAmt: 6000,
-            details: 'จัดสรรตามสัดส่วน DIY (หุ้น ตปท. / ตราสารหนี้ ตปท. / ทองคำ)',
-            note: 'นำส่งประจำเดือน ต.ค. 69',
+            date: '2026-10-15',
+            type: 'switch',
+            totalValue: 45000,
+            summary: 'สับเปลี่ยนแผน: แผนตราสารหนี้ → แผนทองคำ',
+            note: 'ปรับสัดส่วนเพิ่มทองคำกระจายความเสี่ยง',
           },
           {
             id: 'tx_demo_3',
-            date: '2026-09-15',
-            type: 'switch',
-            fromPlanId: 'main',
-            toPlanId: 'gold',
-            totalAmt: 45000,
-            details: 'แผนหลัก → แผนทองคำ',
-            note: 'ปรับพอร์ตกระจายความเสี่ยงเพิ่มทองคำ 15%',
-          },
-          {
-            id: 'tx_demo_4',
-            date: '2026-08-31',
+            date: '2026-09-30',
             type: 'sync',
-            totalAmt: 382900,
-            details: 'ซิงก์จำนวนหน่วยจากแอป My GPF',
-            note: 'ตรวจสอบยอดครึ่งปีหลังตรงกับระบบ กบข.',
+            personal: 243600,
+            gov: 104400,
+            totalValue: 401200,
+            summary: 'ซิงก์ยอดปัจจุบันจากแอป My GPF (3 แผน)',
+            note: 'ตั้งต้นยอดพอร์ต กบข.',
           },
         ],
         retirement: {
-          currentAge: 30,
+          age: 30,
           retireAge: 60,
-          useLinkedPort: true,
-          customPort: 350000,
-          salary: 26500,
+          currentPort: 423791,
+          salary: 28000,
           salaryGrowth: 4,
           memberRate: 15,
           govRate: 5,
@@ -942,22 +929,24 @@
     }
 
     function createEmptyState() {
+      const preservedPlans = state ? JSON.parse(JSON.stringify(state.plans)) : JSON.parse(JSON.stringify(DEFAULT_PLANS));
       return {
         isDemo: false,
         demoBannerDismissed: true,
-        theme: state ? state.theme : 'light',
-        navUpdatedAt: getTodayISO(),
-        navFeedUrl: state ? state.navFeedUrl : '',
-        plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
+        theme: state ? state.theme : 'dark',
+        navFeedUrl: state ? state.navFeedUrl : './data/nav-latest.json',
+        autoFetchNav: state ? state.autoFetchNav : true,
+        navDate: state ? state.navDate : getTodayISO(),
+        navSyncStatus: state ? state.navSyncStatus : 'manual',
+        plans: preservedPlans,
         holdings: {},
-        principal: { member: 0, gov: 0 },
+        principal: { personal: 0, gov: 0 },
         snapshots: [],
         transactions: [],
         retirement: {
-          currentAge: 30,
+          age: 30,
           retireAge: 60,
-          useLinkedPort: true,
-          customPort: 100000,
+          currentPort: 0,
           salary: 25000,
           salaryGrowth: 4,
           memberRate: 15,
@@ -967,30 +956,34 @@
       };
     }
 
-    // Global App State
     let state = loadState();
     let currentTab = 'dashboard';
-    let chartTimeframe = '1y';
-    let txFilter = 'all';
-    let navSort = { col: 'ytd', dir: 'desc' };
+    let journalMode = 'sync';
+    let dcaAllocType = 'single';
+    let navSort = { col: 'name', dir: 'asc' };
 
-    // Chart.js Instances
     let growthChartInst = null;
     let allocChartInst = null;
     let retireChartInst = null;
 
-    // =========================================================================
-    // 2. PERSISTENCE & FORMATTERS
-    // =========================================================================
+    // ==================== PERSISTENCE & HELPERS ====================
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.plans)) return parsed;
+          if (parsed && Array.isArray(parsed.plans)) {
+            // Ensure all 14 plans exist
+            DEFAULT_PLANS.forEach((dp) => {
+              if (!parsed.plans.some((p) => p.id === dp.id)) {
+                parsed.plans.push({ ...dp });
+              }
+            });
+            return parsed;
+          }
         }
       } catch (e) {
-        console.error('Failed to load state:', e);
+        console.error('Load state error:', e);
       }
       return createDemoState();
     }
@@ -999,91 +992,204 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.error('Failed to save state:', e);
+        console.error('Save state error:', e);
       }
-    }
-
-    function formatTHB(val, decimals = 2) {
-      const num = Number(val) || 0;
-      return '฿' + num.toLocaleString('th-TH', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    }
-
-    function formatNum(val, decimals = 4) {
-      const num = Number(val) || 0;
-      return num.toLocaleString('th-TH', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    }
-
-    function formatPct(val, showSign = true) {
-      const num = Number(val) || 0;
-      const sign = showSign && num > 0 ? '+' : '';
-      return sign + num.toFixed(2) + '%';
     }
 
     function getPlan(id) {
       return state.plans.find((p) => p.id === id);
     }
 
-    function calcPortfolioSummary() {
+    function formatTHB(val, dec = 2) {
+      const n = Number(val) || 0;
+      return '฿' + n.toLocaleString('th-TH', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function formatNum(val, dec = 4) {
+      const n = Number(val) || 0;
+      return n.toLocaleString('th-TH', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function formatPct(val) {
+      if (val === null || val === undefined || Number.isNaN(val)) return '-';
+      const n = Number(val);
+      return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+    }
+
+    function calcPortfolio() {
       let totalValue = 0;
-      let totalHoldingCost = 0;
       const items = [];
-
-      Object.entries(state.holdings).forEach(([planId, h]) => {
-        if (!h || h.units <= 0.00001) return;
-        const plan = getPlan(planId);
+      Object.entries(state.holdings || {}).forEach(([pid, units]) => {
+        const u = Number(units) || 0;
+        if (u <= 0.00001) return;
+        const plan = getPlan(pid);
         if (!plan) return;
-        const val = h.units * plan.nav;
-        totalValue += val;
-        totalHoldingCost += h.cost || 0;
-        items.push({
-          plan,
-          units: h.units,
-          cost: h.cost || 0,
-          value: val,
-        });
-      });
-
-      const totalPrincipal = (state.principal.member || 0) + (state.principal.gov || 0);
-      const gain = totalValue - totalPrincipal;
-      const gainPct = totalPrincipal > 0 ? (gain / totalPrincipal) * 100 : 0;
-
-      items.forEach((it) => {
-        it.weight = totalValue > 0 ? (it.value / totalValue) * 100 : 0;
-        // If cost per holding wasn't tracked separately, estimate proportionally from totalPrincipal
-        const effCost = it.cost > 0 ? it.cost : (totalPrincipal * (it.weight / 100));
-        it.gain = it.value - effCost;
-        it.gainPct = effCost > 0 ? (it.gain / effCost) * 100 : 0;
+        const value = u * plan.nav;
+        totalValue += value;
+        items.push({ plan, units: u, value });
       });
 
       items.sort((a, b) => b.value - a.value);
+      items.forEach((it) => {
+        it.weight = totalValue > 0 ? (it.value / totalValue) * 100 : 0;
+      });
 
-      return {
-        totalValue,
-        totalPrincipal,
-        memberPrincipal: state.principal.member || 0,
-        govPrincipal: state.principal.gov || 0,
-        gain,
-        gainPct,
-        items,
-      };
+      const personal = Number(state.principal?.personal) || 0;
+      const gov = Number(state.principal?.gov) || 0;
+      const totalPrincipal = personal + gov;
+      const gain = totalValue - totalPrincipal;
+      const gainPct = totalPrincipal > 0 ? (gain / totalPrincipal) * 100 : 0;
+
+      return { totalValue, personal, gov, totalPrincipal, gain, gainPct, items };
     }
 
     function recordSnapshot(dateStr) {
-      const summary = calcPortfolioSummary();
+      const p = calcPortfolio();
       const d = dateStr || getTodayISO();
-      const existingIdx = state.snapshots.findIndex((s) => s.date === d);
-      const snap = { date: d, value: Math.round(summary.totalValue), principal: Math.round(summary.totalPrincipal) };
-      if (existingIdx >= 0) {
-        state.snapshots[existingIdx] = snap;
-      } else {
+      const snap = { date: d, value: Math.round(p.totalValue), principal: Math.round(p.totalPrincipal) };
+      const idx = state.snapshots.findIndex((s) => s.date === d);
+      if (idx >= 0) state.snapshots[idx] = snap;
+      else {
         state.snapshots.push(snap);
         state.snapshots.sort((a, b) => a.date.localeCompare(b.date));
       }
     }
 
-    // =========================================================================
-    // 3. NAVIGATION & THEME
-    // =========================================================================
+    // ==================== AUTO-FETCH NAV FEED ====================
+    async function fetchNavFromFeed(isManual = false) {
+      const url = (state.navFeedUrl || './data/nav-latest.json').trim();
+      if (!url) {
+        if (isManual) showToast('กรุณาระบุ URL ของฟีด JSON', 'error');
+        return;
+      }
+
+      setSyncSpinning(true);
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        let matchedCount = 0;
+
+        // Format A: Array format from fetch-nav.mjs
+        if (Array.isArray(data.plans)) {
+          data.plans.forEach((item) => {
+            const normId = LEGACY_ID_MAP[item.id] || item.id;
+            const plan = getPlan(normId);
+            const navVal = Number(item.nav);
+            if (plan && navVal > 0) {
+              plan.nav = navVal;
+              matchedCount++;
+            }
+          });
+        }
+        // Format B: Legacy Object format
+        else if (data.plans && typeof data.plans === 'object') {
+          Object.entries(data.plans).forEach(([rawId, rawNav]) => {
+            const normId = LEGACY_ID_MAP[rawId] || rawId;
+            const plan = getPlan(normId);
+            const navVal = Number(rawNav);
+            if (plan && navVal > 0) {
+              plan.nav = navVal;
+              matchedCount++;
+            }
+          });
+        } else {
+          throw new Error('ไม่พบฟิลด์ plans ในไฟล์ JSON');
+        }
+
+        if (matchedCount === 0) throw new Error('ไม่พบรหัสแผนที่ตรงกับระบบ');
+
+        const feedDate = data.navDate || (data.updatedAt ? String(data.updatedAt).slice(0, 10) : getTodayISO());
+        state.navDate = feedDate;
+        state.navSyncStatus = 'synced';
+
+        // Try fetching nav-history.json to calculate daily % change
+        if (url.endsWith('nav-latest.json')) {
+          try {
+            const histUrl = url.replace('nav-latest.json', 'nav-history.json');
+            const hRes = await fetch(`${histUrl}?t=${Date.now()}`, { cache: 'no-store' });
+            if (hRes.ok) {
+              const history = await hRes.json();
+              if (Array.isArray(history) && history.length >= 2) {
+                history.sort((a, b) => String(a.navDate).localeCompare(String(b.navDate)));
+                const latest = history[history.length - 1];
+                const prev = history[history.length - 2];
+                state.plans.forEach((p) => {
+                  const curNav = latest.navs?.[p.id];
+                  const prevNav = prev.navs?.[p.id];
+                  if (curNav > 0 && prevNav > 0) {
+                    p.chg1d = ((curNav - prevNav) / prevNav) * 100;
+                  }
+                });
+              }
+            }
+          } catch {
+            // Optional history file; ignore if missing
+          }
+        }
+
+        if (Object.keys(state.holdings).length > 0) {
+          recordSnapshot(feedDate);
+        }
+        saveState();
+        updateSyncStatusUI(`ซิงค์สำเร็จ ${matchedCount} แผน (${feedDate})`);
+        refreshCurrentView();
+
+        if (isManual) {
+          showToast(`อัปเดตราคา NAV สำเร็จ ${matchedCount} แผน ณ วันที่ ${feedDate}`);
+        }
+      } catch (err) {
+        if (state.navSyncStatus !== 'synced') {
+          state.navSyncStatus = 'offline';
+        }
+        updateSyncStatusUI(isManual ? `เชื่อมต่อไม่สำเร็จ: ${err.message}` : 'โหมดออฟไลน์ / ใช้ราคาล่าสุดในเครื่อง');
+        if (isManual) {
+          showToast(`ดึงข้อมูลไม่สำเร็จ (${err.message})`, 'error');
+        }
+      } finally {
+        setSyncSpinning(false);
+      }
+    }
+
+    function manualSyncFeed() {
+      fetchNavFromFeed(true);
+    }
+
+    function setSyncSpinning(spinning) {
+      ['sidebar-sync-icon', 'mobile-sync-icon', 'nav-tab-sync-icon'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('animate-spin', spinning);
+      });
+    }
+
+    function updateSyncStatusUI(detailText) {
+      document.getElementById('sidebar-nav-date').textContent = state.navDate || '-';
+      document.getElementById('mobile-nav-date').textContent = `NAV: ${state.navDate || '-'}`;
+
+      const badge = document.getElementById('sidebar-sync-badge');
+      const statusMap = {
+        synced: { dot: 'bg-emerald-500', text: 'ซิงค์อัตโนมัติแล้ว' },
+        offline: { dot: 'bg-amber-500', text: 'ออฟไลน์ / ในเครื่อง' },
+        demo: { dot: 'bg-sky-500', text: 'ข้อมูลตัวอย่าง' },
+        manual: { dot: 'bg-slate-400', text: 'อัปเดตด้วยตนเอง' },
+      };
+      const st = statusMap[state.navSyncStatus] || statusMap.manual;
+      if (badge) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full ${st.dot}"></span><span>${st.text}</span>`;
+      }
+
+      const navStatusEl = document.getElementById('nav-tab-status');
+      if (navStatusEl) navStatusEl.textContent = st.text;
+
+      const settingsRes = document.getElementById('settings-feed-result');
+      if (settingsRes && detailText) {
+        settingsRes.textContent = `สถานะล่าสุด: ${detailText}`;
+      }
+    }
+
+    // ==================== NAVIGATION & THEME ====================
     const NAV_ITEMS = [
       { id: 'dashboard', label: 'ภาพรวม', icon: 'layout-dashboard' },
       { id: 'journal', label: 'บันทึก/ประวัติ', icon: 'book-open-text' },
@@ -1101,10 +1207,10 @@
         return `
           <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
             active
-              ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-semibold'
+              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
           }">
-            <i data-lucide="${item.icon}" class="w-4.5 h-4.5"></i>
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
             <span>${item.label}</span>
           </button>
         `;
@@ -1127,24 +1233,31 @@
 
     function switchTab(tabId) {
       currentTab = tabId;
-      document.querySelectorAll('.tab-section').forEach((el) => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-section').forEach((s) => s.classList.add('hidden'));
       document.getElementById('tab-' + tabId).classList.remove('hidden');
       renderNavigation();
-
-      if (tabId === 'dashboard') renderDashboard();
-      if (tabId === 'journal') renderJournal();
-      if (tabId === 'nav') renderNavTable();
-      if (tabId === 'retirement') initRetirementUI();
-      if (tabId === 'settings') {
-        document.getElementById('nav-feed-url').value = state.navFeedUrl || '';
-      }
+      refreshCurrentView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function refreshCurrentView() {
+      if (currentTab === 'dashboard') renderDashboard();
+      if (currentTab === 'journal') renderJournal();
+      if (currentTab === 'nav') renderNavTable();
+      if (currentTab === 'retirement') initRetirementUI();
+      if (currentTab === 'settings') renderSettingsUI();
+    }
+
+    function goToJournalMode(mode) {
+      switchTab('journal');
+      setJournalMode(mode);
+    }
+
     function applyTheme() {
-      const html = document.documentElement;
       const isDark = state.theme === 'dark';
-      html.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#020617' : '#f8fafc');
       const lbl = document.getElementById('theme-label-desktop');
       const badge = document.getElementById('theme-badge-desktop');
       if (lbl) lbl.textContent = isDark ? 'โหมดกลางวัน' : 'โหมดกลางคืน';
@@ -1156,18 +1269,12 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyTheme();
-      // Re-render charts for crisp dark/light grid & text colors
-      if (currentTab === 'dashboard') renderDashboard();
-      if (currentTab === 'retirement') updateRetirement();
+      refreshCurrentView();
     }
 
     function renderDemoBanner() {
-      const banner = document.getElementById('demo-banner');
-      if (state.isDemo && !state.demoBannerDismissed) {
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
+      const el = document.getElementById('demo-banner');
+      el.classList.toggle('hidden', !(state.isDemo && !state.demoBannerDismissed));
     }
 
     function dismissDemoBanner() {
@@ -1176,55 +1283,55 @@
       renderDemoBanner();
     }
 
-    // =========================================================================
-    // 4. TAB 1: DASHBOARD RENDERING & CHARTS
-    // =========================================================================
+    // ==================== TAB 1: DASHBOARD ====================
     function renderDashboard() {
-      const summary = calcPortfolioSummary();
+      const p = calcPortfolio();
+      document.getElementById('dash-nav-date').textContent = state.navDate || '-';
+      document.getElementById('kpi-total-value').textContent = formatTHB(p.totalValue);
+      document.getElementById('kpi-total-plans').textContent = `ถือครอง ${p.items.length} แผนการลงทุน`;
 
-      document.getElementById('sidebar-nav-date').textContent = state.navUpdatedAt;
-      document.getElementById('dash-nav-date').textContent = state.navUpdatedAt;
-      document.getElementById('dash-total-value').textContent = formatTHB(summary.totalValue);
-      document.getElementById('dash-total-principal').textContent = formatTHB(summary.totalPrincipal);
-      document.getElementById('dash-member-principal').textContent = formatTHB(summary.memberPrincipal);
-      document.getElementById('dash-gov-principal').textContent = formatTHB(summary.govPrincipal);
-
-      const badge = document.getElementById('dash-return-badge');
-      const isPos = summary.gain >= 0;
-      badge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs sm:text-sm font-semibold num ${
-        isPos ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+      const isPos = p.gain >= 0;
+      const gainEl = document.getElementById('kpi-gain-baht');
+      gainEl.textContent = (isPos ? '+' : '') + formatTHB(p.gain);
+      gainEl.className = `text-2xl font-bold num mt-2 tracking-tight ${
+        isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
       }`;
-      const sign = isPos ? '+' : '';
-      badge.textContent = `${sign}${formatTHB(summary.gain)} (${formatPct(summary.gainPct)})`;
+
+      const pctEl = document.getElementById('kpi-gain-pct');
+      pctEl.textContent = formatPct(p.gainPct);
+      pctEl.className = `inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold num ${
+        isPos ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+      }`;
+
+      document.getElementById('kpi-principal-total').textContent = formatTHB(p.totalPrincipal);
+      document.getElementById('kpi-principal-personal').textContent = formatTHB(p.personal, 0);
+      document.getElementById('kpi-principal-gov').textContent = formatTHB(p.gov, 0);
+
+      if (p.items.length > 0) {
+        document.getElementById('kpi-top-plan-name').textContent = p.items[0].plan.name;
+        document.getElementById('kpi-top-plan-sub').textContent = `สัดส่วน ${p.items[0].weight.toFixed(1)}% ของพอร์ต`;
+      } else {
+        document.getElementById('kpi-top-plan-name').textContent = '-';
+        document.getElementById('kpi-top-plan-sub').textContent = 'ยังไม่มีแผนที่ถือครอง';
+      }
 
       const emptyEl = document.getElementById('dash-empty-state');
       const contentEl = document.getElementById('dash-content');
 
-      if (summary.items.length === 0) {
+      if (p.items.length === 0) {
         emptyEl.classList.remove('hidden');
         contentEl.classList.add('hidden');
+        if (growthChartInst) { growthChartInst.destroy(); growthChartInst = null; }
+        if (allocChartInst) { allocChartInst.destroy(); allocChartInst = null; }
         return;
       }
 
       emptyEl.classList.add('hidden');
       contentEl.classList.remove('hidden');
 
-      // Update timeframe pills
-      document.querySelectorAll('.tf-pill').forEach((btn) => {
-        const active = btn.dataset.tf === chartTimeframe;
-        btn.className = `tf-pill px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-          active ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500 dark:text-slate-400'
-        }`;
-      });
-
       renderGrowthChart();
-      renderAllocationChart(summary);
-      renderHoldingsTable(summary);
-    }
-
-    function setChartTimeframe(tf) {
-      chartTimeframe = tf;
-      renderDashboard();
+      renderAllocationChart(p);
+      renderHoldingsTable(p);
     }
 
     function renderGrowthChart() {
@@ -1232,38 +1339,28 @@
       if (!ctx) return;
       if (growthChartInst) growthChartInst.destroy();
 
-      let snaps = [...state.snapshots];
-      if (chartTimeframe === '6m') snaps = snaps.slice(-6);
-      if (chartTimeframe === '1y') snaps = snaps.slice(-12);
-
+      const snaps = state.snapshots.length > 0 ? state.snapshots : [{ date: state.navDate || getTodayISO(), value: Math.round(calcPortfolio().totalValue), principal: Math.round(calcPortfolio().totalPrincipal) }];
       const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.2)';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
       const textColor = isDark ? '#94a3b8' : '#64748b';
-
-      const labels = snaps.map((s) => {
-        const [y, m] = s.date.split('-');
-        const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-        return `${thMonths[parseInt(m, 10) - 1]} ${String(parseInt(y, 10) + 543).slice(-2)}`;
-      });
 
       growthChartInst = new Chart(ctx, {
         type: 'line',
         data: {
-          labels,
+          labels: snaps.map((s) => s.date),
           datasets: [
             {
               label: 'มูลค่าพอร์ต (บาท)',
               data: snaps.map((s) => s.value),
-              borderColor: '#059669',
+              borderColor: '#10b981',
               backgroundColor: 'rgba(16, 185, 129, 0.14)',
               borderWidth: 2.5,
               fill: true,
               tension: 0.35,
               pointRadius: 3,
-              pointHoverRadius: 5,
             },
             {
-              label: 'เงินนำส่งสะสม (บาท)',
+              label: 'เงินต้นสะสม (บาท)',
               data: snaps.map((s) => s.principal),
               borderColor: '#94a3b8',
               borderDash: [5, 5],
@@ -1279,19 +1376,11 @@
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } },
-            },
-            tooltip: {
-              callbacks: {
-                label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}`,
-              },
-            },
+            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}` } },
           },
           scales: {
-            x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Prompt', size: 11 } } },
+            x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Inter', size: 11 } } },
             y: {
               grid: { color: gridColor },
               ticks: {
@@ -1305,21 +1394,20 @@
       });
     }
 
-    function renderAllocationChart(summary) {
+    function renderAllocationChart(p) {
       const ctx = document.getElementById('allocationChart');
       if (!ctx) return;
       if (allocChartInst) allocChartInst.destroy();
 
       const isDark = state.theme === 'dark';
-
       allocChartInst = new Chart(ctx, {
         type: 'doughnut',
         data: {
-          labels: summary.items.map((i) => i.plan.short),
+          labels: p.items.map((i) => i.plan.name),
           datasets: [
             {
-              data: summary.items.map((i) => i.value),
-              backgroundColor: summary.items.map((i) => i.plan.color),
+              data: p.items.map((i) => i.value),
+              backgroundColor: p.items.map((i) => i.plan.color),
               borderWidth: 2,
               borderColor: isDark ? '#0f172a' : '#ffffff',
             },
@@ -1328,288 +1416,604 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '68%',
+          cutout: '66%',
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: (c) => ` ${c.label}: ${formatTHB(c.parsed, 0)} (${((c.parsed / summary.totalValue) * 100).toFixed(1)}%)`,
-              },
-            },
+            tooltip: { callbacks: { label: (c) => ` ${c.label}: ${formatTHB(c.parsed, 0)}` } },
           },
         },
       });
 
-      const legendEl = document.getElementById('allocation-legend');
-      legendEl.innerHTML = summary.items
+      document.getElementById('allocation-legend').innerHTML = p.items
         .map(
           (it) => `
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.plan.color}"></span>
             <span class="truncate text-slate-700 dark:text-slate-300">${it.plan.name}</span>
           </div>
-          <span class="font-semibold num text-slate-900 dark:text-slate-100 ml-2">${it.weight.toFixed(1)}%</span>
+          <span class="font-semibold num shrink-0">${it.weight.toFixed(1)}%</span>
         </div>
       `
         )
         .join('');
     }
 
-    function renderHoldingsTable(summary) {
-      const tbody = document.getElementById('holdings-table-body');
-      tbody.innerHTML = summary.items
-        .map((it) => {
-          const isPos = it.gain >= 0;
-          return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-            <td class="py-3.5 pr-3">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.plan.color}"></span>
-                <div>
-                  <p class="font-medium text-slate-900 dark:text-slate-100 leading-tight">${it.plan.name}</p>
-                  <p class="text-[11px] text-slate-500 num">สัดส่วน ${it.weight.toFixed(1)}%</p>
-                </div>
-              </div>
-            </td>
-            <td class="py-3.5 text-right num text-slate-700 dark:text-slate-300">${formatNum(it.units, 4)}</td>
-            <td class="py-3.5 text-right num text-slate-700 dark:text-slate-300">${formatNum(it.plan.nav, 4)}</td>
-            <td class="py-3.5 text-right num font-semibold text-slate-900 dark:text-slate-100">${formatTHB(it.value)}</td>
-            <td class="py-3.5 text-right num">
-              <p class="font-medium ${isPos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isPos ? '+' : ''}${formatTHB(it.gain, 0)}</p>
-              <p class="text-[11px] ${isPos ? 'text-emerald-600/80 dark:text-emerald-400/80' : 'text-rose-600/80 dark:text-rose-400/80'}">${formatPct(it.gainPct)}</p>
-            </td>
-          </tr>
-        `;
-        })
+    function renderHoldingsTable(p) {
+      document.getElementById('holdings-table-body').innerHTML = p.items
+        .map(
+          (it) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <td class="py-3.5 pr-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.plan.color}"></span>
+              <span class="font-medium">${it.plan.name}</span>
+            </div>
+          </td>
+          <td class="py-3.5 text-right num text-slate-600 dark:text-slate-300">${formatNum(it.units, 4)}</td>
+          <td class="py-3.5 text-right num text-slate-600 dark:text-slate-300">${formatNum(it.plan.nav, 4)}</td>
+          <td class="py-3.5 text-right num font-semibold">${formatTHB(it.value)}</td>
+          <td class="py-3.5 text-right num font-medium text-emerald-600 dark:text-emerald-400">${it.weight.toFixed(1)}%</td>
+        </tr>
+      `
+        )
         .join('');
     }
 
-    // =========================================================================
-    // 5. TAB 2: JOURNAL & TRANSACTIONS
-    // =========================================================================
-    function setTxFilter(f) {
-      txFilter = f;
-      renderJournal();
+    // ==================== TAB 2: JOURNAL ====================
+    function renderJournal() {
+      setJournalMode(journalMode);
+      renderTxList();
     }
 
-    function renderJournal() {
-      document.querySelectorAll('.tx-pill').forEach((btn) => {
-        const active = btn.dataset.filter === txFilter;
-        btn.className = `tx-pill px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-          active
-            ? 'bg-emerald-600 text-white shadow-xs'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+    function setJournalMode(mode) {
+      journalMode = mode;
+      ['sync', 'dca', 'switch'].forEach((m) => {
+        const btn = document.getElementById('jmode-btn-' + m);
+        const panel = document.getElementById('jpanel-' + m);
+        const active = m === mode;
+        btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center ${
+          active ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm font-semibold' : 'text-slate-500 dark:text-slate-400'
         }`;
+        panel.classList.toggle('hidden', !active);
       });
 
-      const listEl = document.getElementById('tx-list');
-      const filtered = state.transactions
-        .filter((t) => txFilter === 'all' || t.type === txFilter)
-        .sort((a, b) => b.date.localeCompare(a.date));
+      if (mode === 'sync') initSyncForm();
+      if (mode === 'dca') initDcaForm();
+      if (mode === 'switch') initSwitchForm();
+    }
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">ยังไม่มีรายการบันทึกในหมวดหมู่นี้</div>`;
+    function planOptionsHTML(selectedId = '') {
+      return state.plans
+        .map((p) => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${p.name} (NAV ${formatNum(p.nav, 4)})</option>`)
+        .join('');
+    }
+
+    // --- Mode 1: Sync Form ---
+    function initSyncForm() {
+      document.getElementById('sync-date').value = getTodayISO();
+      document.getElementById('sync-personal').value = state.principal.personal || '';
+      document.getElementById('sync-gov').value = state.principal.gov || '';
+      document.getElementById('sync-note').value = '';
+
+      const container = document.getElementById('sync-plan-rows');
+      container.innerHTML = '';
+      const heldEntries = Object.entries(state.holdings).filter(([, u]) => Number(u) > 0);
+      if (heldEntries.length > 0) {
+        heldEntries.forEach(([pid, units]) => addSyncPlanRow(pid, units));
+      } else {
+        addSyncPlanRow('global-equity', '');
+      }
+    }
+
+    function addSyncPlanRow(planId = 'main', units = '') {
+      const container = document.getElementById('sync-plan-rows');
+      const row = document.createElement('div');
+      row.className = 'sync-row flex flex-col sm:flex-row gap-2';
+      row.innerHTML = `
+        <select class="sync-plan-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
+        <div class="flex gap-2">
+          <input type="number" class="sync-unit-inp w-full sm:w-40 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="0" step="0.0001" placeholder="จำนวนหน่วย" value="${units !== '' ? Number(units).toFixed(4) : ''}" required />
+          <button type="button" onclick="this.closest('.sync-row').remove()" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบแถว">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function submitSyncForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('sync-date').value;
+      const personal = parseFloat(document.getElementById('sync-personal').value) || 0;
+      const gov = parseFloat(document.getElementById('sync-gov').value) || 0;
+      const note = document.getElementById('sync-note').value.trim();
+
+      const newHoldings = {};
+      document.querySelectorAll('.sync-row').forEach((row) => {
+        const pid = row.querySelector('.sync-plan-sel').value;
+        const u = parseFloat(row.querySelector('.sync-unit-inp').value) || 0;
+        if (u > 0) newHoldings[pid] = (newHoldings[pid] || 0) + u;
+      });
+
+      if (Object.keys(newHoldings).length === 0) {
+        showToast('กรุณากรอกจำนวนหน่วยลงทุนอย่างน้อย 1 แผน', 'error');
         return;
       }
 
-      const typeMeta = {
-        contribution: { label: 'นำส่งรายเดือน', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
-        switch: { label: 'สับเปลี่ยนแผน', cls: 'bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300' },
-        sync: { label: 'อัปเดตยอด My GPF', cls: 'bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300' },
+      state.isDemo = false;
+      state.holdings = newHoldings;
+      state.principal = { personal, gov };
+      const p = calcPortfolio();
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'sync',
+        personal,
+        gov,
+        totalValue: p.totalValue,
+        summary: `อัปเดตยอดจาก My GPF (${Object.keys(newHoldings).length} แผน)`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      renderDemoBanner();
+      renderTxList();
+      showToast('อัปเดตและซิงก์ยอดพอร์ตเรียบร้อยแล้ว');
+    }
+
+    // --- Mode 2: Monthly DCA ---
+    function initDcaForm() {
+      document.getElementById('dca-date').value = getTodayISO();
+      document.getElementById('dca-single-plan').innerHTML = planOptionsHTML('global-equity');
+      setDcaAllocType(dcaAllocType);
+      if (document.getElementById('dca-split-rows').children.length === 0) {
+        addDcaSplitRow('global-equity', 70);
+        addDcaSplitRow('gold', 30);
+      }
+    }
+
+    function setDcaAllocType(type) {
+      dcaAllocType = type;
+      const isSingle = type === 'single';
+      document.getElementById('dca-single-box').classList.toggle('hidden', !isSingle);
+      document.getElementById('dca-split-box').classList.toggle('hidden', isSingle);
+      document.getElementById('dca-type-single').className = `px-2.5 py-1 rounded-md font-medium transition ${
+        isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
+      }`;
+      document.getElementById('dca-type-split').className = `px-2.5 py-1 rounded-md font-medium transition ${
+        !isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
+      }`;
+      updateDcaSplitSum();
+    }
+
+    function addDcaSplitRow(planId = 'main', pct = 0) {
+      const container = document.getElementById('dca-split-rows');
+      const row = document.createElement('div');
+      row.className = 'dca-split-row flex gap-2';
+      row.innerHTML = `
+        <select class="dca-split-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
+        <input type="number" oninput="updateDcaSplitSum()" class="dca-split-pct w-24 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="1" max="100" step="1" value="${pct}" />
+        <button type="button" onclick="this.closest('.dca-split-row').remove(); updateDcaSplitSum();" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      `;
+      container.appendChild(row);
+      updateDcaSplitSum();
+      lucide.createIcons();
+    }
+
+    function updateDcaSplitSum() {
+      let sum = 0;
+      document.querySelectorAll('.dca-split-pct').forEach((el) => (sum += parseFloat(el.value) || 0));
+      const lbl = document.getElementById('dca-split-sum');
+      if (lbl) {
+        lbl.textContent = sum + '%';
+        lbl.className = sum === 100 ? 'text-emerald-500' : 'text-rose-500';
+      }
+      return sum;
+    }
+
+    function submitDcaForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('dca-date').value;
+      const personal = parseFloat(document.getElementById('dca-personal').value) || 0;
+      const gov = parseFloat(document.getElementById('dca-gov').value) || 0;
+      const total = personal + gov;
+      const note = document.getElementById('dca-note').value.trim();
+
+      if (total <= 0) {
+        showToast('กรุณากรอกยอดเงินนำส่งมากกว่า 0 บาท', 'error');
+        return;
+      }
+
+      const parts = [];
+      if (dcaAllocType === 'single') {
+        const pid = document.getElementById('dca-single-plan').value;
+        const plan = getPlan(pid);
+        const bought = total / plan.nav;
+        state.holdings[pid] = (state.holdings[pid] || 0) + bought;
+        parts.push(`${plan.name} (+${formatNum(bought, 4)} หน่วย)`);
+      } else {
+        if (updateDcaSplitSum() !== 100) {
+          showToast('ผลรวมสัดส่วนต้องเท่ากับ 100% พอดี', 'error');
+          return;
+        }
+        document.querySelectorAll('.dca-split-row').forEach((row) => {
+          const pid = row.querySelector('.dca-split-sel').value;
+          const pct = parseFloat(row.querySelector('.dca-split-pct').value) || 0;
+          if (pct > 0) {
+            const plan = getPlan(pid);
+            const bought = (total * (pct / 100)) / plan.nav;
+            state.holdings[pid] = (state.holdings[pid] || 0) + bought;
+            parts.push(`${plan.name} ${pct}%`);
+          }
+        });
+      }
+
+      state.isDemo = false;
+      state.principal.personal += personal;
+      state.principal.gov += gov;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'dca',
+        personal,
+        gov,
+        totalValue: total,
+        summary: `นำส่งรายเดือน: ${parts.join(', ')}`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      renderDemoBanner();
+      renderTxList();
+      document.getElementById('dca-personal').value = '';
+      document.getElementById('dca-gov').value = '';
+      document.getElementById('dca-note').value = '';
+      showToast('บันทึกเงินนำส่งรายเดือนเรียบร้อยแล้ว');
+    }
+
+    // --- Mode 3: Switch / Rebalance ---
+    function initSwitchForm() {
+      document.getElementById('switch-date').value = getTodayISO();
+      const heldIds = Object.keys(state.holdings).filter((id) => state.holdings[id] > 0.00001);
+      const fromSel = document.getElementById('switch-from');
+      if (heldIds.length === 0) {
+        fromSel.innerHTML = `<option value="">-- ยังไม่มีแผนที่ถือครอง --</option>`;
+      } else {
+        fromSel.innerHTML = heldIds.map((id) => `<option value="${id}">${getPlan(id)?.name || id}</option>`).join('');
+      }
+      document.getElementById('switch-to').innerHTML = planOptionsHTML('gold');
+      updateSwitchInfo();
+      updateSwitchModeUI();
+    }
+
+    function updateSwitchInfo() {
+      const fromId = document.getElementById('switch-from').value;
+      const infoEl = document.getElementById('switch-holding-info');
+      if (!fromId || !state.holdings[fromId]) {
+        infoEl.textContent = 'ยังไม่มีแผนที่ถือครองสำหรับสับเปลี่ยน';
+        return;
+      }
+      const plan = getPlan(fromId);
+      const u = state.holdings[fromId];
+      infoEl.innerHTML = `ถือครองอยู่ <strong class="num text-emerald-500">${formatNum(u, 4)} หน่วย</strong> (มูลค่าประมาณ <strong class="num">${formatTHB(u * plan.nav)}</strong>)`;
+    }
+
+    function updateSwitchModeUI() {
+      const mode = document.getElementById('switch-mode').value;
+      document.getElementById('switch-val-label').textContent = mode === 'pct' ? 'สัดส่วนที่ต้องการย้าย (%)' : 'จำนวนหน่วยที่ต้องการย้าย';
+    }
+
+    function setSwitchQuickPct(pct) {
+      const mode = document.getElementById('switch-mode').value;
+      const fromId = document.getElementById('switch-from').value;
+      if (mode === 'pct') {
+        document.getElementById('switch-val').value = pct;
+      } else if (fromId && state.holdings[fromId]) {
+        document.getElementById('switch-val').value = (state.holdings[fromId] * (pct / 100)).toFixed(4);
+      }
+    }
+
+    function submitSwitchForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('switch-date').value;
+      const fromId = document.getElementById('switch-from').value;
+      const toId = document.getElementById('switch-to').value;
+      const mode = document.getElementById('switch-mode').value;
+      const val = parseFloat(document.getElementById('switch-val').value) || 0;
+      const note = document.getElementById('switch-note').value.trim();
+
+      if (!fromId || !state.holdings[fromId]) {
+        showToast('ไม่มีหน่วยลงทุนในแผนต้นทาง', 'error');
+        return;
+      }
+      if (fromId === toId) {
+        showToast('แผนต้นทางและปลายทางต้องไม่ซ้ำกัน', 'error');
+        return;
+      }
+
+      const fromPlan = getPlan(fromId);
+      const toPlan = getPlan(toId);
+      const currentUnits = state.holdings[fromId];
+      const unitsToMove = mode === 'pct' ? currentUnits * (Math.min(100, val) / 100) : Math.min(currentUnits, val);
+
+      if (unitsToMove <= 0) {
+        showToast('กรุณาระบุจำนวนที่ต้องการย้ายให้ถูกต้อง', 'error');
+        return;
+      }
+
+      const moveBaht = unitsToMove * fromPlan.nav;
+      const newUnits = moveBaht / toPlan.nav;
+
+      state.holdings[fromId] = Math.max(0, currentUnits - unitsToMove);
+      if (state.holdings[fromId] < 0.0001) delete state.holdings[fromId];
+      state.holdings[toId] = (state.holdings[toId] || 0) + newUnits;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'switch',
+        totalValue: moveBaht,
+        summary: `สับเปลี่ยนแผน: ${fromPlan.name} → ${toPlan.name}`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      initSwitchForm();
+      renderTxList();
+      showToast('บันทึกการสับเปลี่ยนแผนเรียบร้อยแล้ว');
+    }
+
+    function renderTxList() {
+      const container = document.getElementById('tx-list');
+      if (state.transactions.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-sm text-slate-500">ยังไม่มีประวัติการทำรายการ</p>`;
+        return;
+      }
+
+      const badgeMap = {
+        sync: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+        dca: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+        switch: 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
       };
+      const labelMap = { sync: 'อัปเดต My GPF', dca: 'นำส่งรายเดือน', switch: 'สับเปลี่ยนแผน' };
 
-      listEl.innerHTML = filtered
-        .map((tx) => {
-          const meta = typeMeta[tx.type] || typeMeta.contribution;
-          return `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-medium num text-slate-500 dark:text-slate-400">${tx.date}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${meta.cls}">${meta.label}</span>
-              </div>
-              <p class="text-sm font-medium text-slate-900 dark:text-slate-100">${tx.details || '-'}</p>
-              ${tx.note ? `<p class="text-xs text-slate-500 dark:text-slate-400">${tx.note}</p>` : ''}
+      container.innerHTML = state.transactions
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(
+          (tx) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs num text-slate-500">${tx.date}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeMap[tx.type] || badgeMap.dca}">${labelMap[tx.type] || tx.type}</span>
             </div>
-            <div class="flex items-center justify-between sm:justify-end gap-4">
-              <div class="text-left sm:text-right">
-                <p class="text-sm font-semibold num text-slate-900 dark:text-slate-100">${formatTHB(tx.totalAmt)}</p>
-                ${
-                  tx.type === 'contribution'
-                    ? `<p class="text-[11px] text-slate-500 num">สะสม ${formatTHB(tx.memberAmt, 0)} + รัฐ ${formatTHB(tx.govAmt, 0)}</p>`
-                    : ''
-                }
-              </div>
-              <button onclick="promptDeleteTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition" title="ลบรายการนี้">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
+            <p class="text-sm font-medium">${tx.summary}</p>
+            ${tx.note ? `<p class="text-xs text-slate-500">${tx.note}</p>` : ''}
           </div>
-        `;
-        })
+          <div class="flex items-center justify-between sm:justify-end gap-4">
+            <div class="text-left sm:text-right">
+              <p class="text-sm font-semibold num">${formatTHB(tx.totalValue)}</p>
+              ${tx.type === 'dca' ? `<p class="text-[11px] text-slate-500 num">สะสม ${formatTHB(tx.personal, 0)} + รัฐ ${formatTHB(tx.gov, 0)}</p>` : ''}
+            </div>
+            <button onclick="promptDeleteTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบรายการ">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `
+        )
         .join('');
-
       lucide.createIcons();
     }
 
     function promptDeleteTx(id) {
-      openConfirmModal('ลบประวัติรายการ', 'ต้องการลบรายการนี้ออกจากประวัติหรือไม่? (หมายเหตุ: การลบประวัติจะไม่ย้อนกลับจำนวนหน่วยลงทุนปัจจุบัน)', () => {
+      openConfirm('ลบประวัติรายการ', 'ต้องการลบรายการนี้ออกจากประวัติหรือไม่? (จำนวนหน่วยลงทุนปัจจุบันจะไม่ถูกเปลี่ยนแปลง)', () => {
         state.transactions = state.transactions.filter((t) => t.id !== id);
         saveState();
-        renderJournal();
+        renderTxList();
         showToast('ลบรายการประวัติแล้ว');
       });
     }
 
-    // =========================================================================
-    // 6. TAB 3: NAV & PLANS TABLE
-    // =========================================================================
-    function sortNavTable(col) {
-      if (navSort.col === col) {
-        navSort.dir = navSort.dir === 'desc' ? 'asc' : 'desc';
-      } else {
-        navSort = { col, dir: 'desc' };
-      }
+    // ==================== TAB 3: NAV & PLANS ====================
+    function sortNav(col) {
+      if (navSort.col === col) navSort.dir = navSort.dir === 'asc' ? 'desc' : 'asc';
+      else navSort = { col, dir: col === 'name' ? 'asc' : 'desc' };
       renderNavTable();
     }
 
     function renderNavTable() {
-      document.getElementById('nav-tab-date').textContent = state.navUpdatedAt;
-      const query = (document.getElementById('nav-search-input').value || '').trim().toLowerCase();
+      document.getElementById('nav-tab-date').textContent = state.navDate || '-';
+      const q = (document.getElementById('nav-search').value || '').trim().toLowerCase();
 
-      document.querySelectorAll('.sort-ind').forEach((el) => {
+      document.querySelectorAll('.nav-sort-ind').forEach((el) => {
         el.textContent = el.dataset.col === navSort.col ? (navSort.dir === 'desc' ? ' ↓' : ' ↑') : '';
       });
 
       const list = state.plans
-        .filter((p) => p.name.toLowerCase().includes(query) || p.short.toLowerCase().includes(query))
+        .filter((p) => p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))
         .sort((a, b) => {
           const mul = navSort.dir === 'desc' ? -1 : 1;
-          if (navSort.col === 'name') return a.name.localeCompare(b.name) * mul;
-          return ((a[navSort.col] || 0) - (b[navSort.col] || 0)) * mul;
+          if (navSort.col === 'name') return a.name.localeCompare(b.name, 'th') * mul;
+          return ((a[navSort.col] ?? -999) - (b[navSort.col] ?? -999)) * mul;
         });
 
-      const tbody = document.getElementById('nav-table-body');
-      tbody.innerHTML = list
+      document.getElementById('nav-table-body').innerHTML = list
         .map((p) => {
-          const held = state.holdings[p.id] && state.holdings[p.id].units > 0;
-          const pctCls = (v) => (v > 0 ? 'text-emerald-600 dark:text-emerald-400' : v < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500');
+          const held = state.holdings[p.id] > 0.00001;
+          const chgCls = p.chg1d > 0 ? 'text-emerald-500' : p.chg1d < 0 ? 'text-rose-500' : 'text-slate-400';
           return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <td class="py-3.5 pr-3">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
-                <span class="font-medium text-slate-900 dark:text-slate-100">${p.name}</span>
-                ${held ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">ถือครอง</span>` : ''}
+                <span class="font-medium">${p.name}</span>
+                ${held ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">ถือครอง</span>` : ''}
               </div>
             </td>
-            <td class="py-3.5 text-center">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold num ${
-                p.risk >= 6 ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : p.risk >= 4 ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-              }">${p.risk}</span>
+            <td class="py-3.5 text-xs text-slate-500 dark:text-slate-400">${p.risk}</td>
+            <td class="py-3.5 text-right num font-semibold">${formatNum(p.nav, 4)}</td>
+            <td class="py-3.5 text-right num font-medium ${chgCls}">${formatPct(p.chg1d)}</td>
+            <td class="py-3.5 text-right">
+              <button onclick="openEditNavModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 text-xs font-medium transition">
+                แก้ไข
+              </button>
             </td>
-            <td class="py-3.5 text-right num font-semibold text-slate-900 dark:text-slate-100">${formatNum(p.nav, 4)}</td>
-            <td class="py-3.5 text-right num ${pctCls(p.chg1d)}">${formatPct(p.chg1d)}</td>
-            <td class="py-3.5 text-right num ${pctCls(p.chg1m)}">${formatPct(p.chg1m)}</td>
-            <td class="py-3.5 text-right num font-medium ${pctCls(p.ytd)}">${formatPct(p.ytd)}</td>
-            <td class="py-3.5 text-right num font-medium ${pctCls(p.chg1y)}">${formatPct(p.chg1y)}</td>
           </tr>
         `;
         })
         .join('');
     }
 
-    // =========================================================================
-    // 7. TAB 4: RETIREMENT SIMULATOR
-    // =========================================================================
+    function openEditNavModal(planId) {
+      const p = getPlan(planId);
+      if (!p) return;
+      document.getElementById('edit-nav-plan-id').value = p.id;
+      document.getElementById('edit-nav-plan-name').textContent = p.name;
+      document.getElementById('edit-nav-value').value = p.nav.toFixed(4);
+      openModal('modal-edit-nav');
+    }
+
+    function submitSingleNavEdit(e) {
+      e.preventDefault();
+      const pid = document.getElementById('edit-nav-plan-id').value;
+      const newVal = parseFloat(document.getElementById('edit-nav-value').value);
+      const p = getPlan(pid);
+      if (p && newVal > 0) {
+        if (p.nav > 0 && newVal !== p.nav) p.chg1d = ((newVal - p.nav) / p.nav) * 100;
+        p.nav = newVal;
+        state.navDate = getTodayISO();
+        state.navSyncStatus = 'manual';
+        if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
+        saveState();
+        updateSyncStatusUI();
+        renderNavTable();
+        closeModal();
+        showToast(`อัปเดตราคา ${p.name} แล้ว`);
+      }
+    }
+
+    function togglePasteBox() {
+      document.getElementById('nav-paste-box').classList.toggle('hidden');
+    }
+
+    function parsePastedNav() {
+      const raw = document.getElementById('nav-paste-text').value || '';
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+      let count = 0;
+
+      // Sort plans by name length desc so specific names match first
+      const sortedPlans = [...state.plans].sort((a, b) => b.name.length - a.name.length);
+      lines.forEach((line) => {
+        const numMatch = line.match(/\b(\d{1,3}(?:,\d{3})*\.\d{4})\b/);
+        if (!numMatch) return;
+        const val = parseFloat(numMatch[1].replace(/,/g, ''));
+        if (!val || val <= 0) return;
+
+        const matched = sortedPlans.find((p) => line.includes(p.name));
+        if (matched) {
+          if (matched.nav > 0 && val !== matched.nav) matched.chg1d = ((val - matched.nav) / matched.nav) * 100;
+          matched.nav = val;
+          count++;
+        }
+      });
+
+      if (count === 0) {
+        showToast('ไม่พบชื่อแผนและตัวเลขทศนิยม 4 ตำแหน่งที่ตรงกัน', 'error');
+        return;
+      }
+
+      state.navDate = getTodayISO();
+      state.navSyncStatus = 'manual';
+      if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
+      saveState();
+      updateSyncStatusUI();
+      renderNavTable();
+      togglePasteBox();
+      document.getElementById('nav-paste-text').value = '';
+      showToast(`อัปเดตราคาจากข้อความสำเร็จ ${count} แผน`);
+    }
+
+    // ==================== TAB 4: RETIREMENT SIMULATOR ====================
     function initRetirementUI() {
       const r = state.retirement;
-      document.getElementById('ret-age').value = r.currentAge;
+      document.getElementById('ret-age').value = r.age;
       document.getElementById('ret-target-age').value = r.retireAge;
-      document.getElementById('ret-link-port').checked = r.useLinkedPort;
+      document.getElementById('ret-current-port').value = Math.round(r.currentPort);
       document.getElementById('ret-salary').value = r.salary;
       document.getElementById('ret-salary-growth').value = r.salaryGrowth;
       document.getElementById('ret-member-rate').value = r.memberRate;
       document.getElementById('ret-gov-rate').value = r.govRate;
       document.getElementById('ret-return').value = r.expectedReturn;
-      updateRetirement();
+      calcRetirement();
     }
 
-    function setRetPreset(rate) {
-      document.getElementById('ret-return').value = rate;
-      updateRetirement();
+    function pullLivePortToRetirement() {
+      const val = Math.round(calcPortfolio().totalValue);
+      document.getElementById('ret-current-port').value = val;
+      calcRetirement();
+      showToast('ดึงมูลค่าพอร์ตปัจจุบันมาคำนวณแล้ว');
     }
 
-    function updateRetirement() {
+    function calcRetirement() {
       const r = state.retirement;
-      r.currentAge = Math.max(18, Math.min(69, parseInt(document.getElementById('ret-age').value, 10) || 30));
-      r.retireAge = Math.max(r.currentAge + 1, Math.min(75, parseInt(document.getElementById('ret-target-age').value, 10) || 60));
-      r.useLinkedPort = document.getElementById('ret-link-port').checked;
-
-      const portInput = document.getElementById('ret-current-port');
-      if (r.useLinkedPort) {
-        const currentVal = Math.round(calcPortfolioSummary().totalValue);
-        portInput.value = currentVal;
-        portInput.disabled = true;
-      } else {
-        portInput.disabled = false;
-        r.customPort = Math.max(0, parseFloat(portInput.value) || 0);
-      }
-
-      const startPort = r.useLinkedPort ? calcPortfolioSummary().totalValue : r.customPort;
+      r.age = Math.max(18, Math.min(69, parseInt(document.getElementById('ret-age').value, 10) || 30));
+      r.retireAge = Math.max(r.age + 1, Math.min(75, parseInt(document.getElementById('ret-target-age').value, 10) || 60));
+      r.currentPort = Math.max(0, parseFloat(document.getElementById('ret-current-port').value) || 0);
       r.salary = Math.max(0, parseFloat(document.getElementById('ret-salary').value) || 0);
       r.salaryGrowth = Math.max(0, parseFloat(document.getElementById('ret-salary-growth').value) || 0);
-      r.memberRate = parseFloat(document.getElementById('ret-member-rate').value) || 3;
+      r.memberRate = parseFloat(document.getElementById('ret-member-rate').value) || 15;
       r.govRate = parseFloat(document.getElementById('ret-gov-rate').value) || 5;
-      r.expectedReturn = parseFloat(document.getElementById('ret-return').value) || 5;
+      r.expectedReturn = parseFloat(document.getElementById('ret-return').value) || 7;
 
-      document.getElementById('ret-member-rate-lbl').textContent = r.memberRate;
-      document.getElementById('ret-gov-rate-lbl').textContent = r.govRate;
+      document.getElementById('ret-member-lbl').textContent = r.memberRate;
+      document.getElementById('ret-gov-lbl').textContent = r.govRate;
       document.getElementById('ret-return-lbl').textContent = r.expectedReturn.toFixed(1);
-
       saveState();
 
-      // Year-by-year projection
-      const years = r.retireAge - r.currentAge;
-      const labels = [];
-      const principalSeries = [];
-      const gainsSeries = [];
+      const years = r.retireAge - r.age;
+      let balance = r.currentPort;
+      let principal = r.currentPort;
+      let sal = r.salary;
+      const rateTotal = (r.memberRate + r.govRate) / 100;
+      const retRate = r.expectedReturn / 100;
 
-      let balance = startPort;
-      let totalPrincipal = startPort;
-      let salary = r.salary;
-      const totalRate = (r.memberRate + r.govRate) / 100;
-      const annualRet = r.expectedReturn / 100;
+      const labels = [];
+      const pSeries = [];
+      const gSeries = [];
 
       for (let i = 1; i <= years; i++) {
-        const annualContrib = salary * 12 * totalRate;
-        totalPrincipal += annualContrib;
-        balance = (balance + annualContrib) * (1 + annualRet);
-        salary = salary * (1 + r.salaryGrowth / 100);
-
-        labels.push(`อายุ ${r.currentAge + i}`);
-        principalSeries.push(Math.round(totalPrincipal));
-        gainsSeries.push(Math.max(0, Math.round(balance - totalPrincipal)));
+        const yearlyAdd = sal * 12 * rateTotal;
+        principal += yearlyAdd;
+        balance = (balance + yearlyAdd) * (1 + retRate);
+        sal *= 1 + r.salaryGrowth / 100;
+        labels.push(`อายุ ${r.age + i}`);
+        pSeries.push(Math.round(principal));
+        gSeries.push(Math.max(0, Math.round(balance - principal)));
       }
-
-      const totalGains = Math.max(0, balance - totalPrincipal);
-      const monthly4Pct = (balance * 0.04) / 12;
 
       document.getElementById('ret-out-age').textContent = r.retireAge;
       document.getElementById('ret-out-years').textContent = years;
       document.getElementById('ret-out-total').textContent = formatTHB(balance, 0);
-      document.getElementById('ret-out-principal').textContent = formatTHB(totalPrincipal, 0);
-      document.getElementById('ret-out-gains').textContent = formatTHB(totalGains, 0);
-      document.getElementById('ret-out-monthly').textContent = formatTHB(monthly4Pct, 0) + ' / เดือน';
+      document.getElementById('ret-out-principal').textContent = formatTHB(principal, 0);
+      document.getElementById('ret-out-gain').textContent = formatTHB(Math.max(0, balance - principal), 0);
+      document.getElementById('ret-out-monthly').textContent = formatTHB((balance * 0.04) / 12, 0) + ' / เดือน';
 
-      // Render Stacked Chart
       const ctx = document.getElementById('retirementChart');
       if (!ctx) return;
       if (retireChartInst) retireChartInst.destroy();
 
       const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.2)';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
       const textColor = isDark ? '#94a3b8' : '#64748b';
 
       retireChartInst = new Chart(ctx, {
@@ -1617,34 +2021,16 @@
         data: {
           labels,
           datasets: [
-            {
-              label: 'เงินต้น + เงินนำส่งสะสม',
-              data: principalSeries,
-              backgroundColor: '#94a3b8',
-              borderRadius: 3,
-            },
-            {
-              label: 'ผลประโยชน์ดอกเบี้ยทบต้น',
-              data: gainsSeries,
-              backgroundColor: '#10b981',
-              borderRadius: 3,
-            },
+            { label: 'เงินต้น + นำส่งสะสม', data: pSeries, backgroundColor: '#64748b', borderRadius: 3 },
+            { label: 'ผลตอบแทนทบต้น', data: gSeries, backgroundColor: '#10b981', borderRadius: 3 },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } },
-            },
-            tooltip: {
-              callbacks: {
-                label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}`,
-              },
-            },
+            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}` } },
           },
           scales: {
             x: { stacked: true, grid: { display: false }, ticks: { color: textColor, maxTicksLimit: 8, font: { family: 'Prompt', size: 11 } } },
@@ -1662,359 +2048,24 @@
       });
     }
 
-    // =========================================================================
-    // 8. MODALS & ACTIONS (CONTRIBUTION, SYNC, SWITCH, NAV UPDATE)
-    // =========================================================================
-    function openModal(id) {
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
-      lucide.createIcons();
+    // ==================== TAB 5: SETTINGS & BACKUP ====================
+    function renderSettingsUI() {
+      document.getElementById('settings-feed-url').value = state.navFeedUrl || './data/nav-latest.json';
+      document.getElementById('settings-auto-fetch').checked = state.autoFetchNav !== false;
     }
 
-    function closeAllModals() {
-      document.getElementById('modal-backdrop').classList.add('hidden');
-      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
-    }
-
-    // --- 8A. Monthly Contribution ---
-    function openContributionModal() {
-      document.getElementById('contrib-date').value = getTodayISO();
-      document.getElementById('contrib-member').value = '';
-      document.getElementById('contrib-gov').value = '';
-      document.getElementById('contrib-note').value = '';
-
-      const select = document.getElementById('contrib-plan');
-      const hasHoldings = Object.values(state.holdings).some((h) => h && h.units > 0);
-      let opts = hasHoldings ? `<option value="auto_diy">จัดสรรอัตโนมัติตามสัดส่วนพอร์ตปัจจุบัน (DIY)</option>` : '';
-      opts += state.plans.map((p) => `<option value="${p.id}">${p.name} (NAV ${formatNum(p.nav, 4)})</option>`).join('');
-      select.innerHTML = opts;
-
-      openModal('modal-contribution');
-    }
-
-    function submitContribution(e) {
-      e.preventDefault();
-      const date = document.getElementById('contrib-date').value;
-      const memberAmt = parseFloat(document.getElementById('contrib-member').value) || 0;
-      const govAmt = parseFloat(document.getElementById('contrib-gov').value) || 0;
-      const totalAmt = memberAmt + govAmt;
-      const planChoice = document.getElementById('contrib-plan').value;
-      const note = document.getElementById('contrib-note').value.trim();
-
-      if (totalAmt <= 0) {
-        showToast('กรุณาระบุจำนวนเงินนำส่งมากกว่า 0', 'error');
-        return;
-      }
-
-      state.principal.member += memberAmt;
-      state.principal.gov += govAmt;
-
-      let details = '';
-      if (planChoice === 'auto_diy') {
-        const summary = calcPortfolioSummary();
-        summary.items.forEach((it) => {
-          const shareAmt = totalAmt * (it.weight / 100);
-          const unitsBought = shareAmt / it.plan.nav;
-          state.holdings[it.plan.id].units += unitsBought;
-          state.holdings[it.plan.id].cost = (state.holdings[it.plan.id].cost || 0) + shareAmt;
-        });
-        details = 'จัดสรรตามสัดส่วน DIY ปัจจุบัน';
-      } else {
-        const plan = getPlan(planChoice);
-        const unitsBought = totalAmt / plan.nav;
-        if (!state.holdings[plan.id]) state.holdings[plan.id] = { units: 0, cost: 0 };
-        state.holdings[plan.id].units += unitsBought;
-        state.holdings[plan.id].cost += totalAmt;
-        details = `${plan.name} (+${formatNum(unitsBought, 4)} หน่วย)`;
-      }
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'contribution',
-        memberAmt,
-        govAmt,
-        totalAmt,
-        details,
-        note,
-      });
-
-      recordSnapshot(date);
+    function saveAndTestFeed() {
+      state.navFeedUrl = document.getElementById('settings-feed-url').value.trim() || './data/nav-latest.json';
       saveState();
-      closeAllModals();
-      renderDashboard();
-      if (currentTab === 'journal') renderJournal();
-      showToast('บันทึกเงินนำส่งรายเดือนเรียบร้อยแล้ว');
+      fetchNavFromFeed(true);
     }
 
-    // --- 8B. Quick Sync from My GPF ---
-    function openSyncModal() {
-      document.getElementById('sync-date').value = getTodayISO();
-      document.getElementById('sync-member').value = state.principal.member || 0;
-      document.getElementById('sync-gov').value = state.principal.gov || 0;
-      document.getElementById('sync-note').value = '';
-
-      const container = document.getElementById('sync-plans-list');
-      container.innerHTML = state.plans
-        .map((p) => {
-          const units = state.holdings[p.id] ? state.holdings[p.id].units : 0;
-          return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-            <div class="min-w-0">
-              <p class="text-xs font-medium truncate">${p.name}</p>
-              <p class="text-[10px] text-slate-500 num">NAV ${formatNum(p.nav, 4)}</p>
-            </div>
-            <input type="number" data-plan-id="${p.id}" value="${units > 0 ? units.toFixed(4) : ''}" placeholder="0.0000" min="0" step="0.0001" class="sync-unit-input w-32 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs num text-right" />
-          </div>
-        `;
-        })
-        .join('');
-
-      openModal('modal-sync');
-    }
-
-    function submitSync(e) {
-      e.preventDefault();
-      const date = document.getElementById('sync-date').value;
-      const member = parseFloat(document.getElementById('sync-member').value) || 0;
-      const gov = parseFloat(document.getElementById('sync-gov').value) || 0;
-      const note = document.getElementById('sync-note').value.trim();
-
-      state.principal.member = member;
-      state.principal.gov = gov;
-      const newHoldings = {};
-      let totalVal = 0;
-
-      document.querySelectorAll('.sync-unit-input').forEach((inp) => {
-        const u = parseFloat(inp.value) || 0;
-        const pid = inp.dataset.planId;
-        if (u > 0) {
-          const p = getPlan(pid);
-          totalVal += u * p.nav;
-          newHoldings[pid] = { units: u, cost: 0 };
-        }
-      });
-
-      // Distribute principal proportionally as baseline cost
-      const totalP = member + gov;
-      Object.entries(newHoldings).forEach(([pid, h]) => {
-        const p = getPlan(pid);
-        const weight = totalVal > 0 ? (h.units * p.nav) / totalVal : 0;
-        h.cost = totalP * weight;
-      });
-
-      state.holdings = newHoldings;
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'sync',
-        totalAmt: totalVal,
-        details: `ซิงก์ยอดปัจจุบันจากแอป My GPF (${Object.keys(newHoldings).length} แผน)`,
-        note,
-      });
-
-      recordSnapshot(date);
+    function toggleAutoFetch() {
+      state.autoFetchNav = document.getElementById('settings-auto-fetch').checked;
       saveState();
-      closeAllModals();
-      renderDashboard();
-      if (currentTab === 'journal') renderJournal();
-      showToast('อัปเดตยอดพอร์ตจาก My GPF สำเร็จ');
+      showToast(state.autoFetchNav ? 'เปิดการดึง NAV อัตโนมัติเมื่อเปิดแอปแล้ว' : 'ปิดการดึง NAV อัตโนมัติแล้ว');
     }
 
-    // --- 8C. Switch / Rebalance ---
-    function openSwitchModal() {
-      const heldIds = Object.keys(state.holdings).filter((id) => state.holdings[id] && state.holdings[id].units > 0);
-      if (heldIds.length === 0) {
-        showToast('ยังไม่มีแผนที่ถือครองสำหรับสับเปลี่ยน', 'error');
-        return;
-      }
-
-      document.getElementById('switch-date').value = getTodayISO();
-      document.getElementById('switch-amount').value = '';
-      document.getElementById('switch-note').value = '';
-
-      document.getElementById('switch-from').innerHTML = heldIds
-        .map((id) => {
-          const p = getPlan(id);
-          return `<option value="${id}">${p.name}</option>`;
-        })
-        .join('');
-
-      document.getElementById('switch-to').innerHTML = state.plans.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
-      updateSwitchHint();
-      openModal('modal-switch');
-    }
-
-    function updateSwitchHint() {
-      const fromId = document.getElementById('switch-from').value;
-      const p = getPlan(fromId);
-      const h = state.holdings[fromId];
-      if (p && h) {
-        const val = h.units * p.nav;
-        document.getElementById('switch-from-hint').textContent = `ถือครองอยู่ ${formatNum(h.units, 4)} หน่วย (มูลค่าประมาณ ${formatTHB(val)})`;
-      }
-    }
-
-    function fillSwitchAll() {
-      const fromId = document.getElementById('switch-from').value;
-      const p = getPlan(fromId);
-      const h = state.holdings[fromId];
-      if (p && h) {
-        document.getElementById('switch-amount').value = (h.units * p.nav).toFixed(2);
-      }
-    }
-
-    function submitSwitch(e) {
-      e.preventDefault();
-      const date = document.getElementById('switch-date').value;
-      const fromId = document.getElementById('switch-from').value;
-      const toId = document.getElementById('switch-to').value;
-      const amt = parseFloat(document.getElementById('switch-amount').value) || 0;
-      const note = document.getElementById('switch-note').value.trim();
-
-      if (fromId === toId) {
-        showToast('แผนต้นทางและปลายทางต้องไม่ซ้ำกัน', 'error');
-        return;
-      }
-
-      const fromPlan = getPlan(fromId);
-      const toPlan = getPlan(toId);
-      const fromHolding = state.holdings[fromId];
-      const maxVal = fromHolding.units * fromPlan.nav;
-
-      if (amt <= 0 || amt > maxVal + 1) {
-        showToast('จำนวนเงินเกินมูลค่าที่ถือครองในแผนต้นทาง', 'error');
-        return;
-      }
-
-      const ratio = Math.min(1, amt / maxVal);
-      const unitsOut = fromHolding.units * ratio;
-      const costOut = (fromHolding.cost || 0) * ratio;
-      const unitsIn = amt / toPlan.nav;
-
-      fromHolding.units -= unitsOut;
-      fromHolding.cost = Math.max(0, (fromHolding.cost || 0) - costOut);
-      if (fromHolding.units < 0.0001) delete state.holdings[fromId];
-
-      if (!state.holdings[toId]) state.holdings[toId] = { units: 0, cost: 0 };
-      state.holdings[toId].units += unitsIn;
-      state.holdings[toId].cost += costOut;
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'switch',
-        fromPlanId: fromId,
-        toPlanId: toId,
-        totalAmt: amt,
-        details: `${fromPlan.name} → ${toPlan.name}`,
-        note,
-      });
-
-      recordSnapshot(date);
-      saveState();
-      closeAllModals();
-      renderDashboard();
-      if (currentTab === 'journal') renderJournal();
-      showToast('บันทึกการสับเปลี่ยนแผนเรียบร้อยแล้ว');
-    }
-
-    // --- 8D. Update NAV Modal (Manual + Smart Paste) ---
-    function openNavUpdateModal() {
-      document.getElementById('nav-manual-date').value = state.navUpdatedAt || getTodayISO();
-      const list = document.getElementById('nav-manual-list');
-      list.innerHTML = state.plans
-        .map(
-          (p) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-          <span class="text-xs font-medium truncate">${p.name}</span>
-          <input type="number" data-plan-id="${p.id}" value="${p.nav.toFixed(4)}" min="0.0001" step="0.0001" required class="nav-manual-input w-28 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs num text-right" />
-        </div>
-      `
-        )
-        .join('');
-
-      document.getElementById('nav-paste-input').value = '';
-      switchNavModalTab('manual');
-      openModal('modal-nav');
-    }
-
-    function switchNavModalTab(mode) {
-      const isManual = mode === 'manual';
-      document.getElementById('nav-panel-manual').classList.toggle('hidden', !isManual);
-      document.getElementById('nav-panel-paste').classList.toggle('hidden', isManual);
-
-      document.getElementById('nav-tab-btn-manual').className = `py-2 rounded-lg text-xs font-semibold transition ${
-        isManual ? 'bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white' : 'text-slate-500'
-      }`;
-      document.getElementById('nav-tab-btn-paste').className = `py-2 rounded-lg text-xs font-semibold transition ${
-        !isManual ? 'bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white' : 'text-slate-500'
-      }`;
-    }
-
-    function submitManualNav(e) {
-      e.preventDefault();
-      const newDate = document.getElementById('nav-manual-date').value;
-      document.querySelectorAll('.nav-manual-input').forEach((inp) => {
-        const p = getPlan(inp.dataset.planId);
-        const newVal = parseFloat(inp.value);
-        if (p && newVal > 0) {
-          if (p.nav > 0 && newVal !== p.nav) {
-            p.chg1d = ((newVal - p.nav) / p.nav) * 100;
-          }
-          p.nav = newVal;
-        }
-      });
-      state.navUpdatedAt = newDate;
-      recordSnapshot(newDate);
-      saveState();
-      closeAllModals();
-      renderDashboard();
-      renderNavTable();
-      showToast('อัปเดตราคา NAV เรียบร้อยแล้ว');
-    }
-
-    function parseAndApplyNav() {
-      const text = document.getElementById('nav-paste-input').value || '';
-      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-      let updatedCount = 0;
-
-      lines.forEach((line) => {
-        // Match a floating point number like 25.4821
-        const numMatch = line.match(/(\d+\.\d{2,4})/);
-        if (!numMatch) return;
-        const val = parseFloat(numMatch[1]);
-        if (!val || val <= 0) return;
-
-        // Find matching plan by full name or short name
-        const matchedPlan = state.plans.find((p) => line.includes(p.name) || line.includes(p.short));
-        if (matchedPlan) {
-          if (matchedPlan.nav > 0 && val !== matchedPlan.nav) {
-            matchedPlan.chg1d = ((val - matchedPlan.nav) / matchedPlan.nav) * 100;
-          }
-          matchedPlan.nav = val;
-          updatedCount++;
-        }
-      });
-
-      if (updatedCount === 0) {
-        showToast('ไม่พบชื่อแผนและตัวเลข NAV ที่ตรงกัน กรุณาตรวจสอบข้อความที่วาง', 'error');
-        return;
-      }
-
-      state.navUpdatedAt = getTodayISO();
-      recordSnapshot(state.navUpdatedAt);
-      saveState();
-      closeAllModals();
-      renderDashboard();
-      renderNavTable();
-      showToast(`วิเคราะห์และอัปเดต NAV สำเร็จ ${updatedCount} แผน`);
-    }
-
-    // =========================================================================
-    // 9. SETTINGS, EXPORT / IMPORT, FEED & CONFIRM MODALS
-    // =========================================================================
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2027,14 +2078,14 @@
     }
 
     function exportCSV() {
-      const headers = ['Date', 'Type', 'Details', 'TotalAmount', 'MemberAmount', 'GovAmount', 'Note'];
+      const headers = ['Date', 'Type', 'Summary', 'TotalValue', 'Personal', 'Gov', 'Note'];
       const rows = state.transactions.map((t) => [
         t.date,
         t.type,
-        `"${(t.details || '').replace(/"/g, '""')}"`,
-        t.totalAmt || 0,
-        t.memberAmt || 0,
-        t.govAmt || 0,
+        `"${(t.summary || '').replace(/"/g, '""')}"`,
+        t.totalValue || 0,
+        t.personal || 0,
+        t.gov || 0,
         `"${(t.note || '').replace(/"/g, '""')}"`,
       ]);
       const csv = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
@@ -2042,133 +2093,105 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `gpf-journal-transactions-${getTodayISO()}.csv`;
+      a.download = `gpf-journal-history-${getTodayISO()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('ดาวน์โหลดไฟล์ประวัติ CSV แล้ว');
     }
 
-    function importJSON(event) {
-      const file = event.target.files[0];
+    function importJSON(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = (ev) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.plans)) throw new Error('Invalid format');
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.plans)) throw new Error('Invalid JSON');
           state = parsed;
           saveState();
           applyTheme();
           renderDemoBanner();
-          renderDashboard();
+          updateSyncStatusUI();
+          refreshCurrentView();
           showToast('นำเข้าข้อมูลสำรองเรียบร้อยแล้ว');
-        } catch (err) {
-          showToast('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ JSON ที่ส่งออกจาก GPF Journal', 'error');
+        } catch {
+          showToast('ไฟล์สำรองไม่ถูกต้อง', 'error');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+      e.target.value = '';
     }
 
-    async function fetchNavFeed() {
-      const url = document.getElementById('nav-feed-url').value.trim();
-      state.navFeedUrl = url;
-      saveState();
-      if (!url) {
-        showToast('กรุณากรอก URL ของไฟล์ JSON Feed', 'error');
-        return;
-      }
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (!data || !data.plans) throw new Error('Invalid schema');
-
-        let count = 0;
-        Object.entries(data.plans).forEach(([pid, val]) => {
-          const p = getPlan(pid);
-          if (p && typeof val === 'number' && val > 0) {
-            p.nav = val;
-            count++;
-          }
-        });
-        if (data.updatedAt) state.navUpdatedAt = data.updatedAt;
-        recordSnapshot(state.navUpdatedAt);
-        saveState();
-        renderDashboard();
-        renderNavTable();
-        showToast(`ดึงข้อมูล NAV สำเร็จ ${count} แผน`);
-      } catch (err) {
-        showToast('ไม่สามารถดึงข้อมูลจาก URL นี้ได้ (ตรวจสอบ CORS หรือรูปแบบ JSON)', 'error');
-      }
+    // ==================== MODALS & TOASTS ====================
+    function openModal(id) {
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    function openConfirmModal(title, message, onConfirm) {
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
+    }
+
+    function openConfirm(title, message, onConfirm) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
-      const okBtn = document.getElementById('confirm-ok-btn');
-      okBtn.onclick = () => {
-        closeAllModals();
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeModal();
         onConfirm();
       };
       openModal('modal-confirm');
     }
 
     function promptStartFresh() {
-      openConfirmModal(
-        'เริ่มบันทึกพอร์ตจริงของคุณ',
-        'ระบบจะล้างข้อมูลตัวอย่างทั้งหมดเพื่อให้คุณเริ่มกรอกยอดพอร์ต กบข. จริงของคุณ ยืนยันหรือไม่?',
-        () => {
-          state = createEmptyState();
-          saveState();
-          renderDemoBanner();
-          switchTab('dashboard');
-          showToast('ล้างข้อมูลเรียบร้อย พร้อมบันทึกพอร์ตจริงของคุณแล้ว');
-          setTimeout(() => openSyncModal(), 350);
-        }
-      );
+      openConfirm('เริ่มบันทึกพอร์ตจริงของคุณ', 'ระบบจะล้างข้อมูลตัวอย่างทั้งหมด (แต่คงราคา NAV ล่าสุดไว้) เพื่อให้คุณเริ่มกรอกยอดพอร์ต กบข. จริงของคุณ ยืนยันหรือไม่?', () => {
+        state = createEmptyState();
+        saveState();
+        renderDemoBanner();
+        goToJournalMode('sync');
+        showToast('ล้างข้อมูลเรียบร้อย กรอกยอดจากแอป My GPF ได้เลย');
+      });
     }
 
     function promptResetDemo() {
-      openConfirmModal(
-        'โหลดข้อมูลตัวอย่างอีกครั้ง',
-        'ข้อมูลปัจจุบันทั้งหมดจะถูกแทนที่ด้วยข้อมูลตัวอย่าง ยืนยันหรือไม่?',
-        () => {
-          const prevTheme = state.theme;
-          state = createDemoState();
-          state.theme = prevTheme;
-          saveState();
-          renderDemoBanner();
-          switchTab('dashboard');
-          showToast('โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว');
-        }
-      );
+      openConfirm('โหลดข้อมูลตัวอย่างอีกครั้ง', 'ข้อมูลพอร์ตปัจจุบันทั้งหมดจะถูกแทนที่ด้วยข้อมูลตัวอย่าง ยืนยันหรือไม่?', () => {
+        const curTheme = state.theme;
+        state = createDemoState();
+        state.theme = curTheme;
+        saveState();
+        renderDemoBanner();
+        switchTab('dashboard');
+        if (state.autoFetchNav) fetchNavFromFeed(false);
+        showToast('โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว');
+      });
     }
 
-    function showToast(message, type = 'success') {
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium text-white transition-all duration-300 ${
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium text-white transition-all duration-300 ${
         type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
       }`;
-      el.textContent = message;
+      el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
         setTimeout(() => el.remove(), 300);
-      }, 3000);
+      }, 3200);
     }
 
-    // =========================================================================
-    // 10. INITIALIZATION
-    // =========================================================================
+    // ==================== BOOTSTRAP ====================
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme();
       renderDemoBanner();
       renderNavigation();
+      updateSyncStatusUI();
       renderDashboard();
-      lucide.createIcons();
+      if (state.autoFetchNav !== false) {
+        fetchNavFromFeed(false);
+      }
     });
   </script>
 </body>
