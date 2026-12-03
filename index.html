@@ -655,7 +655,7 @@
                 <div class="space-y-0.5">
                   <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">โหมดเพดานเงินเดือนเมื่อชนขั้นสูงของระดับ</p>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    เลือกได้ระหว่าง <strong>ตันตามเพดานระดับ</strong> (รับค่าตอบแทนพิเศษ) หรือ <strong>ไหล/ทะลุขั้นระดับถัดไป</strong> (ใช้ฐานบนของระดับเดิมตามเกณฑ์ ก.พ.)
+                    เลือกได้ระหว่าง <strong>ตันตามเพดานระดับ</strong> (รับค่าตอบแทนพิเศษ) หรือ <strong>ไหล/ทะลุขั้นระดับถัดไป</strong> (รับเงินเดือนไหลขึ้นได้ถึงขั้นสูงของระดับถัดไป)
                   </p>
                 </div>
                 <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-900 p-1 shrink-0 self-start sm:self-center">
@@ -1417,6 +1417,7 @@
       'gpf_journal_app_v1',
     ];
 
+    // Map legacy OCSC level IDs to current audited IDs
     const LEGACY_LEVEL_MAP = {
       exe_hi: 'exec-high',
       exe_pri: 'exec-low',
@@ -1438,24 +1439,24 @@
     // AUDITED & VERIFIED OCSC TABLE (เอกสารแนบท้าย ๖, กฎ ก.พ. ว่าด้วยการเลื่อนเงินเดือน 1 ต.ค. 2560 เป็นต้นไป)
     const OCSC_TABLE = [
       // 1. บริหาร
-      { id: 'exec-high', cat: 'executive', catLabel: 'บริหาร', name: 'สูง', fullName: 'บริหาร สูง', lowerMin: 29980, lowerMax: 69910, lowerBase: 69910, upperMin: 69920, upperMax: 76800, upperBase: 71700, overflowCap: 76800, overflowLabel: null, nextLevelId: null, note: '' },
-      { id: 'exec-low', cat: 'executive', catLabel: 'บริหาร', name: 'ต้น', fullName: 'บริหาร ต้น', lowerMin: 24400, lowerMax: 62730, lowerBase: 62210, upperMin: 62740, upperMax: 74320, upperBase: 68530, overflowCap: 76800, overflowLabel: 'บริหาร สูง', nextLevelId: 'exec-high', note: '' },
+      { id: 'exec-high', cat: 'executive', catLabel: 'บริหาร', name: 'สูง', fullName: 'บริหาร สูง', lowerMin: 29980, lowerMax: 69740, lowerBase: 67910, upperMin: 69750, upperMax: 76800, upperBase: 71700, nextLevelId: null, note: '' },
+      { id: 'exec-low', cat: 'executive', catLabel: 'บริหาร', name: 'ต้น', fullName: 'บริหาร ต้น', lowerMin: 24400, lowerMax: 62730, lowerBase: 62210, upperMin: 62740, upperMax: 74320, upperBase: 68530, nextLevelId: 'exec-high', note: '' },
       // 2. อำนวยการ
-      { id: 'mgr-high', cat: 'managerial', catLabel: 'อำนวยการ', name: 'สูง', fullName: 'อำนวยการ สูง', lowerMin: 24400, lowerMax: 52320, lowerBase: 52320, upperMin: 52330, upperMax: 70360, upperBase: 60990, overflowCap: 74320, overflowLabel: 'บริหาร ต้น', nextLevelId: 'exec-low', note: '' },
-      { id: 'mgr-low', cat: 'managerial', catLabel: 'อำนวยการ', name: 'ต้น', fullName: 'อำนวยการ ต้น', lowerMin: 19860, lowerMax: 43080, lowerBase: 37210, upperMin: 43090, upperMax: 59500, upperBase: 51290, overflowCap: 70360, overflowLabel: 'อำนวยการ สูง', nextLevelId: 'mgr-high', note: '' },
+      { id: 'mgr-high', cat: 'managerial', catLabel: 'อำนวยการ', name: 'สูง', fullName: 'อำนวยการ สูง', lowerMin: 24400, lowerMax: 52320, lowerBase: 52320, upperMin: 52330, upperMax: 70360, upperBase: 60990, nextLevelId: 'exec-low', note: '' },
+      { id: 'mgr-low', cat: 'managerial', catLabel: 'อำนวยการ', name: 'ต้น', fullName: 'อำนวยการ ต้น', lowerMin: 19860, lowerMax: 43080, lowerBase: 37210, upperMin: 43090, upperMax: 59500, upperBase: 51290, nextLevelId: 'mgr-high', note: '' },
       // 3. วิชาการ
-      { id: 'k5-2', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ขั้นสูง ๒*)', fullName: 'วิชาการ ทรงคุณวุฒิ (ขั้นสูง ๒*)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 76800, upperBase: 68560, overflowCap: 76800, overflowLabel: null, nextLevelId: null, note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
-      { id: 'k5-1', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ปกติ ๑)', fullName: 'วิชาการ ทรงคุณวุฒิ (ปกติ ๑)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 74320, upperBase: 66700, overflowCap: 76800, overflowLabel: 'ทรงคุณวุฒิ (ขั้นสูง)', nextLevelId: null, note: '' },
-      { id: 'k4', cat: 'academic', catLabel: 'วิชาการ', name: 'เชี่ยวชาญ', fullName: 'วิชาการ เชี่ยวชาญ', lowerMin: 24400, lowerMax: 50320, lowerBase: 50320, upperMin: 50330, upperMax: 69040, upperBase: 59630, overflowCap: 74320, overflowLabel: 'ทรงคุณวุฒิ', nextLevelId: 'k5-1', note: '' },
-      { id: 'k3', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการพิเศษ', fullName: 'วิชาการ ชำนาญการพิเศษ', lowerMin: 19860, lowerMax: 40270, lowerBase: 37200, upperMin: 40280, upperMax: 58390, upperBase: 49330, overflowCap: 69040, overflowLabel: 'เชี่ยวชาญ', nextLevelId: 'k4', note: '' },
-      { id: 'k2', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการ', fullName: 'วิชาการ ชำนาญการ', lowerMin: 13160, lowerMax: 29330, lowerBase: 24410, upperMin: 29340, upperMax: 43600, upperBase: 36470, overflowCap: 58390, overflowLabel: 'ชำนาญการพิเศษ', nextLevelId: 'k3', note: '' },
-      { id: 'k1', cat: 'academic', catLabel: 'วิชาการ', name: 'ปฏิบัติการ', fullName: 'วิชาการ ปฏิบัติการ', lowerMin: 7140, lowerMax: 20950, lowerBase: 17980, upperMin: 20960, upperMax: 26900, upperBase: 23930, overflowCap: 43600, overflowLabel: 'ชำนาญการ', nextLevelId: 'k2', note: '' },
+      { id: 'k5-2', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ขั้นสูง ๒*)', fullName: 'วิชาการ ทรงคุณวุฒิ (ขั้นสูง ๒*)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 76800, upperBase: 69560, nextLevelId: null, note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
+      { id: 'k5-1', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ปกติ ๑)', fullName: 'วิชาการ ทรงคุณวุฒิ (ปกติ ๑)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 74320, upperBase: 66700, nextLevelId: null, note: '' },
+      { id: 'k4', cat: 'academic', catLabel: 'วิชาการ', name: 'เชี่ยวชาญ', fullName: 'วิชาการ เชี่ยวชาญ', lowerMin: 24400, lowerMax: 50320, lowerBase: 50320, upperMin: 50330, upperMax: 69040, upperBase: 59630, nextLevelId: 'k5-1', note: '' },
+      { id: 'k3', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการพิเศษ', fullName: 'วิชาการ ชำนาญการพิเศษ', lowerMin: 19860, lowerMax: 40270, lowerBase: 37200, upperMin: 40280, upperMax: 58390, upperBase: 49330, nextLevelId: 'k4', note: '' },
+      { id: 'k2', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการ', fullName: 'วิชาการ ชำนาญการ', lowerMin: 13160, lowerMax: 29330, lowerBase: 24410, upperMin: 29340, upperMax: 43600, upperBase: 36470, nextLevelId: 'k3', note: '' },
+      { id: 'k1', cat: 'academic', catLabel: 'วิชาการ', name: 'ปฏิบัติการ', fullName: 'วิชาการ ปฏิบัติการ', lowerMin: 7140, lowerMax: 20950, lowerBase: 17980, upperMin: 20960, upperMax: 26900, upperBase: 23930, nextLevelId: 'k2', note: '' },
       // 4. ทั่วไป
-      { id: 'o4', cat: 'general', catLabel: 'ทั่วไป', name: 'ทักษะพิเศษ', fullName: 'ทั่วไป ทักษะพิเศษ', lowerMin: 48220, lowerMax: 58630, lowerBase: 53430, upperMin: 58640, upperMax: 69040, upperBase: 63840, overflowCap: 74320, overflowLabel: 'ทรงคุณวุฒิ', nextLevelId: null, note: '' },
-      { id: 'o3-2', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ขั้นสูง ๒*)', fullName: 'ทั่วไป อาวุโส (ขั้นสูง ๒*)', lowerMin: 15410, lowerMax: 35120, lowerBase: 32250, upperMin: 35130, upperMax: 54820, upperBase: 44970, overflowCap: 69040, overflowLabel: 'ทักษะพิเศษ', nextLevelId: 'o4', note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
-      { id: 'o3-1', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ปกติ ๑)', fullName: 'ทั่วไป อาวุโส (ปกติ ๑)', lowerMin: 15410, lowerMax: 32250, lowerBase: 32250, upperMin: 32260, upperMax: 41620, upperBase: 35070, overflowCap: 69040, overflowBase: 44970, overflowLabel: 'อาวุโส (ขั้นสูง)/ทักษะพิเศษ', nextLevelId: 'o4', note: '' },
-      { id: 'o2', cat: 'general', catLabel: 'ทั่วไป', name: 'ชำนาญงาน', fullName: 'ทั่วไป ชำนาญงาน', lowerMin: 10190, lowerMax: 24470, lowerBase: 18480, upperMin: 24480, upperMax: 38750, upperBase: 31610, overflowCap: 54820, overflowLabel: 'อาวุโส (ขั้นสูง)', nextLevelId: 'o3-1', note: '' },
-      { id: 'o1', cat: 'general', catLabel: 'ทั่วไป', name: 'ปฏิบัติงาน', fullName: 'ทั่วไป ปฏิบัติงาน', lowerMin: 4870, lowerMax: 15210, lowerBase: 12310, upperMin: 15220, upperMax: 21010, upperBase: 18110, overflowCap: 38750, overflowLabel: 'ชำนาญงาน', nextLevelId: 'o2', note: '' },
+      { id: 'o4', cat: 'general', catLabel: 'ทั่วไป', name: 'ทักษะพิเศษ', fullName: 'ทั่วไป ทักษะพิเศษ', lowerMin: 48220, lowerMax: 58630, lowerBase: 53470, upperMin: 58640, upperMax: 69040, upperBase: 63840, nextLevelId: null, note: '' },
+      { id: 'o3-2', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ขั้นสูง ๒*)', fullName: 'ทั่วไป อาวุโส (ขั้นสูง ๒*)', lowerMin: 15410, lowerMax: 35120, lowerBase: 32250, upperMin: 35130, upperMax: 54820, upperBase: 44970, nextLevelId: 'o4', note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
+      { id: 'o3-1', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ปกติ ๑)', fullName: 'ทั่วไป อาวุโส (ปกติ ๑)', lowerMin: 15410, lowerMax: 32250, lowerBase: 32250, upperMin: 32260, upperMax: 41620, upperBase: 35070, nextLevelId: 'o4', note: '' },
+      { id: 'o2', cat: 'general', catLabel: 'ทั่วไป', name: 'ชำนาญงาน', fullName: 'ทั่วไป ชำนาญงาน', lowerMin: 10190, lowerMax: 24470, lowerBase: 18480, upperMin: 24480, upperMax: 38750, upperBase: 31610, nextLevelId: 'o3-1', note: '' },
+      { id: 'o1', cat: 'general', catLabel: 'ทั่วไป', name: 'ปฏิบัติงาน', fullName: 'ทั่วไป ปฏิบัติงาน', lowerMin: 4870, lowerMax: 15210, lowerBase: 12310, upperMin: 15220, upperMax: 21010, upperBase: 18110, nextLevelId: 'o2', note: '' },
     ];
 
     const CIVIL_CHECKLIST_ITEMS = [
@@ -1506,7 +1507,7 @@
 
     function defaultSalaryPlan() {
       return {
-        levelId: 'k2',
+        levelId: 'k2', // Default: วิชาการ ชำนาญการ
         currentSalary: 25000,
         age: 30,
         retireAge: 60,
@@ -1641,10 +1642,14 @@
       return OCSC_TABLE.some((l) => l.id === mapped) ? mapped : 'k2';
     }
 
+    /**
+     * Normalizes & migrates state from any previous version cleanly without wiping user data.
+     */
     function normalizeState(raw) {
       const base = createDemoState();
       const s = { ...base, ...raw };
 
+      // 1. Plans (preserve saved NAVs while enforcing exact 14 GPF plans)
       const savedNavById = {};
       if (Array.isArray(raw.plans)) {
         raw.plans.forEach((p) => {
@@ -1657,6 +1662,7 @@
         return saved ? { ...dp, nav: saved.nav, chg1d: saved.chg1d } : { ...dp };
       });
 
+      // 2. Holdings
       const normHoldings = {};
       if (raw.holdings && typeof raw.holdings === 'object') {
         Object.entries(raw.holdings).forEach(([k, v]) => {
@@ -1667,11 +1673,13 @@
       }
       s.holdings = normHoldings;
 
+      // 3. Principal
       s.principal = {
         personal: Number(raw.principal?.personal ?? raw.principal?.member ?? 0) || 0,
         gov: Number(raw.principal?.gov ?? 0) || 0,
       };
 
+      // 4. Transactions
       s.transactions = Array.isArray(raw.transactions)
         ? raw.transactions.map((t) => ({
             id: t.id || 'tx_' + Math.random().toString(36).slice(2),
@@ -1685,8 +1693,10 @@
           }))
         : [];
 
+      // 5. Snapshots
       s.snapshots = Array.isArray(raw.snapshots) ? raw.snapshots : [];
 
+      // 6. Retirement Config
       const r = raw.retirement || {};
       const defR = defaultRetirementConfig(0);
       s.retirement = {
@@ -1707,11 +1717,13 @@
         manualFinalSalary: Number(r.manualFinalSalary ?? r.manualAvg60Salary ?? defR.manualFinalSalary) || defR.manualFinalSalary,
       };
 
+      // 7. Feed URL & Theme
       s.navFeedUrl = raw.navFeedUrl || raw.feedUrl || './data/nav-latest.json';
       s.autoFetchNav = raw.autoFetchNav !== false;
       s.navDate = raw.navDate || raw.navUpdatedAt || '2026-11-30';
       s.theme = raw.theme === 'light' ? 'light' : 'dark';
 
+      // 8. Salary Plan (migrate legacy level IDs)
       const defSal = defaultSalaryPlan();
       const rawSal = raw.salaryPlan || {};
       const migratedPromos = Array.isArray(rawSal.promotions)
@@ -1735,6 +1747,7 @@
 
     function loadState() {
       try {
+        // First check preferred keys in priority order
         for (const key of PREFERRED_MIGRATION_KEYS) {
           const rawStr = localStorage.getItem(key);
           if (rawStr) {
@@ -1746,6 +1759,7 @@
             }
           }
         }
+        // Fallback: scan any key starting with 'gpf_journal'
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (k && k.startsWith('gpf_journal')) {
@@ -1861,60 +1875,6 @@
       }
     }
 
-    /**
-     * คำนวณบำนาญสมาชิก กบข. (มาตรา 63) และบำเหน็จดำรงชีพ 3 ช่วงอายุ
-     */
-    function computeGpfPension(avg60Salary, finalSalary, rawServiceYears, retireAge) {
-      const serviceYearsCalc = Math.floor(rawServiceYears) + (rawServiceYears % 1 >= 0.5 ? 1 : 0);
-      const eligibleByAge = retireAge >= 50 && serviceYearsCalc >= 10;
-      const eligibleByService = serviceYearsCalc >= 25;
-      const isEligible = eligibleByAge || eligibleByService;
-
-      let pensionMonthly = 0;
-      let rawPension = 0;
-      let capPension = avg60Salary * 0.7;
-      let isCapped70 = false;
-      let pensionPct = 0;
-
-      if (isEligible && avg60Salary > 0) {
-        rawPension = (avg60Salary * serviceYearsCalc) / 50;
-        if (rawPension > capPension) {
-          pensionMonthly = capPension;
-          isCapped70 = true;
-        } else {
-          pensionMonthly = rawPension;
-        }
-        pensionPct = (pensionMonthly / avg60Salary) * 100;
-      }
-
-      const living15x = pensionMonthly * 15;
-      const tier1 = isEligible ? Math.min(living15x, 200000) : 0;
-      const add2 = isEligible ? Math.max(0, Math.min(living15x, 400000) - tier1) : 0;
-      const add3 = isEligible ? Math.max(0, Math.min(living15x, 500000) - tier1 - add2) : 0;
-      const livingMaxTotal = tier1 + add2 + add3;
-      const deathBenefit = isEligible ? Math.max(0, pensionMonthly * 30 - livingMaxTotal) : 0;
-      const gratuityIfIneligible = finalSalary * serviceYearsCalc;
-
-      return {
-        serviceYearsCalc,
-        isEligible,
-        eligibleByAge,
-        eligibleByService,
-        pensionMonthly,
-        rawPension,
-        capPension,
-        isCapped70,
-        pensionPct,
-        living15x,
-        tier1,
-        add2,
-        add3,
-        livingMaxTotal,
-        deathBenefit,
-        gratuityIfIneligible,
-      };
-    }
-
     // =========================================================================
     // 3. AUTO NAV FEED SYNC WITH CACHE-BUSTING
     // =========================================================================
@@ -1964,6 +1924,7 @@
         state.navDate = feedDate;
         state.navSyncStatus = 'synced';
 
+        // Fetch nav-history.json with cache-busting to compute daily % change
         if (url.includes('nav-latest.json')) {
           try {
             const baseHistUrl = url.replace('nav-latest.json', 'nav-history.json');
@@ -2349,3 +2310,1069 @@
         const btn = document.getElementById('jmode-btn-' + m);
         const panel = document.getElementById('jpanel-' + m);
         const active = m === mode;
+        btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center ${
+          active ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm font-semibold' : 'text-slate-500 dark:text-slate-400'
+        }`;
+        panel.classList.toggle('hidden', !active);
+      });
+
+      if (mode === 'sync') initSyncForm();
+      if (mode === 'dca') initDcaForm();
+      if (mode === 'switch') initSwitchForm();
+    }
+
+    function planOptionsHTML(selectedId = '') {
+      return state.plans
+        .map((p) => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${p.name} (NAV ${formatNum(p.nav, 4)})</option>`)
+        .join('');
+    }
+
+    // --- Mode A: Sync from My GPF ---
+    function initSyncForm() {
+      document.getElementById('sync-date').value = getTodayISO();
+      document.getElementById('sync-personal').value = state.principal.personal || '';
+      document.getElementById('sync-gov').value = state.principal.gov || '';
+      document.getElementById('sync-note').value = '';
+
+      const container = document.getElementById('sync-plan-rows');
+      container.innerHTML = '';
+      const heldEntries = Object.entries(state.holdings).filter(([, u]) => Number(u) > 0);
+      if (heldEntries.length > 0) {
+        heldEntries.forEach(([pid, units]) => addSyncPlanRow(pid, units));
+      } else {
+        addSyncPlanRow('global-equity', '');
+      }
+    }
+
+    function addSyncPlanRow(planId = 'main', units = '') {
+      const container = document.getElementById('sync-plan-rows');
+      const row = document.createElement('div');
+      row.className = 'sync-row flex flex-col sm:flex-row gap-2';
+      row.innerHTML = `
+        <select class="sync-plan-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
+        <div class="flex gap-2">
+          <input type="number" class="sync-unit-inp w-full sm:w-40 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="0" step="0.0001" placeholder="จำนวนหน่วย" value="${units !== '' ? Number(units).toFixed(4) : ''}" required />
+          <button type="button" onclick="this.closest('.sync-row').remove()" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบแถว">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function submitSyncForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('sync-date').value;
+      const personal = parseFloat(document.getElementById('sync-personal').value) || 0;
+      const gov = parseFloat(document.getElementById('sync-gov').value) || 0;
+      const note = document.getElementById('sync-note').value.trim();
+
+      const newHoldings = {};
+      document.querySelectorAll('.sync-row').forEach((row) => {
+        const pid = row.querySelector('.sync-plan-sel').value;
+        const u = parseFloat(row.querySelector('.sync-unit-inp').value) || 0;
+        if (u > 0) newHoldings[pid] = (newHoldings[pid] || 0) + u;
+      });
+
+      if (Object.keys(newHoldings).length === 0) {
+        showToast('กรุณากรอกจำนวนหน่วยลงทุนอย่างน้อย 1 แผน', 'error');
+        return;
+      }
+
+      state.isDemo = false;
+      state.holdings = newHoldings;
+      state.principal = { personal, gov };
+      const p = calcPortfolio();
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'sync',
+        personal,
+        gov,
+        totalValue: p.totalValue,
+        summary: `อัปเดตยอดจาก My GPF (${Object.keys(newHoldings).length} แผน)`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      renderDemoBanner();
+      renderTxList();
+      showToast('อัปเดตและซิงก์ยอดพอร์ตเรียบร้อยแล้ว');
+    }
+
+    // --- Mode B: Monthly DCA ---
+    function initDcaForm() {
+      document.getElementById('dca-date').value = getTodayISO();
+      document.getElementById('dca-single-plan').innerHTML = planOptionsHTML('global-equity');
+      setDcaAllocType(dcaAllocType);
+      if (document.getElementById('dca-split-rows').children.length === 0) {
+        addDcaSplitRow('global-equity', 70);
+        addDcaSplitRow('gold', 30);
+      }
+    }
+
+    function setDcaAllocType(type) {
+      dcaAllocType = type;
+      const isSingle = type === 'single';
+      document.getElementById('dca-single-box').classList.toggle('hidden', !isSingle);
+      document.getElementById('dca-split-box').classList.toggle('hidden', isSingle);
+      document.getElementById('dca-type-single').className = `px-2.5 py-1 rounded-md font-medium transition ${
+        isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
+      }`;
+      document.getElementById('dca-type-split').className = `px-2.5 py-1 rounded-md font-medium transition ${
+        !isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
+      }`;
+      updateDcaSplitSum();
+    }
+
+    function addDcaSplitRow(planId = 'main', pct = 0) {
+      const container = document.getElementById('dca-split-rows');
+      const row = document.createElement('div');
+      row.className = 'dca-split-row flex gap-2';
+      row.innerHTML = `
+        <select class="dca-split-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
+        <input type="number" oninput="updateDcaSplitSum()" class="dca-split-pct w-24 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="1" max="100" step="1" value="${pct}" />
+        <button type="button" onclick="this.closest('.dca-split-row').remove(); updateDcaSplitSum();" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      `;
+      container.appendChild(row);
+      updateDcaSplitSum();
+      lucide.createIcons();
+    }
+
+    function updateDcaSplitSum() {
+      let sum = 0;
+      document.querySelectorAll('.dca-split-pct').forEach((el) => (sum += parseFloat(el.value) || 0));
+      const lbl = document.getElementById('dca-split-sum');
+      if (lbl) {
+        lbl.textContent = sum + '%';
+        lbl.className = sum === 100 ? 'text-emerald-500' : 'text-rose-500';
+      }
+      return sum;
+    }
+
+    function submitDcaForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('dca-date').value;
+      const personal = parseFloat(document.getElementById('dca-personal').value) || 0;
+      const gov = parseFloat(document.getElementById('dca-gov').value) || 0;
+      const total = personal + gov;
+      const note = document.getElementById('dca-note').value.trim();
+
+      if (total <= 0) {
+        showToast('กรุณากรอกยอดเงินนำส่งมากกว่า 0 บาท', 'error');
+        return;
+      }
+
+      const parts = [];
+      if (dcaAllocType === 'single') {
+        const pid = document.getElementById('dca-single-plan').value;
+        const plan = getPlan(pid);
+        const bought = total / plan.nav;
+        state.holdings[pid] = (state.holdings[pid] || 0) + bought;
+        parts.push(`${plan.name} (+${formatNum(bought, 4)} หน่วย)`);
+      } else {
+        if (updateDcaSplitSum() !== 100) {
+          showToast('ผลรวมสัดส่วนต้องเท่ากับ 100% พอดี', 'error');
+          return;
+        }
+        document.querySelectorAll('.dca-split-row').forEach((row) => {
+          const pid = row.querySelector('.dca-split-sel').value;
+          const pct = parseFloat(row.querySelector('.dca-split-pct').value) || 0;
+          if (pct > 0) {
+            const plan = getPlan(pid);
+            const bought = (total * (pct / 100)) / plan.nav;
+            state.holdings[pid] = (state.holdings[pid] || 0) + bought;
+            parts.push(`${plan.name} ${pct}%`);
+          }
+        });
+      }
+
+      state.isDemo = false;
+      state.principal.personal += personal;
+      state.principal.gov += gov;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'dca',
+        personal,
+        gov,
+        totalValue: total,
+        summary: `นำส่งรายเดือน: ${parts.join(', ')}`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      renderDemoBanner();
+      renderTxList();
+      document.getElementById('dca-personal').value = '';
+      document.getElementById('dca-gov').value = '';
+      document.getElementById('dca-note').value = '';
+      showToast('บันทึกเงินนำส่งรายเดือนเรียบร้อยแล้ว');
+    }
+
+    // --- Mode C: Switch / Rebalance ---
+    function initSwitchForm() {
+      document.getElementById('switch-date').value = getTodayISO();
+      const heldIds = Object.keys(state.holdings).filter((id) => state.holdings[id] > 0.00001);
+      const fromSel = document.getElementById('switch-from');
+      if (heldIds.length === 0) {
+        fromSel.innerHTML = `<option value="">-- ยังไม่มีแผนที่ถือครอง --</option>`;
+      } else {
+        fromSel.innerHTML = heldIds
+          .map((id) => `<option value="${id}" ${id === preselectSwitchFromId ? 'selected' : ''}>${getPlan(id)?.name || id}</option>`)
+          .join('');
+      }
+      preselectSwitchFromId = null;
+      document.getElementById('switch-to').innerHTML = planOptionsHTML('gold');
+      updateSwitchInfo();
+      updateSwitchModeUI();
+    }
+
+    function updateSwitchInfo() {
+      const fromId = document.getElementById('switch-from').value;
+      const infoEl = document.getElementById('switch-holding-info');
+      if (!fromId || !state.holdings[fromId]) {
+        infoEl.textContent = 'ยังไม่มีแผนที่ถือครองสำหรับสับเปลี่ยน';
+        return;
+      }
+      const plan = getPlan(fromId);
+      const u = state.holdings[fromId];
+      infoEl.innerHTML = `ถือครองอยู่ <strong class="num text-emerald-500">${formatNum(u, 4)} หน่วย</strong> (มูลค่าประมาณ <strong class="num">${formatTHB(u * plan.nav)}</strong>)`;
+    }
+
+    function updateSwitchModeUI() {
+      const mode = document.getElementById('switch-mode').value;
+      document.getElementById('switch-val-label').textContent = mode === 'pct' ? 'สัดส่วนที่ต้องการย้าย (%)' : 'จำนวนหน่วยที่ต้องการย้าย';
+    }
+
+    function setSwitchQuickPct(pct) {
+      const mode = document.getElementById('switch-mode').value;
+      const fromId = document.getElementById('switch-from').value;
+      if (mode === 'pct') {
+        document.getElementById('switch-val').value = pct;
+      } else if (fromId && state.holdings[fromId]) {
+        document.getElementById('switch-val').value = (state.holdings[fromId] * (pct / 100)).toFixed(4);
+      }
+    }
+
+    function submitSwitchForm(e) {
+      e.preventDefault();
+      const date = document.getElementById('switch-date').value;
+      const fromId = document.getElementById('switch-from').value;
+      const toId = document.getElementById('switch-to').value;
+      const mode = document.getElementById('switch-mode').value;
+      const val = parseFloat(document.getElementById('switch-val').value) || 0;
+      const note = document.getElementById('switch-note').value.trim();
+
+      if (!fromId || !state.holdings[fromId]) {
+        showToast('ไม่มีหน่วยลงทุนในแผนต้นทาง', 'error');
+        return;
+      }
+      if (fromId === toId) {
+        showToast('แผนต้นทางและปลายทางต้องไม่ซ้ำกัน', 'error');
+        return;
+      }
+
+      const fromPlan = getPlan(fromId);
+      const toPlan = getPlan(toId);
+      const currentUnits = state.holdings[fromId];
+      const unitsToMove = mode === 'pct' ? currentUnits * (Math.min(100, val) / 100) : Math.min(currentUnits, val);
+
+      if (unitsToMove <= 0) {
+        showToast('กรุณาระบุจำนวนที่ต้องการย้ายให้ถูกต้อง', 'error');
+        return;
+      }
+
+      const moveBaht = unitsToMove * fromPlan.nav;
+      const newUnits = moveBaht / toPlan.nav;
+
+      state.holdings[fromId] = Math.max(0, currentUnits - unitsToMove);
+      if (state.holdings[fromId] < 0.0001) delete state.holdings[fromId];
+      state.holdings[toId] = (state.holdings[toId] || 0) + newUnits;
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        date,
+        type: 'switch',
+        totalValue: moveBaht,
+        summary: `สับเปลี่ยนแผน: ${fromPlan.name} → ${toPlan.name}`,
+        note,
+      });
+
+      recordSnapshot(date);
+      saveState();
+      initSwitchForm();
+      renderTxList();
+      showToast('บันทึกการสับเปลี่ยนแผนเรียบร้อยแล้ว');
+    }
+
+    function renderTxList() {
+      const container = document.getElementById('tx-list');
+      if (state.transactions.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-sm text-slate-500">ยังไม่มีประวัติการทำรายการ</p>`;
+        return;
+      }
+
+      const badgeMap = {
+        sync: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+        dca: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+        switch: 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
+      };
+      const labelMap = { sync: 'อัปเดต My GPF', dca: 'นำส่งรายเดือน', switch: 'สับเปลี่ยนแผน' };
+
+      container.innerHTML = [...state.transactions]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(
+          (tx) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs num text-slate-500">${tx.date}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeMap[tx.type] || badgeMap.dca}">${labelMap[tx.type] || tx.type}</span>
+            </div>
+            <p class="text-sm font-medium">${tx.summary}</p>
+            ${tx.note ? `<p class="text-xs text-slate-500">${tx.note}</p>` : ''}
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-4">
+            <div class="text-left sm:text-right">
+              <p class="text-sm font-semibold num">${formatTHB(tx.totalValue)}</p>
+              ${tx.type === 'dca' ? `<p class="text-[11px] text-slate-500 num">สะสม ${formatTHB(tx.personal, 0)} + รัฐ ${formatTHB(tx.gov, 0)}</p>` : ''}
+            </div>
+            <button onclick="promptDeleteTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบรายการ">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+      lucide.createIcons();
+    }
+
+    function promptDeleteTx(id) {
+      openConfirm('ลบประวัติรายการ', 'ต้องการลบรายการนี้ออกจากประวัติหรือไม่? (จำนวนหน่วยลงทุนปัจจุบันจะไม่ถูกเปลี่ยนแปลง)', () => {
+        state.transactions = state.transactions.filter((t) => t.id !== id);
+        saveState();
+        renderTxList();
+        showToast('ลบรายการประวัติแล้ว');
+      });
+    }
+
+    // =========================================================================
+    // 7. TAB 3: NAV & 14 PLANS
+    // =========================================================================
+    function sortNav(col) {
+      if (navSort.col === col) navSort.dir = navSort.dir === 'asc' ? 'desc' : 'asc';
+      else navSort = { col, dir: col === 'name' ? 'asc' : 'desc' };
+      renderNavTable();
+    }
+
+    function renderNavTable() {
+      document.getElementById('nav-tab-date').textContent = state.navDate || '-';
+      const q = (document.getElementById('nav-search').value || '').trim().toLowerCase();
+
+      document.querySelectorAll('.nav-sort-ind').forEach((el) => {
+        el.textContent = el.dataset.col === navSort.col ? (navSort.dir === 'desc' ? ' ↓' : ' ↑') : '';
+      });
+
+      const list = state.plans
+        .filter((p) => p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))
+        .sort((a, b) => {
+          const mul = navSort.dir === 'desc' ? -1 : 1;
+          if (navSort.col === 'name') return a.name.localeCompare(b.name, 'th') * mul;
+          return ((a[navSort.col] ?? -999) - (b[navSort.col] ?? -999)) * mul;
+        });
+
+      document.getElementById('nav-table-body').innerHTML = list
+        .map((p) => {
+          const held = state.holdings[p.id] > 0.00001;
+          const chgCls = p.chg1d > 0 ? 'text-emerald-500' : p.chg1d < 0 ? 'text-rose-500' : 'text-slate-400';
+          return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3.5 pr-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
+                <span class="font-medium">${p.name}</span>
+                ${held ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">ถือครอง</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3.5 text-xs text-slate-500 dark:text-slate-400">${p.risk}</td>
+            <td class="py-3.5 text-right num font-semibold">${formatNum(p.nav, 4)}</td>
+            <td class="py-3.5 text-right num font-medium ${chgCls}">${formatPct(p.chg1d)}</td>
+            <td class="py-3.5 text-right">
+              <button onclick="openEditNavModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 text-xs font-medium transition">
+                แก้ไข
+              </button>
+            </td>
+          </tr>
+        `;
+        })
+        .join('');
+    }
+
+    function openEditNavModal(planId) {
+      const p = getPlan(planId);
+      if (!p) return;
+      document.getElementById('edit-nav-plan-id').value = p.id;
+      document.getElementById('edit-nav-plan-name').textContent = p.name;
+      document.getElementById('edit-nav-value').value = p.nav.toFixed(4);
+      openModal('modal-edit-nav');
+    }
+
+    function submitSingleNavEdit(e) {
+      e.preventDefault();
+      const pid = document.getElementById('edit-nav-plan-id').value;
+      const newVal = parseFloat(document.getElementById('edit-nav-value').value);
+      const p = getPlan(pid);
+      if (p && newVal > 0) {
+        if (p.nav > 0 && newVal !== p.nav) p.chg1d = ((newVal - p.nav) / p.nav) * 100;
+        p.nav = newVal;
+        state.navDate = getTodayISO();
+        state.navSyncStatus = 'manual';
+        if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
+        saveState();
+        updateSyncStatusUI();
+        renderNavTable();
+        closeModal();
+        showToast(`อัปเดตราคา ${p.name} แล้ว`);
+      }
+    }
+
+    function parsePastedNav() {
+      const raw = document.getElementById('nav-paste-text').value || '';
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let count = 0;
+
+      const sortedPlans = [...state.plans].sort((a, b) => b.name.length - a.name.length);
+      const updatedSet = new Set();
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const matched = sortedPlans.find((p) => !updatedSet.has(p.id) && line.includes(p.name));
+        if (!matched) continue;
+
+        let numMatch = line.match(/\b(\d{1,3}(?:,\d{3})*\.\d{4})\b/);
+        if (!numMatch && i + 1 < lines.length) {
+          numMatch = lines[i + 1].match(/\b(\d{1,3}(?:,\d{3})*\.\d{4})\b/);
+        }
+        if (!numMatch) continue;
+
+        const val = parseFloat(numMatch[1].replace(/,/g, ''));
+        if (val > 0) {
+          if (matched.nav > 0 && val !== matched.nav) {
+            matched.chg1d = ((val - matched.nav) / matched.nav) * 100;
+          }
+          matched.nav = val;
+          updatedSet.add(matched.id);
+          count++;
+        }
+      }
+
+      if (count === 0) {
+        showToast('ไม่พบชื่อแผนและตัวเลขทศนิยม 4 ตำแหน่งที่ตรงกัน', 'error');
+        return;
+      }
+
+      state.navDate = getTodayISO();
+      state.navSyncStatus = 'manual';
+      if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
+      saveState();
+      updateSyncStatusUI();
+      renderNavTable();
+      closeModal();
+      document.getElementById('nav-paste-text').value = '';
+      showToast(`อัปเดตราคาจากข้อความสำเร็จ ${count} แผน`);
+    }
+
+    // =========================================================================
+    // 8. TAB 4: CIVIL SERVANT SALARY PROGRESSION & MASTER PLANNER
+    // =========================================================================
+    function getOcscLevel(id) {
+      return OCSC_TABLE.find((x) => x.id === id) || OCSC_TABLE.find((x) => x.id === 'k2');
+    }
+
+    function getLevelOverflowCap(lvl) {
+      if (!lvl.nextLevelId) return lvl.upperMax;
+      const next = getOcscLevel(lvl.nextLevelId);
+      return next ? next.upperMax : lvl.upperMax;
+    }
+
+    function buildLevelOptionsHTML(selectedId) {
+      const cats = [
+        { key: 'academic', label: 'ประเภทวิชาการ' },
+        { key: 'general', label: 'ประเภททั่วไป' },
+        { key: 'managerial', label: 'ประเภทอำนวยการ' },
+        { key: 'executive', label: 'ประเภทบริหาร' },
+      ];
+      return cats
+        .map((c) => {
+          const opts = OCSC_TABLE.filter((l) => l.cat === c.key)
+            .map((l) => `<option value="${l.id}" ${l.id === selectedId ? 'selected' : ''}>${l.fullName} (เพดาน ${l.upperMax.toLocaleString()})</option>`)
+            .join('');
+          return `<optgroup label="${c.label}">${opts}</optgroup>`;
+        })
+        .join('');
+    }
+
+    function setSalarySubTab(sub) {
+      salarySubTab = sub;
+      ['sim', 'table', 'plan'].forEach((k) => {
+        const btn = document.getElementById('sal-subbtn-' + k);
+        const panel = document.getElementById('sal-panel-' + k);
+        const active = k === sub;
+        if (btn) {
+          btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center ${
+            active ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm font-semibold' : 'text-slate-500 dark:text-slate-400'
+          }`;
+        }
+        if (panel) panel.classList.toggle('hidden', !active);
+      });
+      if (lastSalarySimResult) {
+        if (sub === 'sim') renderSalaryCompareChart(lastSalarySimResult);
+        if (sub === 'table') {
+          renderSalaryTable(lastSalarySimResult);
+          renderOcscRefTable();
+        }
+        if (sub === 'plan') renderCivilMasterPlanner(lastSalarySimResult);
+      }
+      lucide.createIcons();
+    }
+
+    function initSalaryUI() {
+      const sp = state.salaryPlan;
+      document.getElementById('sal-level').innerHTML = buildLevelOptionsHTML(sp.levelId);
+      document.getElementById('sal-current').value = sp.currentSalary;
+      document.getElementById('sal-age').value = sp.age;
+      document.getElementById('sal-retire-age').value = sp.retireAge;
+      document.getElementById('sal-next-month').value = sp.nextMonth;
+      document.getElementById('sal-next-year-be').value = sp.nextYearBE;
+      document.getElementById('sal-pct-apr').value = sp.pctApr;
+      document.getElementById('sal-pct-oct').value = sp.pctOct;
+      document.getElementById('tax-pos-allow').value = sp.taxPosAllowance ?? 0;
+      document.getElementById('tax-gpf-rate').value = sp.taxGpfRate ?? 15;
+      document.getElementById('tax-rmf').value = sp.taxRmf ?? 0;
+      document.getElementById('tax-thaiesg').value = sp.taxThaiEsg ?? 0;
+      document.getElementById('tax-ins').value = sp.taxIns ?? 0;
+      document.getElementById('tax-other').value = sp.taxOther ?? 0;
+      document.getElementById('dsr-monthly-debt').value = sp.monthlyDebt ?? 8000;
+
+      updateSalOverflowButtons();
+      renderPromoRows();
+      setSalarySubTab(salarySubTab);
+      calcSalaryPlanner();
+    }
+
+    function setSalRaisePreset(pct) {
+      document.getElementById('sal-pct-apr').value = pct;
+      document.getElementById('sal-pct-oct').value = pct;
+      calcSalaryPlanner();
+    }
+
+    function setSalOverflowMode(isOverflow) {
+      state.salaryPlan.overflowMode = isOverflow;
+      updateSalOverflowButtons();
+      calcSalaryPlanner();
+    }
+
+    function updateSalOverflowButtons() {
+      const ov = !!state.salaryPlan.overflowMode;
+      const b1 = document.getElementById('sal-cap-strict');
+      const b2 = document.getElementById('sal-cap-overflow');
+      if (b1) b1.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${!ov ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'}`;
+      if (b2) b2.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${ov ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'}`;
+    }
+
+    function renderPromoRows() {
+      const container = document.getElementById('sal-promo-rows');
+      const promos = state.salaryPlan.promotions || [];
+      if (promos.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 italic">ยังไม่มีแผนการเลื่อนระดับ (จำลองอยู่ระดับเดิมจนเกษียณ)</p>`;
+        return;
+      }
+      container.innerHTML = promos
+        .map(
+          (pr, idx) => `
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 num px-1.5">#${idx + 1}</span>
+          <select onchange="updatePromoField(${idx}, 'month', Number(this.value))" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            <option value="4" ${pr.month === 4 ? 'selected' : ''}>1 เม.ย.</option>
+            <option value="10" ${pr.month === 10 ? 'selected' : ''}>1 ต.ค.</option>
+          </select>
+          <input type="number" min="2568" max="2610" value="${pr.yearBE}" oninput="updatePromoField(${idx}, 'yearBE', Number(this.value))" class="w-24 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs num font-medium" placeholder="พ.ศ." />
+          <select onchange="updatePromoField(${idx}, 'targetLevelId', this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+            ${buildLevelOptionsHTML(pr.targetLevelId)}
+          </select>
+          <button type="button" onclick="removePromoRow(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบแผนนี้">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `
+        )
+        .join('');
+      lucide.createIcons();
+    }
+
+    function updatePromoField(idx, field, val) {
+      if (!state.salaryPlan.promotions[idx]) return;
+      state.salaryPlan.promotions[idx][field] = val;
+      calcSalaryPlanner();
+    }
+
+    function addPromoRow() {
+      const curLvl = getOcscLevel(state.salaryPlan.levelId);
+      const lastLvl =
+        state.salaryPlan.promotions.length > 0
+          ? getOcscLevel(state.salaryPlan.promotions[state.salaryPlan.promotions.length - 1].targetLevelId)
+          : curLvl;
+      const nextTarget = lastLvl.nextLevelId || curLvl.nextLevelId || 'k3';
+      const baseYear = Number(state.salaryPlan.nextYearBE) || 2570;
+      const offset = (state.salaryPlan.promotions.length + 1) * 5;
+      state.salaryPlan.promotions.push({ yearBE: baseYear + offset, month: 10, targetLevelId: nextTarget });
+      renderPromoRows();
+      calcSalaryPlanner();
+    }
+
+    function removePromoRow(idx) {
+      state.salaryPlan.promotions.splice(idx, 1);
+      renderPromoRows();
+      calcSalaryPlanner();
+    }
+
+    function clearPromoRows() {
+      state.salaryPlan.promotions = [];
+      renderPromoRows();
+      calcSalaryPlanner();
+    }
+
+    function applyPopularPromoPlan() {
+      const baseYear = Number(state.salaryPlan.nextYearBE) || 2570;
+      const curLvl = getOcscLevel(state.salaryPlan.levelId);
+      if (curLvl.cat === 'general') {
+        state.salaryPlan.promotions = [
+          { yearBE: baseYear + 5, month: 10, targetLevelId: 'o3-1' },
+          { yearBE: baseYear + 13, month: 10, targetLevelId: 'o4' },
+        ];
+      } else if (curLvl.id === 'k1') {
+        state.salaryPlan.promotions = [
+          { yearBE: baseYear + 3, month: 10, targetLevelId: 'k2' },
+          { yearBE: baseYear + 9, month: 10, targetLevelId: 'k3' },
+          { yearBE: baseYear + 17, month: 10, targetLevelId: 'k4' },
+        ];
+      } else {
+        state.salaryPlan.promotions = [
+          { yearBE: baseYear + 6, month: 10, targetLevelId: 'k3' },
+          { yearBE: baseYear + 14, month: 10, targetLevelId: 'k4' },
+        ];
+      }
+      renderPromoRows();
+      calcSalaryPlanner();
+      showToast('โหลดแผนเลื่อนระดับยอดนิยมแล้ว');
+    }
+
+    /**
+     * Exact OCSC Semi-Annual Salary Simulation Engine (1 เม.ย. & 1 ต.ค.)
+     * Rule 12: Math.ceil((base * pct / 100) / 10) * 10
+     */
+    function simulateSalaryTrack(cfg, usePromotions = true) {
+      const totalRounds = Math.max(0, (cfg.retireAge - cfg.age) * 2);
+      const promos = usePromotions
+        ? [...(cfg.promotions || [])].sort((a, b) => a.yearBE * 100 + a.month - (b.yearBE * 100 + b.month))
+        : [];
+
+      let salary = cfg.currentSalary;
+      let activeLevel = getOcscLevel(cfg.levelId);
+      let yearBE = cfg.nextYearBE;
+      let month = cfg.nextMonth;
+      const appliedPromoIdx = new Set();
+
+      const rows = [];
+      let firstUpperTransition = null;
+      let firstCapHit = null;
+      let prevTier = salary <= activeLevel.lowerMax ? 'ล่าง' : 'บน';
+
+      for (let i = 0; i < totalRounds; i++) {
+        const ageAtRound = cfg.age + i * 0.5;
+        const roundKey = yearBE * 100 + month;
+        const events = [];
+
+        // Apply scheduled promotions
+        promos.forEach((pr, idx) => {
+          if (!appliedPromoIdx.has(idx) && pr.yearBE * 100 + pr.month <= roundKey) {
+            const nextLvl = getOcscLevel(pr.targetLevelId);
+            if (nextLvl.id !== activeLevel.id) {
+              activeLevel = nextLvl;
+              events.push(`เลื่อนระดับ: ${activeLevel.name}`);
+              prevTier = salary <= activeLevel.lowerMax ? 'ล่าง' : 'บน';
+            }
+            appliedPromoIdx.add(idx);
+          }
+        });
+
+        // Determine effective level & cap (strict vs overflow/flow-through)
+        let calcLevel = activeLevel;
+        let effectiveCap = activeLevel.upperMax;
+        if (cfg.overflowMode && activeLevel.nextLevelId) {
+          const nextLvl = getOcscLevel(activeLevel.nextLevelId);
+          effectiveCap = nextLvl.upperMax;
+          if (salary >= activeLevel.upperMax) {
+            calcLevel = nextLvl;
+          }
+        }
+
+        const isLower = salary <= calcLevel.lowerMax;
+        const tierLabel = isLower ? 'ล่าง' : 'บน';
+        const baseUsed = isLower ? calcLevel.lowerBase : calcLevel.upperBase;
+
+        if (prevTier === 'ล่าง' && tierLabel === 'บน') {
+          events.push(`ขยับฐานบน (${baseUsed.toLocaleString()})`);
+          if (!firstUpperTransition) {
+            firstUpperTransition = {
+              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
+              age: ageAtRound,
+              newBase: baseUsed,
+              jump: baseUsed - calcLevel.lowerBase,
+              levelName: calcLevel.name,
+            };
+          }
+        }
+        prevTier = tierLabel;
+
+        const pct = month === 4 ? cfg.pctApr : cfg.pctOct;
+        const rawInc = baseUsed * (pct / 100);
+        const increase = rawInc > 0 ? Math.ceil(rawInc / 10) * 10 : 0;
+
+        let newSalary = salary;
+        let specialComp = 0;
+
+        if (salary >= effectiveCap) {
+          newSalary = effectiveCap;
+          specialComp = pct > 0 ? Math.ceil((effectiveCap * (pct / 100)) / 10) * 10 : 0;
+          events.push('เงินเดือนตัน');
+          if (!firstCapHit) {
+            firstCapHit = {
+              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
+              age: ageAtRound,
+              capVal: effectiveCap,
+              levelName: activeLevel.name,
+            };
+          }
+        } else if (salary + increase >= effectiveCap) {
+          newSalary = effectiveCap;
+          specialComp = Math.max(0, salary + increase - effectiveCap);
+          events.push('เงินเดือนตัน');
+          if (!firstCapHit) {
+            firstCapHit = {
+              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
+              age: ageAtRound,
+              capVal: effectiveCap,
+              levelName: activeLevel.name,
+            };
+          }
+        } else {
+          newSalary = salary + increase;
+        }
+
+        const isLast60Months = i >= totalRounds - 10;
+        if (i === Math.max(0, totalRounds - 10) && totalRounds >= 10) {
+          events.push('60 เดือนสุดท้าย');
+        }
+
+        rows.push({
+          roundIdx: i,
+          yearBE,
+          month,
+          roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
+          age: ageAtRound,
+          levelId: activeLevel.id,
+          levelName: activeLevel.name,
+          calcLevelName: calcLevel.name,
+          isFlowThrough: calcLevel.id !== activeLevel.id,
+          tierLabel,
+          baseUsed,
+          pct,
+          increase: newSalary - salary,
+          newSalary,
+          specialComp,
+          isLast60Months,
+          events,
+        });
+
+        salary = newSalary;
+
+        if (month === 4) {
+          month = 10;
+        } else {
+          month = 4;
+          yearBE += 1;
+        }
+      }
+
+      const finalSalary = rows.length > 0 ? rows[rows.length - 1].newSalary : cfg.currentSalary;
+      const last10 = rows.slice(-10);
+      let avg60Salary = cfg.currentSalary;
+      if (last10.length > 0) {
+        const padCount = Math.max(0, 10 - last10.length);
+        const sum10 = last10.reduce((acc, r) => acc + r.newSalary, 0) + padCount * cfg.currentSalary;
+        avg60Salary = sum10 / 10;
+      }
+
+      return {
+        rows,
+        firstUpperTransition,
+        firstCapHit,
+        finalSalary,
+        avg60Salary,
+      };
+    }
+
+    function calcSalaryPlanner() {
+      const sp = state.salaryPlan;
+      sp.levelId = document.getElementById('sal-level').value || 'k2';
+      sp.currentSalary = Math.max(4870, safeFloat('sal-current', 25000));
+      sp.age = Math.max(18, Math.min(65, Math.round(safeFloat('sal-age', 30))));
+      sp.retireAge = Math.max(sp.age, Math.min(70, Math.round(safeFloat('sal-retire-age', 60))));
+      sp.nextMonth = Number(document.getElementById('sal-next-month').value) === 10 ? 10 : 4;
+      sp.nextYearBE = Math.max(2568, Math.round(safeFloat('sal-next-year-be', 2570)));
+      sp.pctApr = Math.max(0, Math.min(6, safeFloat('sal-pct-apr', 3.0)));
+      sp.pctOct = Math.max(0, Math.min(6, safeFloat('sal-pct-oct', 3.0)));
+
+      document.getElementById('sal-pct-apr-lbl').textContent = sp.pctApr.toFixed(1);
+      document.getElementById('sal-pct-oct-lbl').textContent = sp.pctOct.toFixed(1);
+      saveState();
+
+      const planSim = simulateSalaryTrack(sp, true);
+      const baseSim = simulateSalaryTrack(sp, false);
+      const result = { sp, planSim, baseSim };
+      lastSalarySimResult = result;
+
+      // Update 4 KPI Cards
+      const curLvl = getOcscLevel(sp.levelId);
+      let activeCalcLvl = curLvl;
+      const effectiveCap = sp.overflowMode ? getLevelOverflowCap(curLvl) : curLvl.upperMax;
+      if (sp.overflowMode && sp.currentSalary >= curLvl.upperMax && curLvl.nextLevelId) {
+        activeCalcLvl = getOcscLevel(curLvl.nextLevelId);
+      }
+
+      const isLowerNow = sp.currentSalary <= activeCalcLvl.lowerMax;
+      const curBase = isLowerNow ? activeCalcLvl.lowerBase : activeCalcLvl.upperBase;
+      const pctProg = Math.max(0, Math.min(100, ((sp.currentSalary - curLvl.lowerMin) / Math.max(1, effectiveCap - curLvl.lowerMin)) * 100));
+
+      const tierBadge = document.getElementById('sal-kpi-tier-badge');
+      tierBadge.textContent = isLowerNow ? 'ฐานล่าง' : 'ฐานบน';
+      tierBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+        isLowerNow ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+      }`;
+      document.getElementById('sal-kpi-base-val').textContent = formatTHB(curBase, 0);
+      document.getElementById('sal-kpi-base-sub').textContent = isLowerNow
+        ? `เหลืออีก ${formatTHB(Math.max(0, activeCalcLvl.upperMin - sp.currentSalary), 0)} จะขยับใช้ฐานบน (${activeCalcLvl.upperBase.toLocaleString()})`
+        : sp.currentSalary >= effectiveCap
+        ? 'เงินเดือนถึงเพดานสูงสุดแล้ว'
+        : `เหลืออีก ${formatTHB(Math.max(0, effectiveCap - sp.currentSalary), 0)} จะชนเพดาน`;
+      document.getElementById('sal-kpi-progress').style.width = pctProg.toFixed(1) + '%';
+      document.getElementById('sal-kpi-min').textContent = curLvl.lowerMin.toLocaleString();
+      document.getElementById('sal-kpi-cap').textContent = `เพดาน ${effectiveCap.toLocaleString()}`;
+
+      // KPI 2: Upper Base Transition
+      if (!isLowerNow) {
+        document.getElementById('sal-kpi-upper-when').textContent = 'ใช้ฐานบนแล้ว';
+        document.getElementById('sal-kpi-upper-desc').textContent = `ปัจจุบันใช้ฐานบน ${activeCalcLvl.upperBase.toLocaleString()} บาท (${activeCalcLvl.name})`;
+      } else if (planSim.firstUpperTransition) {
+        const u = planSim.firstUpperTransition;
+        document.getElementById('sal-kpi-upper-when').textContent = u.roundLabel;
+        document.getElementById('sal-kpi-upper-desc').textContent = `อายุ ${u.age.toFixed(1)} ปี • ฐานกระโดด +${u.jump.toLocaleString()} บ.`;
+      } else {
+        document.getElementById('sal-kpi-upper-when').textContent = 'ไม่ถึงฐานบน';
+        document.getElementById('sal-kpi-upper-desc').textContent = 'ตามอัตราเลื่อนเงินเดือนที่กำหนด';
+      }
+
+      // KPI 3: Cap Hit Prediction
+      const capEl = document.getElementById('sal-kpi-cap-when');
+      if (planSim.firstCapHit) {
+        const c = planSim.firstCapHit;
+        capEl.textContent = c.roundLabel;
+        capEl.className = `text-xl sm:text-2xl font-bold mt-2 tracking-tight ${c.age < 55 ? 'text-rose-500' : 'text-amber-500'}`;
+        document.getElementById('sal-kpi-cap-desc').textContent = `อายุ ${c.age.toFixed(1)} ปี (เพดาน ${c.capVal.toLocaleString()} บ.)`;
+      } else {
+        capEl.textContent = 'ไม่ตันก่อนเกษียณ';
+        capEl.className = 'text-xl sm:text-2xl font-bold mt-2 tracking-tight text-emerald-500';
+        document.getElementById('sal-kpi-cap-desc').textContent = baseSim.firstCapHit
+          ? `แต่ถ้าอยู่ระดับเดิมจะตัน ${baseSim.firstCapHit.roundLabel}`
+          : 'เติบโตได้ต่อเนื่องจนอายุ ' + sp.retireAge + ' ปี';
+      }
+
+      // KPI 4: Retirement Salary & Avg 60M
+      document.getElementById('sal-kpi-avg60').textContent = formatTHB(planSim.avg60Salary, 0);
+      document.getElementById('sal-kpi-final').textContent = `เดือนสุดท้าย: ${formatTHB(planSim.finalSalary, 0)}`;
+
+      // Render Milestones Strip
+      const ms = [];
+      ms.push({ label: `เริ่ม (${curLvl.name})`, sub: `${formatTHB(sp.currentSalary, 0)}`, cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' });
+      if (planSim.firstUpperTransition) {
+        ms.push({ label: `ขยับฐานบน`, sub: `${planSim.firstUpperTransition.roundLabel} (อายุ ${planSim.firstUpperTransition.age.toFixed(0)})`, cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' });
+      }
+      planSim.rows.forEach((r) => {
+        r.events.forEach((ev) => {
+          if (ev.startsWith('เลื่อนระดับ:')) {
+            ms.push({ label: ev, sub: `${r.roundLabel} (อายุ ${r.age.toFixed(0)})`, cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' });
+          }
+        });
+      });
+      if (planSim.firstCapHit) {
+        ms.push({ label: `เงินเดือนตัน`, sub: `${planSim.firstCapHit.roundLabel} (อายุ ${planSim.firstCapHit.age.toFixed(0)})`, cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' });
+      }
+      ms.push({ label: `เกษียณอายุ ${sp.retireAge} ปี`, sub: `เฉลี่ย 60 ด. ${formatTHB(planSim.avg60Salary, 0)}`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' });
+
+      document.getElementById('sal-milestones').innerHTML = ms
+        .map(
+          (m) => `
+        <div class="px-3 py-2 rounded-xl ${m.cls} text-xs">
+          <p class="font-semibold">${m.label}</p>
+          <p class="text-[11px] opacity-80 num">${m.sub}</p>
+        </div>
+      `
+        )
+        .join('');
+
+      if (salarySubTab === 'sim') renderSalaryCompareChart(result);
+      if (salarySubTab === 'table') {
+        renderSalaryTable(result);
+        renderOcscRefTable();
+      }
+      if (salarySubTab === 'plan') renderCivilMasterPlanner(result);
+      lucide.createIcons();
+    }
+
+    function renderSalaryCompareChart(res) {
+      const ctx = document.getElementById('salaryCompareChart');
+      if (!ctx) return;
+      if (salaryCompareChartInst) salaryCompareChartInst.destroy();
+
+      const isDark = state.theme === 'dark';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
+      const textColor = isDark ? '#94a3b8' : '#64748b';
+
+      const labels = res.planSim.rows.map((r) => `${r.month === 4 ? 'เม.ย.' : 'ต.ค.'}${String(r.yearBE).slice(-2)}`);
+      salaryCompareChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'ตามแผนเลื่อนระดับของคุณ',
+              data: res.planSim.rows.map((r) => r.newSalary),
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.2,
+              pointRadius: 2,
+            },
+            {
+              label: 'อยู่ระดับเดิมจนเกษียณ',
+              data: res.baseSim.rows.map((r) => r.newSalary),
+              borderColor: '#94a3b8',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              fill: false,
+              tension: 0.2,
+              pointRadius: 1.5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}` } },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: textColor, maxTicksLimit: 10, font: { family: 'Prompt', size: 11 } } },
+            y: {
+              grid: { color: gridColor },
+              ticks: { color: textColor, font: { family: 'Inter', size: 11 }, callback: (v) => '฿' + (v / 1000).toFixed(0) + 'k' },
+            },
+          },
+        },
+      });
+    }
+
+    function setSalTableView(v) {
+      salTableView = v;
+      if (lastSalarySimResult) renderSalaryTable(lastSalarySimResult);
+    }
+
+    function renderSalaryTable(res) {
+      document.getElementById('sal-tview-round').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+        salTableView === 'round' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
+      }`;
+      document.getElementById('sal-tview-year').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+        salTableView === 'year' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
+      }`;
+
+      const rows = salTableView === 'year' ? res.planSim.rows.filter((r, idx) => r.month === 10 || idx === res.planSim.rows.length - 1) : res.planSim.rows;
+      document.getElementById('sal-schedule-body').innerHTML = rows
+        .map((r) => {
+          const badges = r.events
+            .map((ev) => {
+              let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+              if (ev.includes('ฐานบน')) cls = 'bg-sky-500/15 text-sky-600 dark:text-sky-400';
+              else if (ev.includes('เลื่อนระดับ')) cls = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+              else if (ev.includes('ตัน')) cls = 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
+              else if (ev.includes('60 เดือน')) cls = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+              return `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold ${cls}">${ev}</span>`;
+            })
+            .join(' ');
+          return `
+          <tr class="${r.isLast60Months ? 'bg-amber-500/5' : ''} hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <td class="py-2.5 pr-2 font-medium num whitespace-nowrap">${r.roundLabel}</td>
+            <td class="py-2.5 text-center num text-slate-500">${r.age.toFixed(1)}</td>
+            <td class="py-2.5 pr-2">${r.levelName}${r.isFlowThrough ? ` <span class="text-[10px] text-sky-500">(ไหล→${r.calcLevelName})</span>` : ''}</td>
+            <td class="py-2.5 pr-2 num text-slate-600 dark:text-slate-300">${r.tierLabel} (${r.baseUsed.toLocaleString()})</td>
+            <td class="py-2.5 text-right num text-emerald-600 dark:text-emerald-400">+${r.increase.toLocaleString()}</td>
+            <td class="py-2.5 text-right num font-semibold">${formatTHB(r.newSalary, 0)}</td>
+            <td class="py-2.5 text-right num ${r.specialComp > 0 ? 'text-amber-500 font-semibold' : 'text-slate-400'}">${r.specialComp > 0 ? formatTHB(r.specialComp, 0) : '-'}</td>
+            <td class="py-2.5 pl-3 space-x-1">${badges || '<span class="text-slate-400">-</span>'}</td>
+          </tr>
+        `;
+        })
+        .join('');
+    }
+
+    /**
+     * Renders complete official OCSC เอกสารแนบท้าย ๖ table (all 15 levels = 30 rows: บน & ล่าง)
+     */
+    function renderOcscRefTable() {
+      const curId = state.salaryPlan.levelId;
+      const curSal = state.salaryPlan.currentSalary;
+
+      document.getElementById('ocsc-ref-body').innerHTML = OCSC_TABLE.map((l) => {
+        const isLvl = l.id === curId;
+        const isLowerActive = isLvl && curSal <= l.lowerMax;
+        const isUpperActive = isLvl && curSal > l.lowerMax;
+
+        const upperRow = `
+          <tr class="${isUpperActive ? 'bg-emerald-500/15 font-semibold text-emerald-700 dark:text-emerald-300' : isLvl ? 'bg-emerald-500/5' : 'hover:bg-slate-50 dark:hover:bg-slate-800/30'}">
+            <td class="py-2 pr-2 font-medium text-slate-600 dark:text-slate-300" rowspan="2">${l.catLabel}</td>
+            <td class="py-2 pr-2 font-medium" rowspan="2">${l.name}</td>
+            <td class="py-2 text-center">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${isUpperActive ? 'bg-emerald-600 text-white' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">บน${isUpperActive ? ' ★' : ''}</span>
+            </td>
+            <td class="py-2 text-right num">${l.upperMin.toLocaleString()} – ${l.upperMax.toLocaleString()}</td>
+            <td class="py-2 text-right num font-bold">${l.upperBase.toLocaleString()}</td>
+            <td class="py-2 pl-3 text-[11px] text-slate-500 dark:text-slate-400" rowspan="2">${l.note || '-'}</td>
+          </tr>
+        `;
+
+        const lowerRow = `
+          <tr class="border-b border-slate-200 dark:border-slate-800 ${isLowerActive ? 'bg-sky-500/15 font-semibold text-sky-700 dark:text-sky-300' : isLvl ? 'bg-emerald-500/5' : 'hover:bg-slate-50 dark:hover:bg-slate-800/30'}">
+            <td class="py-2 text-center">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${isLowerActive ? 'bg-sky-600 text-white' : 'bg-sky-500/15
