@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="GPF Journal" />
   <title>GPF Journal — สมุดบันทึกพอร์ต กบข.</title>
 
-  <!-- Inline SVG Favicon & Apple Touch Icon -->
+  <!-- Inline SVG Favicon & Apple Touch Icon (PWA) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 48V26m0 0c0-8 7-13 15-13 0 8-5 13-15 13zm0 4c0-7-6-12-14-12 0 7 5 12 14 12z' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23059669'/%3E%3Cpath d='M90 136V72m0 0c0-22 20-36 42-36 0 22-14 36-42 36zm0 12c0-20-18-34-40-34 0 20 14 34 40 34z' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
@@ -47,7 +47,6 @@
       font-family: 'Inter', 'Prompt', sans-serif;
       font-variant-numeric: tabular-nums;
     }
-    /* Custom Range Sliders */
     input[type='range'] {
       -webkit-appearance: none;
       appearance: none;
@@ -179,7 +178,7 @@
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm">
           <div class="flex items-center gap-2 text-amber-800 dark:text-amber-200">
             <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-amber-500"></i>
-            <span>กำลังแสดงข้อมูลตัวอย่าง — ลองกดดูกราฟและคำนวณเกษียณได้เลย หรือเริ่มบันทึกพอร์ตจริงของคุณ</span>
+            <span>กำลังแสดงข้อมูลตัวอย่าง — ลองกดดูกราฟ คำนวณเงินเดือน และจำลองเกษียณได้เลย หรือเริ่มบันทึกพอร์ตจริงของคุณ</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button onclick="promptStartFresh()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs transition shadow-sm">
@@ -200,7 +199,10 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ภาพรวมพอร์ต กบข.</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">คำนวณมูลค่าจากจำนวนหน่วย × ราคา NAV ณ วันที่ <span class="num font-medium text-emerald-600 dark:text-emerald-400" id="dash-nav-date">-</span></p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                คำนวณมูลค่าจากจำนวนหน่วย × ราคา NAV ณ วันที่
+                <span class="num font-semibold text-emerald-600 dark:text-emerald-400" id="dash-nav-date">-</span>
+              </p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="goToJournalMode('sync')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition shadow-sm">
@@ -318,7 +320,7 @@
                 </button>
               </div>
               <div class="overflow-x-auto -mx-5 px-5">
-                <table class="w-full text-left border-collapse min-w-[560px]">
+                <table class="w-full text-left border-collapse min-w-[620px]">
                   <thead>
                     <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th class="pb-2.5 font-medium">แผนการลงทุน</th>
@@ -326,6 +328,7 @@
                       <th class="pb-2.5 font-medium text-right">NAV ล่าสุด</th>
                       <th class="pb-2.5 font-medium text-right">มูลค่าปัจจุบัน</th>
                       <th class="pb-2.5 font-medium text-right">สัดส่วน</th>
+                      <th class="pb-2.5 font-medium text-right">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody id="holdings-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm"></tbody>
@@ -536,22 +539,10 @@
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="nav-search" oninput="renderNavTable()" placeholder="ค้นหาชื่อแผน กบข. ..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
-              <button onclick="togglePasteBox()" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto">
+              <button onclick="openModal('modal-paste-nav')" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto">
                 <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
                 <span>วางข้อความจากเว็บ gpf.or.th เพื่ออัปเดตหลายแผน</span>
               </button>
-            </div>
-
-            <!-- Expandable Paste Parser Panel -->
-            <div id="nav-paste-box" class="hidden p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-              <p class="text-xs text-slate-600 dark:text-slate-300">
-                คัดลอกตารางราคา NAV จากหน้าเว็บ <strong>gpf.or.th</strong> หรือข้อความจากแอป My GPF แล้ววางลงด้านล่าง ระบบจะจับคู่ชื่อแผนทั้ง 14 แผนกับตัวเลขทศนิยม 4 ตำแหน่งให้อัตโนมัติ
-              </p>
-              <textarea id="nav-paste-text" rows="5" placeholder="ตัวอย่าง:&#10;แผนหุ้นต่างประเทศ 36.6262&#10;แผนทองคำ 51.8305&#10;แผนลงทุนพื้นฐานทั่วไป 31.8846" class="w-full p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-              <div class="flex justify-end gap-2">
-                <button type="button" onclick="togglePasteBox()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-medium">ปิด</button>
-                <button type="button" onclick="parsePastedNav()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">วิเคราะห์และอัปเดตราคา</button>
-              </div>
             </div>
 
             <div class="overflow-x-auto -mx-5 px-5">
@@ -575,14 +566,14 @@
         <section id="tab-salary" class="tab-section hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">คำนวณเงินเดือน & แผนชีวิตข้าราชการ</h2>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">เงินเดือน & แผนข้าราชการ</h2>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                อ้างอิงฐานคำนวณ ก.พ. (เอกสารแนบท้าย ๖ — ว ๗/๒๕๕๘) ปัดเศษขึ้นหลักสิบทุก 1 เม.ย. และ 1 ต.ค.
+                อ้างอิงตารางฐานในการคำนวณ ก.พ. เอกสารแนบท้าย ๖ (ตรวจทานครบทั้ง 15 ระดับ) • ปัดเศษขึ้นหลักสิบตามกฎ ก.พ. ข้อ 12
               </p>
             </div>
             <button onclick="sendSalaryToRetirement()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm shrink-0">
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span>ส่งไปหน้าจำลองเกษียณ & บำนาญ</span>
+              <span>ส่งตัวเลขไปหน้าจำลองเกษียณ & บำนาญ</span>
             </button>
           </div>
 
@@ -590,12 +581,11 @@
           <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <button onclick="setSalarySubTab('sim')" id="sal-subbtn-sim" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">1. จำลองเงินเดือน & ฐาน</button>
             <button onclick="setSalarySubTab('table')" id="sal-subbtn-table" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">2. ตารางรายรอบ & ก.พ.</button>
-            <button onclick="setSalarySubTab('plan')" id="sal-subbtn-plan" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">3. แผนชีวิตข้าราชการ</button>
+            <button onclick="setSalarySubTab('plan')" id="sal-subbtn-plan" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center">3. แผนชีวิต 5 เสาหลัก</button>
           </div>
 
-          <!-- ========== SUB-TAB 1: SALARY SIMULATOR & BASE PROGRESSION ========== -->
+          <!-- ========== SUB-TAB 4.1: SALARY SIMULATOR & BASE PROGRESSION ========== -->
           <div id="sal-panel-sim" class="space-y-6">
-            <!-- Input & Promotion Roadmap Card -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <div class="md:col-span-2">
@@ -621,7 +611,7 @@
               <!-- Next Evaluation Round & Raise % -->
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div class="lg:col-span-4 space-y-2">
-                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400">รอบประเมินถัดไปที่จะเริ่มคำนวณ</label>
+                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400">รอบเริ่มต้นการคำนวณ</label>
                   <div class="grid grid-cols-2 gap-2">
                     <select id="sal-next-month" onchange="calcSalaryPlanner()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                       <option value="4">1 เม.ย.</option>
@@ -636,6 +626,7 @@
                     <label class="text-xs font-medium text-slate-600 dark:text-slate-400">ร้อยละการเลื่อนเงินเดือนต่อรอบ</label>
                     <div class="flex flex-wrap gap-1.5 text-[11px]">
                       <button type="button" onclick="setSalRaisePreset(2.8)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 transition">ดี (2.8%)</button>
+                      <button type="button" onclick="setSalRaisePreset(3.0)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 transition">มาตรฐาน (3.0%)</button>
                       <button type="button" onclick="setSalRaisePreset(3.2)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 transition">ดีมาก (3.2%)</button>
                       <button type="button" onclick="setSalRaisePreset(4.0)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 transition">ดีเด่น (4.0%)</button>
                     </div>
@@ -662,14 +653,14 @@
               <!-- Overflow / Cap Rule Toggle -->
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-0.5">
-                  <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">เงื่อนไขเมื่อเงินเดือนชนเพดานระดับปัจจุบัน</p>
+                  <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">โหมดเพดานเงินเดือนเมื่อชนขั้นสูงของระดับ</p>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    ข้าราชการที่เงินเดือนถึงขั้นสูงของระดับ (เช่น ชำนาญการ 43,600) สามารถเลือกจำลองแบบ <strong>ตันรับค่าตอบแทนพิเศษ</strong> หรือ <strong>ไหล/ทะลุขั้นไปใช้เพดานระดับถัดไป</strong> ได้
+                    เลือกได้ระหว่าง <strong>ตันตามเพดานระดับ</strong> (รับค่าตอบแทนพิเศษ) หรือ <strong>ไหล/ทะลุขั้นระดับถัดไป</strong> (ใช้ฐานบนของระดับเดิมตามเกณฑ์ ก.พ.)
                   </p>
                 </div>
                 <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-900 p-1 shrink-0 self-start sm:self-center">
                   <button type="button" onclick="setSalOverflowMode(false)" id="sal-cap-strict" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">ตันตามเพดานระดับ</button>
-                  <button type="button" onclick="setSalOverflowMode(true)" id="sal-cap-overflow" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">ไหล/ทะลุขั้นถัดไป</button>
+                  <button type="button" onclick="setSalOverflowMode(true)" id="sal-cap-overflow" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">ไหล/ทะลุขั้นระดับถัดไป</button>
                 </div>
               </div>
 
@@ -681,11 +672,11 @@
                       <i data-lucide="git-branch" class="w-4 h-4 text-emerald-500"></i>
                       <span>แผนการเลื่อนระดับตำแหน่ง (Career Roadmap)</span>
                     </h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">ระบุปี พ.ศ. ที่วางแผนจะทำผลงานหรือสอบเลื่อนระดับ เพื่อดูการขยับฐานคำนวณและเพดานเงินเดือน</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">เพิ่ม/ลบเป้าหมายปี พ.ศ. ที่วางแผนเลื่อนระดับ เพื่อดูจังหวะขยับฐานและหนีเงินเดือนตัน</p>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     <button type="button" onclick="applyPopularPromoPlan()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 text-xs font-medium transition">
-                      จำลองแผนยอดนิยม (+ชพ./เชี่ยวชาญ)
+                      จำลองแผนยอดนิยม
                     </button>
                     <button type="button" onclick="addPromoRow()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium inline-flex items-center gap-1 transition">
                       <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -702,7 +693,6 @@
 
             <!-- 4 Highlight KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <!-- KPI 1: Current Base & Progress -->
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -723,7 +713,6 @@
                 </div>
               </div>
 
-              <!-- KPI 2: Next Upper Base Transition -->
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                 <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                   <span>ขยับไปใช้ฐานบน</span>
@@ -733,7 +722,6 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5" id="sal-kpi-upper-desc">-</p>
               </div>
 
-              <!-- KPI 3: Cap Hit Prediction -->
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                 <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                   <span>คาดการณ์เงินเดือนตัน</span>
@@ -743,11 +731,10 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5" id="sal-kpi-cap-desc">-</p>
               </div>
 
-              <!-- KPI 4: Retirement Salary & Avg 60M -->
               <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-5 shadow-md flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between text-xs font-medium text-emerald-100">
-                    <span>เงินเดือนเกษียณ (เฉลี่ย 60 ด.)</span>
+                    <span>เฉลี่ย 60 เดือนสุดท้าย</span>
                     <i data-lucide="award" class="w-4 h-4 opacity-80"></i>
                   </div>
                   <p class="text-2xl font-bold num mt-2 tracking-tight" id="sal-kpi-avg60">฿0</p>
@@ -755,12 +742,12 @@
                 </div>
                 <button onclick="sendSalaryToRetirement()" class="mt-3 w-full py-1.5 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
                   <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-                  <span>ใช้คำนวณบำนาญทันที</span>
+                  <span>ส่งไปคำนวณบำนาญทันที</span>
                 </button>
               </div>
             </div>
 
-            <!-- Milestone Timeline Strip -->
+            <!-- Milestone Strip -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
               <h3 class="font-semibold text-sm sm:text-base mb-3 flex items-center gap-2">
                 <i data-lucide="milestone" class="w-4 h-4 text-emerald-500"></i>
@@ -769,11 +756,11 @@
               <div id="sal-milestones" class="flex flex-wrap gap-2.5"></div>
             </div>
 
-            <!-- Dual-Line Chart -->
+            <!-- Dual-Line Salary Comparison Chart -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
               <div class="mb-4">
-                <h3 class="font-semibold text-base">กราฟเส้นทางเงินเดือน: ตามแผนของคุณ vs อยู่ระดับเดิมจนเกษียณ</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบอัตราการเติบโตเมื่อมีการเลื่อนระดับกับกรณีไม่เลื่อนระดับ (เส้นประ)</p>
+                <h3 class="font-semibold text-base">กราฟเส้นทางเงินเดือน: ตามแผนเลื่อนระดับของคุณ vs อยู่ระดับเดิมจนเกษียณ</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบการเติบโตของเงินเดือนและจุดชนเพดานระหว่างสองเส้นทาง</p>
               </div>
               <div class="h-64 sm:h-72 w-full relative">
                 <canvas id="salaryCompareChart"></canvas>
@@ -781,7 +768,7 @@
             </div>
           </div>
 
-          <!-- ========== SUB-TAB 2: ROUND-BY-ROUND SCHEDULE & OCSC REF TABLE ========== -->
+          <!-- ========== SUB-TAB 4.2: ROUND SCHEDULE & OFFICIAL OCSC TABLE (30 ROWS) ========== -->
           <div id="sal-panel-table" class="hidden space-y-6">
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -802,11 +789,11 @@
                       <th class="py-2.5 font-medium">รอบ (พ.ศ.)</th>
                       <th class="py-2.5 font-medium text-center">อายุ</th>
                       <th class="py-2.5 font-medium">ระดับตำแหน่ง</th>
-                      <th class="py-2.5 font-medium">ฐานคำนวณที่ใช้</th>
-                      <th class="py-2.5 font-medium text-right">ปรับเพิ่ม</th>
+                      <th class="py-2.5 font-medium">ฐานที่ใช้คำนวณ</th>
+                      <th class="py-2.5 font-medium text-right">เงินที่เพิ่ม</th>
                       <th class="py-2.5 font-medium text-right">เงินเดือนใหม่</th>
                       <th class="py-2.5 font-medium text-right">ค่าตอบแทนพิเศษ</th>
-                      <th class="py-2.5 font-medium">เหตุการณ์สำคัญ</th>
+                      <th class="py-2.5 font-medium">สถานะ / จุดเปลี่ยน</th>
                     </tr>
                   </thead>
                   <tbody id="sal-schedule-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm"></tbody>
@@ -814,26 +801,25 @@
               </div>
             </div>
 
-            <!-- Official OCSC Reference Table (เอกสารแนบท้าย ๖) -->
+            <!-- Official OCSC Reference Table (เอกสารแนบท้าย ๖ — All 15 Levels / 30 Rows) -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 class="font-semibold text-base">ตารางฐานในการคำนวณ ก.พ. (เอกสารแนบท้าย ๖)</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">แนบท้ายหนังสือสำนักงาน ก.พ. ที่ นร ๑๐๑๒.๒/ว ๗ ลว. ๒๕ พ.ค. ๒๕๕๘ (บังคับใช้ ๑ ต.ค. ๒๕๖๐ เป็นต้นไป)</p>
+                  <h3 class="font-semibold text-base">ตารางฐานในการคำนวณ ก.พ. (เอกสารแนบท้าย ๖ — ครบ 15 ระดับ / 30 ช่วง)</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ตามกฎ ก.พ. ว่าด้วยการเลื่อนเงินเดือน (แนบท้ายหนังสือ นร ๑๐๑๒.๒/ว ๗ ลว. ๒๕ พ.ค. ๒๕๕๘ ใช้ตั้งแต่ ๑ ต.ค. ๒๕๖๐)</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-medium shrink-0">ไฮไลต์ระดับปัจจุบัน</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-medium self-start sm:self-center shrink-0">ไฮไลต์ระดับและฐานปัจจุบัน</span>
               </div>
               <div class="overflow-x-auto -mx-5 px-5">
                 <table class="w-full text-left border-collapse min-w-[680px]">
                   <thead>
                     <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      <th class="py-2.5 font-medium">ประเภท</th>
+                      <th class="py-2.5 font-medium">ประเภทตำแหน่ง</th>
                       <th class="py-2.5 font-medium">ระดับตำแหน่ง</th>
-                      <th class="py-2.5 font-medium text-right">ช่วงฐานล่าง</th>
-                      <th class="py-2.5 font-medium text-right">ฐานล่าง</th>
-                      <th class="py-2.5 font-medium text-right">ช่วงฐานบน</th>
-                      <th class="py-2.5 font-medium text-right">ฐานบน</th>
-                      <th class="py-2.5 font-medium text-right">เพดานสูงสุด</th>
+                      <th class="py-2.5 font-medium text-center">ระดับฐาน</th>
+                      <th class="py-2.5 font-medium text-right">ช่วงเงินเดือน (บาท)</th>
+                      <th class="py-2.5 font-medium text-right">ฐานในการคำนวณ (บาท)</th>
+                      <th class="py-2.5 font-medium pl-3">หมายเหตุ</th>
                     </tr>
                   </thead>
                   <tbody id="ocsc-ref-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs"></tbody>
@@ -842,41 +828,41 @@
             </div>
           </div>
 
-          <!-- ========== SUB-TAB 3: CIVIL SERVANT MASTER FINANCIAL PLANNER (5 PILLARS) ========== -->
+          <!-- ========== SUB-TAB 4.3: CIVIL SERVANT MASTER FINANCIAL PLANNER (5 PILLARS) ========== -->
           <div id="sal-panel-plan" class="hidden space-y-6">
-            <!-- PILLAR 1: CAREER & PENSION IMPACT -->
+            <!-- PILLAR 1 -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center num">1</span>
                 <div>
-                  <h3 class="font-bold text-base">เสาหลักที่ 1: แผนความก้าวหน้า & หนีเงินเดือนตัน</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">วิเคราะห์ผลกระทบของการเลื่อนระดับต่อบำนาญตลอดชีพและช่วงเวลาที่ควรทำผลงาน</p>
+                  <h3 class="font-bold text-base">เสาหลักที่ 1: กลยุทธ์ทำผลงานเลื่อนระดับก่อนเงินเดือนตัน</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบผลต่างบำนาญตลอด 20 ปีหลังเกษียณ ระหว่างทำผลงานตามแผน vs อยู่ระดับเดิม</p>
                 </div>
               </div>
               <div id="pillar1-deadline-box" class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-800 dark:text-amber-200"></div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pillar1-compare-cards"></div>
             </div>
 
-            <!-- PILLAR 2: GPF & TAX OPTIMIZER -->
+            <!-- PILLAR 2: TAX OPTIMIZER (NO SOCIAL SECURITY FOR CIVIL SERVANTS) -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center num">2</span>
                 <div>
-                  <h3 class="font-bold text-base">เสาหลักที่ 2: แผนออม กบข. & ภาษีข้าราชการ</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">กบข. + RMF + ประกันบำนาญ รวมกันสูงสุดไม่เกิน 500,000 บาท/ปี (ThaiESG แยกวงเงินสูงสุด 30% ไม่เกิน 300,000 บาท)</p>
+                  <h3 class="font-bold text-base">เสาหลักที่ 2: วางแผนภาษีข้าราชการ & ประหยัดภาษีจาก กบข.</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ออกแบบสำหรับข้าราชการโดยเฉพาะ (หักค่าใช้จ่าย 100,000 + ส่วนตัว 60,000 ไม่หักประกันสังคม • กบข.+RMF สูงสุด 500,000 บ. • ThaiESG แยกวงเงินสูงสุด 300,000 บ.)</p>
                 </div>
               </div>
-              <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div>
                   <label class="block text-[11px] font-medium text-slate-500 mb-1">เงินประจำตำแหน่ง/เดือน</label>
                   <input type="number" id="tax-pos-allow" min="0" step="500" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-medium text-slate-500 mb-1">ออม กบข. (%)</label>
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">ออม กบข. (3–30%)</label>
                   <input type="number" id="tax-gpf-rate" min="3" max="30" step="1" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-medium text-slate-500 mb-1">RMF / ประกันบำนาญ (บาท/ปี)</label>
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">RMF / ประกันบำนาญ/ปี</label>
                   <input type="number" id="tax-rmf" min="0" step="5000" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
                 </div>
                 <div>
@@ -884,46 +870,49 @@
                   <input type="number" id="tax-thaiesg" min="0" step="5000" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-medium text-slate-500 mb-1">ประกันชีวิต/ลดหย่อนอื่น/ปี</label>
-                  <input type="number" id="tax-other" min="0" step="5000" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">ประกันชีวิต/สุขภาพ/ปี</label>
+                  <input type="number" id="tax-ins" min="0" step="2000" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">บริจาค/ลดหย่อนอื่น/ปี</label>
+                  <input type="number" id="tax-other" min="0" step="1000" oninput="calcTaxOptimizer()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="pillar2-tax-results"></div>
             </div>
 
-            <!-- PILLAR 3: 3-BUCKET ALLOCATION -->
+            <!-- PILLAR 3 -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-xs flex items-center justify-center num">3</span>
                 <div>
                   <h3 class="font-bold text-base">เสาหลักที่ 3: โครงสร้างเงินออม 3 ถังของข้าราชการ</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">จัดสรรเงินให้ครบทั้งสภาพคล่อง การเติบโตระยะยาวใน กบข. และพอร์ตเสริมนอกระบบ</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">แยกเงินชัดเจนทั้งสภาพคล่อง สหกรณ์ พอร์ต กบข. และพอร์ตลงทุนส่วนตัวนอกระบบ</p>
                 </div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="pillar3-buckets"></div>
             </div>
 
-            <!-- PILLAR 4: WELFARE & BENEFITS TIMELINE -->
+            <!-- PILLAR 4 -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-violet-600 text-white font-bold text-xs flex items-center justify-center num">4</span>
                 <div>
-                  <h3 class="font-bold text-base">เสาหลักที่ 4: ไทม์ไลน์สวัสดิการ & สิทธิข้าราชการที่ต้องวางแผน</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">วางแผนครบทุกช่วงวัย พร้อมสิทธิ์บำเหน็จดำรงชีพ (15 เท่า) และบำเหน็จตกทอด (30 เท่าของบำนาญ)</p>
+                  <h3 class="font-bold text-base">เสาหลักที่ 4: ไทม์ไลน์สิทธิสวัสดิการข้าราชการ</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">สิทธิรักษาพยาบาล บำเหน็จดำรงชีพ 3 ช่วงอายุ (60 / 65 / 70 ปี) และบำเหน็จตกทอด 30 เท่าของบำนาญ</p>
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="pillar4-timeline"></div>
             </div>
 
-            <!-- PILLAR 5: DSR GUARDRAIL & INTERACTIVE CHECKLIST -->
+            <!-- PILLAR 5: DSR GUARDRAIL & CHECKLIST -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <!-- DSR Guardrail -->
               <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
                 <div class="flex items-center gap-2.5">
                   <span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center num">5</span>
                   <div>
                     <h3 class="font-bold text-base">ตัวเช็กสุขภาพหนี้ (DSR Guardrail)</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">คุมภาระผ่อนหนี้ไม่ให้เกิน 35% และเคลียร์หนี้ให้จบก่อนอายุ 55 ปี</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">คุมภาระผ่อนหนี้ไม่เกิน 35–40% และปิดหนี้ก่อนอายุ 55 ปี</p>
                   </div>
                 </div>
                 <div>
@@ -933,12 +922,11 @@
                 <div id="dsr-result-box" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5"></div>
               </div>
 
-              <!-- Interactive Action Checklist -->
               <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <h3 class="font-bold text-base">เช็กลิสต์แผนการเงินข้าราชการ (บันทึกอัตโนมัติ)</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">ติ๊กเป้าหมายที่ทำสำเร็จแล้วเพื่อติดตามความคืบหน้า</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">ติ๊กเป้าหมายที่ทำแล้วเพื่อติดตามความคืบหน้า</p>
                   </div>
                   <span id="checklist-progress-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold num shrink-0">0/8</span>
                 </div>
@@ -953,11 +941,11 @@
 
         <!-- ==================== TAB 5: RETIREMENT & PENSION SIMULATOR ==================== -->
         <section id="tab-retirement" class="tab-section hidden space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">จำลองเกษียณ & คำนวณบำนาญข้าราชการ</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">วางแผนครบทั้ง <strong>เงินก้อน กบข.</strong> และ <strong>บำนาญรายเดือน (สมาชิก กบข. มาตรา 63)</strong> พร้อมภาพรวมรายได้หลังเกษียณ</p>
-            </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">จำลองเกษียณ & คำนวณบำนาญข้าราชการ</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              วางแผนครบทั้ง <strong>เงินก้อน กบข.</strong> และ <strong>บำนาญรายเดือน (สมาชิก กบข. มาตรา 63)</strong> พร้อมภาพรวมรายได้หลังเกษียณ
+            </p>
           </div>
 
           <!-- SHARED & GPF INPUTS CARD -->
@@ -969,7 +957,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-sm sm:text-base">ข้อมูลพื้นฐานข้าราชการ & สมมติฐานการออม</h3>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">ปรับค่าใดก็ได้ กราฟและตัวเลขทุกส่วนจะคำนวณให้ใหม่ทันที</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">ปรับค่าใดก็ได้ กราฟและตัวเลขทุกส่วนจะอัปเดตทันที</p>
                 </div>
               </div>
               <span id="ret-service-total-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold num">
@@ -998,12 +986,12 @@
               </div>
             </div>
 
-            <!-- Row 2: Current Port, Salary, Salary Growth, Salary Cap -->
+            <!-- Row 2: Current Port, Salary, Growth, Cap -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-xs font-medium text-slate-600 dark:text-slate-400">พอร์ต กบข. ปัจจุบัน (บาท)</label>
-                  <button type="button" onclick="pullLivePortToRetirement()" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline">ดึงจากภาพรวม</button>
+                  <button type="button" onclick="pullLivePortToRetirement()" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline">ดึงยอดจากหน้าภาพรวม</button>
                 </div>
                 <input type="number" id="ret-current-port" min="0" step="10000" oninput="calcRetirement()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
@@ -1024,13 +1012,14 @@
               </div>
             </div>
 
-            <!-- Quick Salary Cap Presets -->
+            <!-- Quick Salary Cap Presets (Audited Official Caps) -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="text-slate-500 dark:text-slate-400">เลือกเพดานเงินเดือนด่วน:</span>
               <button type="button" onclick="setSalaryCapPreset(0)" data-cap="0" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ไม่จำกัด (0)</button>
-              <button type="button" onclick="setSalaryCapPreset(58390)" data-cap="58390" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ชำนาญการ (58,390)</button>
-              <button type="button" onclick="setSalaryCapPreset(69040)" data-cap="69040" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ชำนาญการพิเศษ (69,040)</button>
-              <button type="button" onclick="setSalaryCapPreset(76800)" data-cap="76800" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">เชี่ยวชาญ (76,800)</button>
+              <button type="button" onclick="setSalaryCapPreset(43600)" data-cap="43600" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ชำนาญการ (43,600)</button>
+              <button type="button" onclick="setSalaryCapPreset(58390)" data-cap="58390" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ชำนาญการพิเศษ (58,390)</button>
+              <button type="button" onclick="setSalaryCapPreset(69040)" data-cap="69040" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">เชี่ยวชาญ (69,040)</button>
+              <button type="button" onclick="setSalaryCapPreset(76800)" data-cap="76800" class="cap-preset-btn px-2.5 py-1 rounded-lg border transition">ทรงคุณวุฒิ (76,800)</button>
             </div>
 
             <!-- Row 3: 4 Interactive Sliders -->
@@ -1073,7 +1062,6 @@
             </div>
           </div>
 
-          <!-- ==================== PART C (TOP GRAND SUMMARY) / OR ORDERED A -> B -> C ==================== -->
           <!-- PART A: GPF LUMP SUM -->
           <div class="space-y-4">
             <div class="flex items-center gap-2.5">
@@ -1085,7 +1073,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <!-- GPF Highlight Card -->
               <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900 text-white p-5 sm:p-6 shadow-md flex flex-col justify-between">
                 <div>
                   <p class="text-xs sm:text-sm text-emerald-100">ประมาณการเงินก้อน กบข. ณ อายุ <span id="ret-out-age" class="font-bold num">60</span> ปี (อีก <span id="ret-out-years" class="font-bold num">30</span> ปี)</p>
@@ -1111,7 +1098,6 @@
                 </div>
               </div>
 
-              <!-- Chart 1: GPF Growth -->
               <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                 <h4 class="font-semibold text-sm sm:text-base mb-0.5">กราฟจำลองการเติบโตของพอร์ต กบข. รายปี</h4>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">เปรียบเทียบเงินต้นนำส่งสะสมกับพลังดอกเบี้ยทบต้น</p>
@@ -1132,39 +1118,34 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400">ตาม พ.ร.บ. กบข. มาตรา 63: เงินเดือนเฉลี่ย 60 เดือนสุดท้าย × อายุราชการ ÷ 50 (เพดานสูงสุด 70%)</p>
                 </div>
               </div>
-
-              <!-- Eligibility & Cap Status Badges -->
               <div class="flex flex-wrap items-center gap-2" id="pension-status-badges"></div>
             </div>
 
-            <!-- Avg 60 Months Mode Toggle Card -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 self-start">
                   <button type="button" onclick="setPensionAvgMode('auto')" id="pen-mode-auto" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">
-                    คำนวณเงินเดือนเฉลี่ย 60 เดือนสุดท้ายอัตโนมัติ
+                    คำนวณเฉลี่ย 60 เดือนอัตโนมัติ
                   </button>
                   <button type="button" onclick="setPensionAvgMode('manual')" id="pen-mode-manual" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">
-                    กรอกเงินเดือนเฉลี่ย 60 เดือนสุดท้ายเอง
+                    กรอกเฉลี่ย 60 เดือนเอง (หรือรับจากแท็บเงินเดือน)
                   </button>
                 </div>
 
-                <!-- Manual Avg 60 Input (Shown when manual mode active) -->
-                <div id="pen-manual-input-wrap" class="hidden flex items-center gap-2">
-                  <label class="text-xs text-slate-500 dark:text-slate-400 shrink-0">เฉลี่ย 60 เดือนสุดท้าย (บาท):</label>
-                  <input type="number" id="ret-manual-avg60" min="0" step="500" oninput="calcRetirement()" class="w-36 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-sky-500/60 text-sm num font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <div id="pen-manual-input-wrap" class="hidden flex flex-wrap items-center gap-2">
+                  <label class="text-xs text-slate-500 dark:text-slate-400 shrink-0">เฉลี่ย 60 เดือนสุดท้าย:</label>
+                  <input type="number" id="ret-manual-avg60" min="0" step="500" oninput="calcRetirement()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-sky-500/60 text-sm num font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  <label class="text-xs text-slate-500 dark:text-slate-400 shrink-0">เดือนสุดท้าย:</label>
+                  <input type="number" id="ret-manual-final" min="0" step="500" oninput="calcRetirement()" class="w-32 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm num font-medium" />
                 </div>
               </div>
 
-              <!-- Warning Banner when Not Eligible for Pension -->
               <div id="pension-ineligible-alert" class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs sm:text-sm text-rose-700 dark:text-rose-300 flex items-start gap-2.5">
                 <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5 text-rose-500"></i>
                 <div id="pension-ineligible-text"></div>
               </div>
 
-              <!-- 3 Pension KPI Cards -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- KPI 1: Monthly Pension -->
                 <div class="rounded-2xl bg-gradient-to-br from-sky-600/10 to-indigo-600/10 dark:from-sky-500/15 dark:to-indigo-500/10 border border-sky-500/30 p-4 sm:p-5">
                   <div class="flex items-center justify-between text-xs font-medium text-sky-700 dark:text-sky-300">
                     <span>บำนาญรายเดือน (ตลอดชีพ)</span>
@@ -1174,7 +1155,6 @@
                   <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5" id="pen-out-pct-desc">คิดเป็น 0.0% ของเงินเดือนเฉลี่ย 60 เดือน</p>
                 </div>
 
-                <!-- KPI 2: Avg 60 Months Salary -->
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5">
                   <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                     <span>เงินเดือนเฉลี่ย 60 เดือนสุดท้าย</span>
@@ -1184,28 +1164,22 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">เงินเดือนเดือนสุดท้าย: <strong class="num text-slate-700 dark:text-slate-200" id="pen-out-last-salary">฿0</strong></p>
                 </div>
 
-                <!-- KPI 3: Living Allowance (บำเหน็จดำรงชีพ) -->
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5">
                   <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                     <span>บำเหน็จดำรงชีพสูงสุด (15 เท่า)</span>
                     <i data-lucide="shield-check" class="w-4 h-4 text-amber-500"></i>
                   </div>
                   <p class="text-2xl font-bold num mt-2 text-amber-600 dark:text-amber-400" id="pen-out-living-max">฿0</p>
-                  <div class="mt-2 space-y-0.5 text-[11px] text-slate-600 dark:text-slate-300 num" id="pen-out-living-tiers">
-                    <!-- Populated by JS -->
-                  </div>
+                  <div class="mt-2 space-y-0.5 text-[11px] text-slate-600 dark:text-slate-300 num" id="pen-out-living-tiers"></div>
                 </div>
               </div>
 
-              <!-- Transparent Formula Breakdown Box -->
               <div class="p-3.5 sm:p-4 rounded-xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
                 <div class="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                   <i data-lucide="function-square" class="w-3.5 h-3.5 text-sky-500"></i>
                   <span>รายละเอียดการคำนวณบำนาญตาม พ.ร.บ. กบข. มาตรา 63</span>
                 </div>
-                <p class="font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed" id="pen-formula-box">
-                  -
-                </p>
+                <p class="font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed" id="pen-formula-box">-</p>
               </div>
             </div>
           </div>
@@ -1220,18 +1194,15 @@
               </div>
             </div>
 
-            <!-- Grand Highlight Banner -->
             <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-950 text-white p-5 sm:p-6 shadow-lg border border-emerald-500/25 relative overflow-hidden">
               <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
               <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 divide-y md:divide-y-0 md:divide-x divide-white/10">
-                <!-- Total Monthly Income -->
                 <div class="pt-1 md:pt-0">
                   <p class="text-xs text-emerald-300 font-medium">รายได้รวมหลังเกษียณต่อเดือน</p>
                   <p class="text-3xl sm:text-4xl font-bold num mt-1 tracking-tight" id="comb-monthly-total">฿0</p>
                   <p class="text-xs text-slate-300 mt-1.5 num" id="comb-monthly-split">บำนาญ ฿0 + กบข. ฿0</p>
                 </div>
 
-                <!-- Replacement Ratio -->
                 <div class="pt-4 md:pt-0 md:pl-5">
                   <p class="text-xs text-sky-300 font-medium">สัดส่วนรายได้ทดแทน (Replacement Ratio)</p>
                   <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
@@ -1241,20 +1212,18 @@
                   <p class="text-xs text-slate-300 mt-1.5">เทียบกับเงินเดือนเดือนสุดท้ายก่อนเกษียณ</p>
                 </div>
 
-                <!-- Lump Sum Ready at Retirement -->
                 <div class="pt-4 md:pt-0 md:pl-5">
-                  <p class="text-xs text-amber-300 font-medium">เงินก้อนพร้อมใช้ ณ วันเกษียณ</p>
+                  <p class="text-xs text-amber-300 font-medium">เงินก้อนพร้อมใช้ ณ อายุ 60 ปี</p>
                   <p class="text-2xl sm:text-3xl font-bold num mt-1 tracking-tight text-amber-200" id="comb-lumpsum-total">฿0</p>
                   <p class="text-xs text-slate-300 mt-1.5 num" id="comb-lumpsum-split">พอร์ต กบข. ฿0 + บำเหน็จดำรงชีพงวดแรก ฿0</p>
                 </div>
               </div>
             </div>
 
-            <!-- Chart 2: Pre-Retirement Salary vs Post-Retirement Combined Income -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
               <div class="mb-4">
                 <h4 class="font-semibold text-sm sm:text-base">เปรียบเทียบรายได้ต่อเดือน: ก่อนเกษียณ vs หลังเกษียณ</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400">แสดงให้เห็นว่ารายได้รวมจากบำนาญและ กบข. เพียงพอทดแทนเงินเดือนเดือนสุดท้ายมากน้อยเพียงใด</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">แสดงให้เห็นว่ารายได้รวมจากบำนาญและ กบข. ทดแทนเงินเดือนเดือนสุดท้ายได้มากน้อยเพียงใด</p>
               </div>
               <div class="h-60 sm:h-64 w-full relative">
                 <canvas id="incomeCompareChart"></canvas>
@@ -1263,7 +1232,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 5: SETTINGS & BACKUP ==================== -->
+        <!-- ==================== TAB 6: SETTINGS & BACKUP ==================== -->
         <section id="tab-settings" class="tab-section hidden space-y-6">
           <div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ตั้งค่า & สำรองข้อมูล</h2>
@@ -1279,7 +1248,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-base">สำรองและกู้คืนข้อมูล</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">ส่งออกไฟล์เก็บไว้ หรือย้ายไปเปิดบนอุปกรณ์อื่น</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">ส่งออกไฟล์เก็บไว้ (รวมพอร์ต แผนเงินเดือน เช็กลิสต์) หรือย้ายเครื่อง</p>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2.5">
@@ -1328,7 +1297,7 @@
 
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 overflow-x-auto">
                 <p class="font-sans text-slate-500 mb-1">รองรับทั้ง Array (fetch-nav.mjs) และ Object:</p>
-                <code>{ "navDate": "2026-11-30", "plans": [ { "id": "global-equity", "nav": 36.6262 } ] }</code>
+                <code>{ "navDate": "2026-12-01", "plans": [ { "id": "global-equity", "nav": 36.6262 } ] }</code>
               </div>
             </div>
 
@@ -1374,7 +1343,7 @@
       </main>
     </div>
 
-    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+    <!-- ==================== MOBILE BOTTOM NAV (6 TABS) ==================== -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-30 pb-safe">
       <div class="grid grid-cols-6 h-16" id="mobile-nav"></div>
     </nav>
@@ -1408,6 +1377,24 @@
         </div>
       </form>
     </div>
+
+    <!-- Paste NAV Parser Modal -->
+    <div id="modal-paste-nav" class="modal-box hidden bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">วางข้อความจากเว็บ gpf.or.th เพื่ออัปเดตหลายแผน</h3>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        คัดลอกตารางราคา NAV จากหน้าเว็บ <strong>gpf.or.th</strong> หรือแอป My GPF แล้ววางลงด้านล่าง ระบบจะจับคู่ชื่อแผนทั้ง 14 แผนกับตัวเลขทศนิยม 4 ตำแหน่งให้อัตโนมัติ
+      </p>
+      <textarea id="nav-paste-text" rows="6" placeholder="ตัวอย่าง:&#10;แผนหุ้นต่างประเทศ 36.6262&#10;แผนทองคำ 51.8305&#10;แผนลงทุนพื้นฐานทั่วไป 31.8846" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+      <div class="flex gap-2.5 justify-end">
+        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">ยกเลิก</button>
+        <button type="button" onclick="parsePastedNav()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold">วิเคราะห์และอัปเดตราคา</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Container -->
@@ -1416,71 +1403,78 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 1. CONSTANTS, 14 GPF PLANS & LEGACY STORAGE MIGRATION
+    // 1. CONSTANTS, AUDITED OCSC TABLE (15 LEVELS), 14 GPF PLANS & MIGRATION
     // =========================================================================
-    const STORAGE_KEY = 'gpf_journal_state_v2';
-    const MIGRATION_KEYS = ['gpf_journal_state_v2', 'gpf_journal_v2', 'gpf_journal_state_v1', 'gpf_journal_state', 'gpf_journal_v1', 'gpf_journal_data', 'gpf_journal_app_v1'];
+    const STORAGE_KEY = 'gpf_journal_state_v3';
+    const PREFERRED_MIGRATION_KEYS = [
+      'gpf_journal_state_v3',
+      'gpf_journal_state_v2',
+      'gpf_journal_state_v1',
+      'gpf_journal_v2',
+      'gpf_journal_v1',
+      'gpf_journal_state',
+      'gpf_journal_data',
+      'gpf_journal_app_v1',
+    ];
 
-    // Official OCSC Salary Base Table (เอกสารแนบท้าย ๖ — นร ๑๐๑๒.๒/ว ๗ ลว. ๒๕ พ.ค. ๒๕๕๘)
+    const LEGACY_LEVEL_MAP = {
+      exe_hi: 'exec-high',
+      exe_pri: 'exec-low',
+      mgr_hi: 'mgr-high',
+      mgr_pri: 'mgr-low',
+      ac_adv_hi: 'k5-2',
+      ac_adv: 'k5-1',
+      ac_exp: 'k4',
+      ac_sen: 'k3',
+      ac_prof: 'k2',
+      ac_prac: 'k1',
+      gen_spec: 'o4',
+      gen_sen_hi: 'o3-2',
+      gen_sen: 'o3-1',
+      gen_exp: 'o2',
+      gen_op: 'o1',
+    };
+
+    // AUDITED & VERIFIED OCSC TABLE (เอกสารแนบท้าย ๖, กฎ ก.พ. ว่าด้วยการเลื่อนเงินเดือน 1 ต.ค. 2560 เป็นต้นไป)
     const OCSC_TABLE = [
-      // ประเภทวิชาการ (academic)
-      { id: 'ac_prac', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'ปฏิบัติการ', lower: { min: 7140, max: 20150, base: 17880 }, upper: { min: 20160, max: 26900, base: 23530 }, cap: 26900, overflowCap: 43600, nextId: 'ac_prof', posAllowance: 0 },
-      { id: 'ac_prof', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'ชำนาญการ', lower: { min: 13160, max: 29330, base: 24410 }, upper: { min: 29340, max: 43600, base: 36470 }, cap: 43600, overflowCap: 58390, nextId: 'ac_sen', posAllowance: 0 },
-      { id: 'ac_sen', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'ชำนาญการพิเศษ', lower: { min: 19860, max: 40270, base: 37200 }, upper: { min: 40280, max: 58390, base: 49330 }, cap: 58390, overflowCap: 69040, nextId: 'ac_exp', posAllowance: 7000 },
-      { id: 'ac_exp', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'เชี่ยวชาญ', lower: { min: 24400, max: 50320, base: 50720 }, upper: { min: 50330, max: 69040, base: 59680 }, cap: 69040, overflowCap: 74320, nextId: 'ac_adv', posAllowance: 19800 },
-      { id: 'ac_adv', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'ทรงคุณวุฒิ (ปกติ)', lower: { min: 29980, max: 60830, base: 60830 }, upper: { min: 60840, max: 74320, base: 66700 }, cap: 74320, overflowCap: 76800, nextId: 'ac_adv_hi', posAllowance: 26000 },
-      { id: 'ac_adv_hi', cat: 'academic', catLabel: 'ประเภทวิชาการ', name: 'ทรงคุณวุฒิ (ขั้นสูง*)', lower: { min: 29980, max: 60830, base: 60870 }, upper: { min: 60840, max: 76800, base: 69560 }, cap: 76800, overflowCap: 76800, nextId: null, posAllowance: 31200 },
-      // ประเภททั่วไป (general)
-      { id: 'gen_op', cat: 'general', catLabel: 'ประเภททั่วไป', name: 'ปฏิบัติงาน', lower: { min: 4870, max: 15210, base: 12110 }, upper: { min: 15220, max: 21010, base: 18110 }, cap: 21010, overflowCap: 38750, nextId: 'gen_exp', posAllowance: 0 },
-      { id: 'gen_exp', cat: 'general', catLabel: 'ประเภททั่วไป', name: 'ชำนาญงาน', lower: { min: 10190, max: 24470, base: 18480 }, upper: { min: 24480, max: 38750, base: 31610 }, cap: 38750, overflowCap: 41620, nextId: 'gen_sen', posAllowance: 0 },
-      { id: 'gen_sen', cat: 'general', catLabel: 'ประเภททั่วไป', name: 'อาวุโส (ปกติ)', lower: { min: 15410, max: 32250, base: 32250 }, upper: { min: 32260, max: 41620, base: 36940 }, cap: 41620, overflowCap: 54820, nextId: 'gen_sen_hi', posAllowance: 0 },
-      { id: 'gen_sen_hi', cat: 'general', catLabel: 'ประเภททั่วไป', name: 'อาวุโส (ขั้นสูง*)', lower: { min: 15410, max: 35120, base: 32250 }, upper: { min: 35130, max: 54820, base: 44970 }, cap: 54820, overflowCap: 54820, nextId: 'gen_spec', posAllowance: 0 },
-      { id: 'gen_spec', cat: 'general', catLabel: 'ประเภททั่วไป', name: 'ทักษะพิเศษ', lower: { min: 48220, max: 58630, base: 53420 }, upper: { min: 58640, max: 69040, base: 63840 }, cap: 69040, overflowCap: 69040, nextId: null, posAllowance: 19800 },
-      // ประเภทอำนวยการ (managerial)
-      { id: 'mgr_pri', cat: 'managerial', catLabel: 'ประเภทอำนวยการ', name: 'อำนวยการต้น', lower: { min: 19860, max: 43080, base: 37210 }, upper: { min: 43090, max: 59500, base: 51290 }, cap: 59500, overflowCap: 70360, nextId: 'mgr_hi', posAllowance: 11200 },
-      { id: 'mgr_hi', cat: 'managerial', catLabel: 'ประเภทอำนวยการ', name: 'อำนวยการสูง', lower: { min: 24400, max: 51320, base: 52120 }, upper: { min: 51330, max: 70360, base: 60840 }, cap: 70360, overflowCap: 74320, nextId: 'exe_pri', posAllowance: 20000 },
-      // ประเภทบริหาร (executive)
-      { id: 'exe_pri', cat: 'executive', catLabel: 'ประเภทบริหาร', name: 'บริหารต้น', lower: { min: 24400, max: 62740, base: 62210 }, upper: { min: 62750, max: 74320, base: 68530 }, cap: 74320, overflowCap: 76800, nextId: 'exe_hi', posAllowance: 29000 },
-      { id: 'exe_hi', cat: 'executive', catLabel: 'ประเภทบริหาร', name: 'บริหารสูง', lower: { min: 29980, max: 69740, base: 69810 }, upper: { min: 69750, max: 76800, base: 71700 }, cap: 76800, overflowCap: 76800, nextId: null, posAllowance: 42000 },
+      // 1. บริหาร
+      { id: 'exec-high', cat: 'executive', catLabel: 'บริหาร', name: 'สูง', fullName: 'บริหาร สูง', lowerMin: 29980, lowerMax: 69910, lowerBase: 69910, upperMin: 69920, upperMax: 76800, upperBase: 71700, overflowCap: 76800, overflowLabel: null, nextLevelId: null, note: '' },
+      { id: 'exec-low', cat: 'executive', catLabel: 'บริหาร', name: 'ต้น', fullName: 'บริหาร ต้น', lowerMin: 24400, lowerMax: 62730, lowerBase: 62210, upperMin: 62740, upperMax: 74320, upperBase: 68530, overflowCap: 76800, overflowLabel: 'บริหาร สูง', nextLevelId: 'exec-high', note: '' },
+      // 2. อำนวยการ
+      { id: 'mgr-high', cat: 'managerial', catLabel: 'อำนวยการ', name: 'สูง', fullName: 'อำนวยการ สูง', lowerMin: 24400, lowerMax: 52320, lowerBase: 52320, upperMin: 52330, upperMax: 70360, upperBase: 60990, overflowCap: 74320, overflowLabel: 'บริหาร ต้น', nextLevelId: 'exec-low', note: '' },
+      { id: 'mgr-low', cat: 'managerial', catLabel: 'อำนวยการ', name: 'ต้น', fullName: 'อำนวยการ ต้น', lowerMin: 19860, lowerMax: 43080, lowerBase: 37210, upperMin: 43090, upperMax: 59500, upperBase: 51290, overflowCap: 70360, overflowLabel: 'อำนวยการ สูง', nextLevelId: 'mgr-high', note: '' },
+      // 3. วิชาการ
+      { id: 'k5-2', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ขั้นสูง ๒*)', fullName: 'วิชาการ ทรงคุณวุฒิ (ขั้นสูง ๒*)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 76800, upperBase: 68560, overflowCap: 76800, overflowLabel: null, nextLevelId: null, note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
+      { id: 'k5-1', cat: 'academic', catLabel: 'วิชาการ', name: 'ทรงคุณวุฒิ (ปกติ ๑)', fullName: 'วิชาการ ทรงคุณวุฒิ (ปกติ ๑)', lowerMin: 29980, lowerMax: 60830, lowerBase: 60830, upperMin: 60840, upperMax: 74320, upperBase: 66700, overflowCap: 76800, overflowLabel: 'ทรงคุณวุฒิ (ขั้นสูง)', nextLevelId: null, note: '' },
+      { id: 'k4', cat: 'academic', catLabel: 'วิชาการ', name: 'เชี่ยวชาญ', fullName: 'วิชาการ เชี่ยวชาญ', lowerMin: 24400, lowerMax: 50320, lowerBase: 50320, upperMin: 50330, upperMax: 69040, upperBase: 59630, overflowCap: 74320, overflowLabel: 'ทรงคุณวุฒิ', nextLevelId: 'k5-1', note: '' },
+      { id: 'k3', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการพิเศษ', fullName: 'วิชาการ ชำนาญการพิเศษ', lowerMin: 19860, lowerMax: 40270, lowerBase: 37200, upperMin: 40280, upperMax: 58390, upperBase: 49330, overflowCap: 69040, overflowLabel: 'เชี่ยวชาญ', nextLevelId: 'k4', note: '' },
+      { id: 'k2', cat: 'academic', catLabel: 'วิชาการ', name: 'ชำนาญการ', fullName: 'วิชาการ ชำนาญการ', lowerMin: 13160, lowerMax: 29330, lowerBase: 24410, upperMin: 29340, upperMax: 43600, upperBase: 36470, overflowCap: 58390, overflowLabel: 'ชำนาญการพิเศษ', nextLevelId: 'k3', note: '' },
+      { id: 'k1', cat: 'academic', catLabel: 'วิชาการ', name: 'ปฏิบัติการ', fullName: 'วิชาการ ปฏิบัติการ', lowerMin: 7140, lowerMax: 20950, lowerBase: 17980, upperMin: 20960, upperMax: 26900, upperBase: 23930, overflowCap: 43600, overflowLabel: 'ชำนาญการ', nextLevelId: 'k2', note: '' },
+      // 4. ทั่วไป
+      { id: 'o4', cat: 'general', catLabel: 'ทั่วไป', name: 'ทักษะพิเศษ', fullName: 'ทั่วไป ทักษะพิเศษ', lowerMin: 48220, lowerMax: 58630, lowerBase: 53430, upperMin: 58640, upperMax: 69040, upperBase: 63840, overflowCap: 74320, overflowLabel: 'ทรงคุณวุฒิ', nextLevelId: null, note: '' },
+      { id: 'o3-2', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ขั้นสูง ๒*)', fullName: 'ทั่วไป อาวุโส (ขั้นสูง ๒*)', lowerMin: 15410, lowerMax: 35120, lowerBase: 32250, upperMin: 35130, upperMax: 54820, upperBase: 44970, overflowCap: 69040, overflowLabel: 'ทักษะพิเศษ', nextLevelId: 'o4', note: 'สำหรับสายงานที่กำหนดให้ได้รับเงินเดือนขั้นสูง' },
+      { id: 'o3-1', cat: 'general', catLabel: 'ทั่วไป', name: 'อาวุโส (ปกติ ๑)', fullName: 'ทั่วไป อาวุโส (ปกติ ๑)', lowerMin: 15410, lowerMax: 32250, lowerBase: 32250, upperMin: 32260, upperMax: 41620, upperBase: 35070, overflowCap: 69040, overflowBase: 44970, overflowLabel: 'อาวุโส (ขั้นสูง)/ทักษะพิเศษ', nextLevelId: 'o4', note: '' },
+      { id: 'o2', cat: 'general', catLabel: 'ทั่วไป', name: 'ชำนาญงาน', fullName: 'ทั่วไป ชำนาญงาน', lowerMin: 10190, lowerMax: 24470, lowerBase: 18480, upperMin: 24480, upperMax: 38750, upperBase: 31610, overflowCap: 54820, overflowLabel: 'อาวุโส (ขั้นสูง)', nextLevelId: 'o3-1', note: '' },
+      { id: 'o1', cat: 'general', catLabel: 'ทั่วไป', name: 'ปฏิบัติงาน', fullName: 'ทั่วไป ปฏิบัติงาน', lowerMin: 4870, lowerMax: 15210, lowerBase: 12310, upperMin: 15220, upperMax: 21010, upperBase: 18110, overflowCap: 38750, overflowLabel: 'ชำนาญงาน', nextLevelId: 'o2', note: '' },
     ];
 
     const CIVIL_CHECKLIST_ITEMS = [
       { id: 'chk_gpf_extra', title: 'ตั้งออมเพิ่ม กบข. (แนะนำอย่างน้อย 10–15% เพื่อเร่งพอร์ตและลดหย่อนภาษี)' },
       { id: 'chk_gpf_plan', title: 'ปรับแผนลงทุน กบข. ให้เหมาะกับอายุ (อายุน้อยเน้นหุ้นต่างประเทศ/เชิงรุก)' },
       { id: 'chk_promo', title: 'วางแผนทำผลงานเลื่อนระดับก่อนเงินเดือนชนเพดานอย่างน้อย 2 ปี' },
-      { id: 'chk_coop', title: 'สมัครสหกรณ์ออมทรัพย์และกำหนดเพดานไม่กู้เกินตัว (DSR < 35%)' },
+      { id: 'chk_coop', title: 'สมัครสหกรณ์ออมทรัพย์และกำหนดเพดานไม่กู้เกินตัว (DSR ≤ 35%)' },
       { id: 'chk_outside', title: 'สร้างพอร์ตลงทุนส่วนตัวนอก กบข. (ETF / หุ้นปันผล) รับมือเงินเฟ้อ' },
       { id: 'chk_tax', title: 'วางแผนลดหย่อนภาษีรายปี (กบข. + RMF ไม่เกิน 5 แสน และ ThaiESG)' },
       { id: 'chk_debt55', title: 'วางแผนเคลียร์หนี้บ้าน/รถ/สหกรณ์ให้หมดก่อนอายุ 55 ปี' },
       { id: 'chk_last60', title: 'วางแผนช่วง 60 เดือนสุดท้าย (อายุ 55–60) เพื่อล็อกฐานบำนาญสูงสุด' },
     ];
 
-    function defaultSalaryPlan() {
-      return {
-        levelId: 'ac_prof',
-        currentSalary: 25000,
-        age: 30,
-        retireAge: 60,
-        nextMonth: 4,
-        nextYearBE: 2570,
-        pctApr: 3.0,
-        pctOct: 3.0,
-        overflowMode: false,
-        promotions: [
-          { yearBE: 2576, month: 10, targetLevelId: 'ac_sen' },
-        ],
-        taxPosAllowance: 0,
-        taxGpfRate: 15,
-        taxRmf: 0,
-        taxThaiEsg: 0,
-        taxOther: 0,
-        monthlyDebt: 8000,
-      };
-    }
-
     // Exact 14 GPF Plans matching fetch-nav.mjs IDs
     const DEFAULT_PLANS = [
       { id: 'main', name: 'แผนลงทุนพื้นฐานทั่วไป', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 31.8846, chg1d: null, color: '#0ea5e9' },
+      { id: 'money-market', name: 'แผนเงินฝากและตราสารหนี้ระยะสั้น', risk: 'ความเสี่ยงต่ำ', riskLevel: 1, nav: 21.7156, chg1d: null, color: '#94a3b8' },
+      { id: 'bond', name: 'แผนตราสารหนี้', risk: 'ความเสี่ยงต่ำ-ปานกลาง', riskLevel: 3, nav: 24.5185, chg1d: null, color: '#3b82f6' },
+      { id: 'global-bond', name: 'แผนตราสารหนี้ต่างประเทศ', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 27.9979, chg1d: null, color: '#8b5cf6' },
       { id: 'growth-20', name: 'แผนเชิงรุก 20', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 30.6336, chg1d: null, color: '#06b6d4' },
       { id: 'equity-plus', name: 'แผนเชิงรุก 35', risk: 'ความเสี่ยงปานกลาง-สูง', riskLevel: 5, nav: 36.1526, chg1d: null, color: '#14b8a6' },
       { id: 'growth-65', name: 'แผนเชิงรุก 65', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 44.1124, chg1d: null, color: '#10b981' },
@@ -1489,14 +1483,11 @@
       { id: 'global-equity', name: 'แผนหุ้นต่างประเทศ', risk: 'ความเสี่ยงสูงมาก', riskLevel: 7, nav: 36.6262, chg1d: null, color: '#059669' },
       { id: 'gold', name: 'แผนทองคำ', risk: 'ความเสี่ยงสูงมาก', riskLevel: 8, nav: 51.8305, chg1d: null, color: '#f59e0b' },
       { id: 'thai-reit', name: 'แผนกองทุนอสังหาริมทรัพย์ไทย', risk: 'ความเสี่ยงสูง', riskLevel: 6, nav: 28.0557, chg1d: null, color: '#ec4899' },
-      { id: 'bond', name: 'แผนตราสารหนี้', risk: 'ความเสี่ยงต่ำ-ปานกลาง', riskLevel: 3, nav: 24.5185, chg1d: null, color: '#3b82f6' },
-      { id: 'global-bond', name: 'แผนตราสารหนี้ต่างประเทศ', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 27.9979, chg1d: null, color: '#8b5cf6' },
-      { id: 'money-market', name: 'แผนเงินฝากและตราสารหนี้ระยะสั้น', risk: 'ความเสี่ยงต่ำ', riskLevel: 1, nav: 21.7156, chg1d: null, color: '#94a3b8' },
       { id: 'vayupak', name: 'แผนกองทุนรวมวายุภักษ์', risk: 'ความเสี่ยงปานกลาง-สูง', riskLevel: 5, nav: 12.0395, chg1d: null, color: '#f97316' },
       { id: 'shariah', name: 'แผนการลงทุนตามหลักชะรีอะฮ์', risk: 'ความเสี่ยงปานกลาง', riskLevel: 4, nav: 11.5174, chg1d: null, color: '#84cc16' },
     ];
 
-    const LEGACY_ID_MAP = {
+    const LEGACY_PLAN_ID_MAP = {
       foreign_equity: 'global-equity',
       thai_equity: 'thai-equity',
       money_market: 'money-market',
@@ -1513,6 +1504,30 @@
       return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
     }
 
+    function defaultSalaryPlan() {
+      return {
+        levelId: 'k2',
+        currentSalary: 25000,
+        age: 30,
+        retireAge: 60,
+        nextMonth: 4,
+        nextYearBE: 2570,
+        pctApr: 3.0,
+        pctOct: 3.0,
+        overflowMode: false,
+        promotions: [
+          { yearBE: 2576, month: 10, targetLevelId: 'k3' },
+        ],
+        taxPosAllowance: 0,
+        taxGpfRate: 15,
+        taxRmf: 0,
+        taxThaiEsg: 0,
+        taxIns: 0,
+        taxOther: 0,
+        monthlyDebt: 8000,
+      };
+    }
+
     function defaultRetirementConfig(initialPort = 450000) {
       return {
         age: 30,
@@ -1522,13 +1537,14 @@
         currentPort: initialPort,
         salary: 35000,
         salaryGrowth: 5.0,
-        salaryCap: 69040,
+        salaryCap: 58390,
         memberRate: 15,
         govRate: 5,
         expectedReturn: 7.0,
         withdrawalRate: 4.0,
         pensionAvgMode: 'auto',
-        manualAvg60Salary: 60000,
+        manualAvg60Salary: 58390,
+        manualFinalSalary: 58390,
       };
     }
 
@@ -1538,7 +1554,6 @@
         'gold': 1850.2500,
         'bond': 3200.0000,
       };
-      // Compute realistic demo total (~491k)
       const demoTotal =
         demoHoldings['global-equity'] * 36.6262 +
         demoHoldings['gold'] * 51.8305 +
@@ -1615,42 +1630,25 @@
         snapshots: [],
         transactions: [],
         retirement: defaultRetirementConfig(0),
-        salaryPlan: defaultSalaryPlan(),
-        civilChecklist: {},
+        salaryPlan: state?.salaryPlan ? JSON.parse(JSON.stringify(state.salaryPlan)) : defaultSalaryPlan(),
+        civilChecklist: state?.civilChecklist ? JSON.parse(JSON.stringify(state.civilChecklist)) : {},
       };
     }
 
-    function createEmptyState() {
-      const preservedPlans = state ? JSON.parse(JSON.stringify(state.plans)) : JSON.parse(JSON.stringify(DEFAULT_PLANS));
-      return {
-        isDemo: false,
-        demoBannerDismissed: true,
-        theme: state ? state.theme : 'dark',
-        navFeedUrl: state ? state.navFeedUrl : './data/nav-latest.json',
-        autoFetchNav: state ? state.autoFetchNav : true,
-        navDate: state ? state.navDate : '2026-11-30',
-        navSyncStatus: state ? state.navSyncStatus : 'manual',
-        plans: preservedPlans,
-        holdings: {},
-        principal: { personal: 0, gov: 0 },
-        snapshots: [],
-        transactions: [],
-        retirement: defaultRetirementConfig(0),
-      };
+    function mapLevelId(id) {
+      if (!id) return 'k2';
+      const mapped = LEGACY_LEVEL_MAP[id] || id;
+      return OCSC_TABLE.some((l) => l.id === mapped) ? mapped : 'k2';
     }
 
-    /**
-     * Migrates and normalizes state from any legacy localStorage key so users never lose saved data.
-     */
     function normalizeState(raw) {
       const base = createDemoState();
       const s = { ...base, ...raw };
 
-      // 1. Normalize plans (ensure all 14 exist with latest metadata while keeping saved NAVs)
       const savedNavById = {};
       if (Array.isArray(raw.plans)) {
         raw.plans.forEach((p) => {
-          const nid = LEGACY_ID_MAP[p.id] || p.id;
+          const nid = LEGACY_PLAN_ID_MAP[p.id] || p.id;
           if (Number(p.nav) > 0) savedNavById[nid] = { nav: Number(p.nav), chg1d: p.chg1d ?? null };
         });
       }
@@ -1659,24 +1657,21 @@
         return saved ? { ...dp, nav: saved.nav, chg1d: saved.chg1d } : { ...dp };
       });
 
-      // 2. Normalize holdings (handle both number and { units, cost } formats)
       const normHoldings = {};
       if (raw.holdings && typeof raw.holdings === 'object') {
         Object.entries(raw.holdings).forEach(([k, v]) => {
-          const nid = LEGACY_ID_MAP[k] || k;
+          const nid = LEGACY_PLAN_ID_MAP[k] || k;
           const u = typeof v === 'object' && v !== null ? Number(v.units) : Number(v);
           if (u > 0.00001) normHoldings[nid] = (normHoldings[nid] || 0) + u;
         });
       }
       s.holdings = normHoldings;
 
-      // 3. Normalize principal (handle both { personal, gov } and { member, gov })
       s.principal = {
         personal: Number(raw.principal?.personal ?? raw.principal?.member ?? 0) || 0,
         gov: Number(raw.principal?.gov ?? 0) || 0,
       };
 
-      // 4. Normalize transactions
       s.transactions = Array.isArray(raw.transactions)
         ? raw.transactions.map((t) => ({
             id: t.id || 'tx_' + Math.random().toString(36).slice(2),
@@ -1690,46 +1685,48 @@
           }))
         : [];
 
-      // 5. Normalize snapshots
       s.snapshots = Array.isArray(raw.snapshots) ? raw.snapshots : [];
 
-      // 6. Normalize retirement & merge new pension fields safely
       const r = raw.retirement || {};
       const defR = defaultRetirementConfig(0);
       s.retirement = {
         age: Number(r.age ?? r.currentAge ?? defR.age) || defR.age,
         retireAge: Number(r.retireAge ?? defR.retireAge) || defR.retireAge,
-        currentServiceYears: Number(r.currentServiceYears ?? defR.currentServiceYears),
-        bonusServiceYears: Number(r.bonusServiceYears ?? defR.bonusServiceYears),
+        currentServiceYears: Number.isFinite(Number(r.currentServiceYears)) ? Number(r.currentServiceYears) : defR.currentServiceYears,
+        bonusServiceYears: Number.isFinite(Number(r.bonusServiceYears)) ? Number(r.bonusServiceYears) : 0,
         currentPort: Number(r.currentPort ?? r.customPort ?? 0) || 0,
         salary: Number(r.salary ?? defR.salary) || defR.salary,
-        salaryGrowth: Number(r.salaryGrowth ?? defR.salaryGrowth),
-        salaryCap: r.salaryCap !== undefined ? Number(r.salaryCap) : defR.salaryCap,
+        salaryGrowth: Number.isFinite(Number(r.salaryGrowth)) ? Number(r.salaryGrowth) : defR.salaryGrowth,
+        salaryCap: r.salaryCap !== undefined && Number.isFinite(Number(r.salaryCap)) ? Number(r.salaryCap) : defR.salaryCap,
         memberRate: Number(r.memberRate ?? defR.memberRate) || defR.memberRate,
         govRate: Number(r.govRate ?? defR.govRate) || defR.govRate,
         expectedReturn: Number(r.expectedReturn ?? defR.expectedReturn) || defR.expectedReturn,
         withdrawalRate: Number(r.withdrawalRate ?? defR.withdrawalRate) || defR.withdrawalRate,
         pensionAvgMode: r.pensionAvgMode === 'manual' ? 'manual' : 'auto',
         manualAvg60Salary: Number(r.manualAvg60Salary ?? defR.manualAvg60Salary) || defR.manualAvg60Salary,
+        manualFinalSalary: Number(r.manualFinalSalary ?? r.manualAvg60Salary ?? defR.manualFinalSalary) || defR.manualFinalSalary,
       };
-      if (Number.isNaN(s.retirement.currentServiceYears)) s.retirement.currentServiceYears = defR.currentServiceYears;
-      if (Number.isNaN(s.retirement.bonusServiceYears)) s.retirement.bonusServiceYears = 0;
-      if (Number.isNaN(s.retirement.salaryGrowth)) s.retirement.salaryGrowth = defR.salaryGrowth;
-      if (Number.isNaN(s.retirement.salaryCap)) s.retirement.salaryCap = defR.salaryCap;
 
-      // 7. Feed URL & metadata
-      s.navFeedUrl = raw.navFeedUrl || './data/nav-latest.json';
+      s.navFeedUrl = raw.navFeedUrl || raw.feedUrl || './data/nav-latest.json';
       s.autoFetchNav = raw.autoFetchNav !== false;
       s.navDate = raw.navDate || raw.navUpdatedAt || '2026-11-30';
       s.theme = raw.theme === 'light' ? 'light' : 'dark';
 
-      // 8. Normalize salaryPlan & civilChecklist
       const defSal = defaultSalaryPlan();
       const rawSal = raw.salaryPlan || {};
+      const migratedPromos = Array.isArray(rawSal.promotions)
+        ? rawSal.promotions.map((pr) => ({
+            yearBE: Number(pr.yearBE) || 2576,
+            month: Number(pr.month) === 4 ? 4 : 10,
+            targetLevelId: mapLevelId(pr.targetLevelId),
+          }))
+        : defSal.promotions;
+
       s.salaryPlan = {
         ...defSal,
         ...rawSal,
-        promotions: Array.isArray(rawSal.promotions) ? rawSal.promotions : defSal.promotions,
+        levelId: mapLevelId(rawSal.levelId || defSal.levelId),
+        promotions: migratedPromos,
       };
       s.civilChecklist = raw.civilChecklist && typeof raw.civilChecklist === 'object' ? raw.civilChecklist : {};
 
@@ -1738,15 +1735,28 @@
 
     function loadState() {
       try {
-        for (const key of MIGRATION_KEYS) {
+        for (const key of PREFERRED_MIGRATION_KEYS) {
           const rawStr = localStorage.getItem(key);
           if (rawStr) {
             const parsed = JSON.parse(rawStr);
             if (parsed && typeof parsed === 'object') {
               const normalized = normalizeState(parsed);
-              // Persist migrated copy under primary STORAGE_KEY
               localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
               return normalized;
+            }
+          }
+        }
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('gpf_journal')) {
+            const rawStr = localStorage.getItem(k);
+            if (rawStr) {
+              const parsed = JSON.parse(rawStr);
+              if (parsed && typeof parsed === 'object') {
+                const normalized = normalizeState(parsed);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                return normalized;
+              }
             }
           }
         }
@@ -1764,7 +1774,7 @@
       }
     }
 
-    // Global App State
+    // Global State
     let state = loadState();
     let currentTab = 'dashboard';
     let journalMode = 'sync';
@@ -1773,6 +1783,7 @@
     let salarySubTab = 'sim';
     let salTableView = 'round';
     let lastSalarySimResult = null;
+    let preselectSwitchFromId = null;
 
     // Chart.js Instances
     let growthChartInst = null;
@@ -1780,6 +1791,10 @@
     let retireChartInst = null;
     let incomeCompareChartInst = null;
     let salaryCompareChartInst = null;
+
+    // =========================================================================
+    // 2. HELPERS & PORTFOLIO CALCULATION
+    // =========================================================================
     function getPlan(id) {
       return state.plans.find((p) => p.id === id);
     }
@@ -1798,6 +1813,13 @@
       if (val === null || val === undefined || !Number.isFinite(Number(val))) return '-';
       const n = Number(val);
       return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+    }
+
+    function safeFloat(id, fallback) {
+      const el = document.getElementById(id);
+      if (!el || el.value === '' || el.value === null) return fallback;
+      const n = parseFloat(el.value);
+      return Number.isFinite(n) ? n : fallback;
     }
 
     function calcPortfolio() {
@@ -1839,6 +1861,60 @@
       }
     }
 
+    /**
+     * คำนวณบำนาญสมาชิก กบข. (มาตรา 63) และบำเหน็จดำรงชีพ 3 ช่วงอายุ
+     */
+    function computeGpfPension(avg60Salary, finalSalary, rawServiceYears, retireAge) {
+      const serviceYearsCalc = Math.floor(rawServiceYears) + (rawServiceYears % 1 >= 0.5 ? 1 : 0);
+      const eligibleByAge = retireAge >= 50 && serviceYearsCalc >= 10;
+      const eligibleByService = serviceYearsCalc >= 25;
+      const isEligible = eligibleByAge || eligibleByService;
+
+      let pensionMonthly = 0;
+      let rawPension = 0;
+      let capPension = avg60Salary * 0.7;
+      let isCapped70 = false;
+      let pensionPct = 0;
+
+      if (isEligible && avg60Salary > 0) {
+        rawPension = (avg60Salary * serviceYearsCalc) / 50;
+        if (rawPension > capPension) {
+          pensionMonthly = capPension;
+          isCapped70 = true;
+        } else {
+          pensionMonthly = rawPension;
+        }
+        pensionPct = (pensionMonthly / avg60Salary) * 100;
+      }
+
+      const living15x = pensionMonthly * 15;
+      const tier1 = isEligible ? Math.min(living15x, 200000) : 0;
+      const add2 = isEligible ? Math.max(0, Math.min(living15x, 400000) - tier1) : 0;
+      const add3 = isEligible ? Math.max(0, Math.min(living15x, 500000) - tier1 - add2) : 0;
+      const livingMaxTotal = tier1 + add2 + add3;
+      const deathBenefit = isEligible ? Math.max(0, pensionMonthly * 30 - livingMaxTotal) : 0;
+      const gratuityIfIneligible = finalSalary * serviceYearsCalc;
+
+      return {
+        serviceYearsCalc,
+        isEligible,
+        eligibleByAge,
+        eligibleByService,
+        pensionMonthly,
+        rawPension,
+        capPension,
+        isCapped70,
+        pensionPct,
+        living15x,
+        tier1,
+        add2,
+        add3,
+        livingMaxTotal,
+        deathBenefit,
+        gratuityIfIneligible,
+      };
+    }
+
     // =========================================================================
     // 3. AUTO NAV FEED SYNC WITH CACHE-BUSTING
     // =========================================================================
@@ -1858,10 +1934,9 @@
 
         let matchedCount = 0;
 
-        // Format A: Array format from fetch-nav.mjs
         if (Array.isArray(data.plans)) {
           data.plans.forEach((item) => {
-            const normId = LEGACY_ID_MAP[item.id] || item.id;
+            const normId = LEGACY_PLAN_ID_MAP[item.id] || item.id;
             const plan = getPlan(normId);
             const navVal = Number(item.nav);
             if (plan && navVal > 0) {
@@ -1869,11 +1944,9 @@
               matchedCount++;
             }
           });
-        }
-        // Format B: Object format { plans: { id: nav } }
-        else if (data.plans && typeof data.plans === 'object') {
+        } else if (data.plans && typeof data.plans === 'object') {
           Object.entries(data.plans).forEach(([rawId, rawNav]) => {
-            const normId = LEGACY_ID_MAP[rawId] || rawId;
+            const normId = LEGACY_PLAN_ID_MAP[rawId] || rawId;
             const plan = getPlan(normId);
             const navVal = Number(rawNav);
             if (plan && navVal > 0) {
@@ -1891,7 +1964,6 @@
         state.navDate = feedDate;
         state.navSyncStatus = 'synced';
 
-        // Also fetch nav-history.json to calculate daily % change vs previous recorded date
         if (url.includes('nav-latest.json')) {
           try {
             const baseHistUrl = url.replace('nav-latest.json', 'nav-history.json');
@@ -1913,7 +1985,7 @@
               }
             }
           } catch {
-            // Optional history file; continue smoothly
+            // Optional history file
           }
         }
 
@@ -2040,7 +2112,8 @@
       if (currentTab === 'settings') renderSettingsUI();
     }
 
-    function goToJournalMode(mode) {
+    function goToJournalMode(mode, fromPlanId = null) {
+      preselectSwitchFromId = fromPlanId;
       switchTab('journal');
       setJournalMode(mode);
     }
@@ -2251,6 +2324,11 @@
           <td class="py-3.5 text-right num text-slate-600 dark:text-slate-300">${formatNum(it.plan.nav, 4)}</td>
           <td class="py-3.5 text-right num font-semibold">${formatTHB(it.value)}</td>
           <td class="py-3.5 text-right num font-medium text-emerald-600 dark:text-emerald-400">${it.weight.toFixed(1)}%</td>
+          <td class="py-3.5 text-right">
+            <button onclick="goToJournalMode('switch', '${it.plan.id}')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-600 dark:text-violet-400 text-xs font-medium transition">
+              สับเปลี่ยน
+            </button>
+          </td>
         </tr>
       `
         )
@@ -2271,1817 +2349,3 @@
         const btn = document.getElementById('jmode-btn-' + m);
         const panel = document.getElementById('jpanel-' + m);
         const active = m === mode;
-        btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center ${
-          active ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm font-semibold' : 'text-slate-500 dark:text-slate-400'
-        }`;
-        panel.classList.toggle('hidden', !active);
-      });
-
-      if (mode === 'sync') initSyncForm();
-      if (mode === 'dca') initDcaForm();
-      if (mode === 'switch') initSwitchForm();
-    }
-
-    function planOptionsHTML(selectedId = '') {
-      return state.plans
-        .map((p) => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${p.name} (NAV ${formatNum(p.nav, 4)})</option>`)
-        .join('');
-    }
-
-    // --- Mode A: Sync from My GPF ---
-    function initSyncForm() {
-      document.getElementById('sync-date').value = getTodayISO();
-      document.getElementById('sync-personal').value = state.principal.personal || '';
-      document.getElementById('sync-gov').value = state.principal.gov || '';
-      document.getElementById('sync-note').value = '';
-
-      const container = document.getElementById('sync-plan-rows');
-      container.innerHTML = '';
-      const heldEntries = Object.entries(state.holdings).filter(([, u]) => Number(u) > 0);
-      if (heldEntries.length > 0) {
-        heldEntries.forEach(([pid, units]) => addSyncPlanRow(pid, units));
-      } else {
-        addSyncPlanRow('global-equity', '');
-      }
-    }
-
-    function addSyncPlanRow(planId = 'main', units = '') {
-      const container = document.getElementById('sync-plan-rows');
-      const row = document.createElement('div');
-      row.className = 'sync-row flex flex-col sm:flex-row gap-2';
-      row.innerHTML = `
-        <select class="sync-plan-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
-        <div class="flex gap-2">
-          <input type="number" class="sync-unit-inp w-full sm:w-40 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="0" step="0.0001" placeholder="จำนวนหน่วย" value="${units !== '' ? Number(units).toFixed(4) : ''}" required />
-          <button type="button" onclick="this.closest('.sync-row').remove()" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบแถว">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `;
-      container.appendChild(row);
-      lucide.createIcons();
-    }
-
-    function submitSyncForm(e) {
-      e.preventDefault();
-      const date = document.getElementById('sync-date').value;
-      const personal = parseFloat(document.getElementById('sync-personal').value) || 0;
-      const gov = parseFloat(document.getElementById('sync-gov').value) || 0;
-      const note = document.getElementById('sync-note').value.trim();
-
-      const newHoldings = {};
-      document.querySelectorAll('.sync-row').forEach((row) => {
-        const pid = row.querySelector('.sync-plan-sel').value;
-        const u = parseFloat(row.querySelector('.sync-unit-inp').value) || 0;
-        if (u > 0) newHoldings[pid] = (newHoldings[pid] || 0) + u;
-      });
-
-      if (Object.keys(newHoldings).length === 0) {
-        showToast('กรุณากรอกจำนวนหน่วยลงทุนอย่างน้อย 1 แผน', 'error');
-        return;
-      }
-
-      state.isDemo = false;
-      state.holdings = newHoldings;
-      state.principal = { personal, gov };
-      const p = calcPortfolio();
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'sync',
-        personal,
-        gov,
-        totalValue: p.totalValue,
-        summary: `อัปเดตยอดจาก My GPF (${Object.keys(newHoldings).length} แผน)`,
-        note,
-      });
-
-      recordSnapshot(date);
-      saveState();
-      renderDemoBanner();
-      renderTxList();
-      showToast('อัปเดตและซิงก์ยอดพอร์ตเรียบร้อยแล้ว');
-    }
-
-    // --- Mode B: Monthly DCA ---
-    function initDcaForm() {
-      document.getElementById('dca-date').value = getTodayISO();
-      document.getElementById('dca-single-plan').innerHTML = planOptionsHTML('global-equity');
-      setDcaAllocType(dcaAllocType);
-      if (document.getElementById('dca-split-rows').children.length === 0) {
-        addDcaSplitRow('global-equity', 70);
-        addDcaSplitRow('gold', 30);
-      }
-    }
-
-    function setDcaAllocType(type) {
-      dcaAllocType = type;
-      const isSingle = type === 'single';
-      document.getElementById('dca-single-box').classList.toggle('hidden', !isSingle);
-      document.getElementById('dca-split-box').classList.toggle('hidden', isSingle);
-      document.getElementById('dca-type-single').className = `px-2.5 py-1 rounded-md font-medium transition ${
-        isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
-      }`;
-      document.getElementById('dca-type-split').className = `px-2.5 py-1 rounded-md font-medium transition ${
-        !isSingle ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-slate-500'
-      }`;
-      updateDcaSplitSum();
-    }
-
-    function addDcaSplitRow(planId = 'main', pct = 0) {
-      const container = document.getElementById('dca-split-rows');
-      const row = document.createElement('div');
-      row.className = 'dca-split-row flex gap-2';
-      row.innerHTML = `
-        <select class="dca-split-sel flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">${planOptionsHTML(planId)}</select>
-        <input type="number" oninput="updateDcaSplitSum()" class="dca-split-pct w-24 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm num text-right" min="1" max="100" step="1" value="${pct}" />
-        <button type="button" onclick="this.closest('.dca-split-row').remove(); updateDcaSplitSum();" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10">
-          <i data-lucide="trash-2" class="w-4 h-4"></i>
-        </button>
-      `;
-      container.appendChild(row);
-      updateDcaSplitSum();
-      lucide.createIcons();
-    }
-
-    function updateDcaSplitSum() {
-      let sum = 0;
-      document.querySelectorAll('.dca-split-pct').forEach((el) => (sum += parseFloat(el.value) || 0));
-      const lbl = document.getElementById('dca-split-sum');
-      if (lbl) {
-        lbl.textContent = sum + '%';
-        lbl.className = sum === 100 ? 'text-emerald-500' : 'text-rose-500';
-      }
-      return sum;
-    }
-
-    function submitDcaForm(e) {
-      e.preventDefault();
-      const date = document.getElementById('dca-date').value;
-      const personal = parseFloat(document.getElementById('dca-personal').value) || 0;
-      const gov = parseFloat(document.getElementById('dca-gov').value) || 0;
-      const total = personal + gov;
-      const note = document.getElementById('dca-note').value.trim();
-
-      if (total <= 0) {
-        showToast('กรุณากรอกยอดเงินนำส่งมากกว่า 0 บาท', 'error');
-        return;
-      }
-
-      const parts = [];
-      if (dcaAllocType === 'single') {
-        const pid = document.getElementById('dca-single-plan').value;
-        const plan = getPlan(pid);
-        const bought = total / plan.nav;
-        state.holdings[pid] = (state.holdings[pid] || 0) + bought;
-        parts.push(`${plan.name} (+${formatNum(bought, 4)} หน่วย)`);
-      } else {
-        if (updateDcaSplitSum() !== 100) {
-          showToast('ผลรวมสัดส่วนต้องเท่ากับ 100% พอดี', 'error');
-          return;
-        }
-        document.querySelectorAll('.dca-split-row').forEach((row) => {
-          const pid = row.querySelector('.dca-split-sel').value;
-          const pct = parseFloat(row.querySelector('.dca-split-pct').value) || 0;
-          if (pct > 0) {
-            const plan = getPlan(pid);
-            const bought = (total * (pct / 100)) / plan.nav;
-            state.holdings[pid] = (state.holdings[pid] || 0) + bought;
-            parts.push(`${plan.name} ${pct}%`);
-          }
-        });
-      }
-
-      state.isDemo = false;
-      state.principal.personal += personal;
-      state.principal.gov += gov;
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'dca',
-        personal,
-        gov,
-        totalValue: total,
-        summary: `นำส่งรายเดือน: ${parts.join(', ')}`,
-        note,
-      });
-
-      recordSnapshot(date);
-      saveState();
-      renderDemoBanner();
-      renderTxList();
-      document.getElementById('dca-personal').value = '';
-      document.getElementById('dca-gov').value = '';
-      document.getElementById('dca-note').value = '';
-      showToast('บันทึกเงินนำส่งรายเดือนเรียบร้อยแล้ว');
-    }
-
-    // --- Mode C: Switch / Rebalance ---
-    function initSwitchForm() {
-      document.getElementById('switch-date').value = getTodayISO();
-      const heldIds = Object.keys(state.holdings).filter((id) => state.holdings[id] > 0.00001);
-      const fromSel = document.getElementById('switch-from');
-      if (heldIds.length === 0) {
-        fromSel.innerHTML = `<option value="">-- ยังไม่มีแผนที่ถือครอง --</option>`;
-      } else {
-        fromSel.innerHTML = heldIds.map((id) => `<option value="${id}">${getPlan(id)?.name || id}</option>`).join('');
-      }
-      document.getElementById('switch-to').innerHTML = planOptionsHTML('gold');
-      updateSwitchInfo();
-      updateSwitchModeUI();
-    }
-
-    function updateSwitchInfo() {
-      const fromId = document.getElementById('switch-from').value;
-      const infoEl = document.getElementById('switch-holding-info');
-      if (!fromId || !state.holdings[fromId]) {
-        infoEl.textContent = 'ยังไม่มีแผนที่ถือครองสำหรับสับเปลี่ยน';
-        return;
-      }
-      const plan = getPlan(fromId);
-      const u = state.holdings[fromId];
-      infoEl.innerHTML = `ถือครองอยู่ <strong class="num text-emerald-500">${formatNum(u, 4)} หน่วย</strong> (มูลค่าประมาณ <strong class="num">${formatTHB(u * plan.nav)}</strong>)`;
-    }
-
-    function updateSwitchModeUI() {
-      const mode = document.getElementById('switch-mode').value;
-      document.getElementById('switch-val-label').textContent = mode === 'pct' ? 'สัดส่วนที่ต้องการย้าย (%)' : 'จำนวนหน่วยที่ต้องการย้าย';
-    }
-
-    function setSwitchQuickPct(pct) {
-      const mode = document.getElementById('switch-mode').value;
-      const fromId = document.getElementById('switch-from').value;
-      if (mode === 'pct') {
-        document.getElementById('switch-val').value = pct;
-      } else if (fromId && state.holdings[fromId]) {
-        document.getElementById('switch-val').value = (state.holdings[fromId] * (pct / 100)).toFixed(4);
-      }
-    }
-
-    function submitSwitchForm(e) {
-      e.preventDefault();
-      const date = document.getElementById('switch-date').value;
-      const fromId = document.getElementById('switch-from').value;
-      const toId = document.getElementById('switch-to').value;
-      const mode = document.getElementById('switch-mode').value;
-      const val = parseFloat(document.getElementById('switch-val').value) || 0;
-      const note = document.getElementById('switch-note').value.trim();
-
-      if (!fromId || !state.holdings[fromId]) {
-        showToast('ไม่มีหน่วยลงทุนในแผนต้นทาง', 'error');
-        return;
-      }
-      if (fromId === toId) {
-        showToast('แผนต้นทางและปลายทางต้องไม่ซ้ำกัน', 'error');
-        return;
-      }
-
-      const fromPlan = getPlan(fromId);
-      const toPlan = getPlan(toId);
-      const currentUnits = state.holdings[fromId];
-      const unitsToMove = mode === 'pct' ? currentUnits * (Math.min(100, val) / 100) : Math.min(currentUnits, val);
-
-      if (unitsToMove <= 0) {
-        showToast('กรุณาระบุจำนวนที่ต้องการย้ายให้ถูกต้อง', 'error');
-        return;
-      }
-
-      const moveBaht = unitsToMove * fromPlan.nav;
-      const newUnits = moveBaht / toPlan.nav;
-
-      state.holdings[fromId] = Math.max(0, currentUnits - unitsToMove);
-      if (state.holdings[fromId] < 0.0001) delete state.holdings[fromId];
-      state.holdings[toId] = (state.holdings[toId] || 0) + newUnits;
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        date,
-        type: 'switch',
-        totalValue: moveBaht,
-        summary: `สับเปลี่ยนแผน: ${fromPlan.name} → ${toPlan.name}`,
-        note,
-      });
-
-      recordSnapshot(date);
-      saveState();
-      initSwitchForm();
-      renderTxList();
-      showToast('บันทึกการสับเปลี่ยนแผนเรียบร้อยแล้ว');
-    }
-
-    function renderTxList() {
-      const container = document.getElementById('tx-list');
-      if (state.transactions.length === 0) {
-        container.innerHTML = `<p class="py-8 text-center text-sm text-slate-500">ยังไม่มีประวัติการทำรายการ</p>`;
-        return;
-      }
-
-      const badgeMap = {
-        sync: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
-        dca: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
-        switch: 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
-      };
-      const labelMap = { sync: 'อัปเดต My GPF', dca: 'นำส่งรายเดือน', switch: 'สับเปลี่ยนแผน' };
-
-      container.innerHTML = [...state.transactions]
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .map(
-          (tx) => `
-        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="text-xs num text-slate-500">${tx.date}</span>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeMap[tx.type] || badgeMap.dca}">${labelMap[tx.type] || tx.type}</span>
-            </div>
-            <p class="text-sm font-medium">${tx.summary}</p>
-            ${tx.note ? `<p class="text-xs text-slate-500">${tx.note}</p>` : ''}
-          </div>
-          <div class="flex items-center justify-between sm:justify-end gap-4">
-            <div class="text-left sm:text-right">
-              <p class="text-sm font-semibold num">${formatTHB(tx.totalValue)}</p>
-              ${tx.type === 'dca' ? `<p class="text-[11px] text-slate-500 num">สะสม ${formatTHB(tx.personal, 0)} + รัฐ ${formatTHB(tx.gov, 0)}</p>` : ''}
-            </div>
-            <button onclick="promptDeleteTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="ลบรายการ">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      `
-        )
-        .join('');
-      lucide.createIcons();
-    }
-
-    function promptDeleteTx(id) {
-      openConfirm('ลบประวัติรายการ', 'ต้องการลบรายการนี้ออกจากประวัติหรือไม่? (จำนวนหน่วยลงทุนปัจจุบันจะไม่ถูกเปลี่ยนแปลง)', () => {
-        state.transactions = state.transactions.filter((t) => t.id !== id);
-        saveState();
-        renderTxList();
-        showToast('ลบรายการประวัติแล้ว');
-      });
-    }
-
-    // =========================================================================
-    // 7. TAB 3: NAV & 14 PLANS
-    // =========================================================================
-    function sortNav(col) {
-      if (navSort.col === col) navSort.dir = navSort.dir === 'asc' ? 'desc' : 'asc';
-      else navSort = { col, dir: col === 'name' ? 'asc' : 'desc' };
-      renderNavTable();
-    }
-
-    function renderNavTable() {
-      document.getElementById('nav-tab-date').textContent = state.navDate || '-';
-      const q = (document.getElementById('nav-search').value || '').trim().toLowerCase();
-
-      document.querySelectorAll('.nav-sort-ind').forEach((el) => {
-        el.textContent = el.dataset.col === navSort.col ? (navSort.dir === 'desc' ? ' ↓' : ' ↑') : '';
-      });
-
-      const list = state.plans
-        .filter((p) => p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))
-        .sort((a, b) => {
-          const mul = navSort.dir === 'desc' ? -1 : 1;
-          if (navSort.col === 'name') return a.name.localeCompare(b.name, 'th') * mul;
-          return ((a[navSort.col] ?? -999) - (b[navSort.col] ?? -999)) * mul;
-        });
-
-      document.getElementById('nav-table-body').innerHTML = list
-        .map((p) => {
-          const held = state.holdings[p.id] > 0.00001;
-          const chgCls = p.chg1d > 0 ? 'text-emerald-500' : p.chg1d < 0 ? 'text-rose-500' : 'text-slate-400';
-          return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-            <td class="py-3.5 pr-3">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
-                <span class="font-medium">${p.name}</span>
-                ${held ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">ถือครอง</span>` : ''}
-              </div>
-            </td>
-            <td class="py-3.5 text-xs text-slate-500 dark:text-slate-400">${p.risk}</td>
-            <td class="py-3.5 text-right num font-semibold">${formatNum(p.nav, 4)}</td>
-            <td class="py-3.5 text-right num font-medium ${chgCls}">${formatPct(p.chg1d)}</td>
-            <td class="py-3.5 text-right">
-              <button onclick="openEditNavModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 text-xs font-medium transition">
-                แก้ไข
-              </button>
-            </td>
-          </tr>
-        `;
-        })
-        .join('');
-    }
-
-    function openEditNavModal(planId) {
-      const p = getPlan(planId);
-      if (!p) return;
-      document.getElementById('edit-nav-plan-id').value = p.id;
-      document.getElementById('edit-nav-plan-name').textContent = p.name;
-      document.getElementById('edit-nav-value').value = p.nav.toFixed(4);
-      openModal('modal-edit-nav');
-    }
-
-    function submitSingleNavEdit(e) {
-      e.preventDefault();
-      const pid = document.getElementById('edit-nav-plan-id').value;
-      const newVal = parseFloat(document.getElementById('edit-nav-value').value);
-      const p = getPlan(pid);
-      if (p && newVal > 0) {
-        if (p.nav > 0 && newVal !== p.nav) p.chg1d = ((newVal - p.nav) / p.nav) * 100;
-        p.nav = newVal;
-        state.navDate = getTodayISO();
-        state.navSyncStatus = 'manual';
-        if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
-        saveState();
-        updateSyncStatusUI();
-        renderNavTable();
-        closeModal();
-        showToast(`อัปเดตราคา ${p.name} แล้ว`);
-      }
-    }
-
-    function togglePasteBox() {
-      document.getElementById('nav-paste-box').classList.toggle('hidden');
-    }
-
-    function parsePastedNav() {
-      const raw = document.getElementById('nav-paste-text').value || '';
-      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      let count = 0;
-
-      // Sort plans by name length descending so specific names match before shorter substrings
-      const sortedPlans = [...state.plans].sort((a, b) => b.name.length - a.name.length);
-      const updatedSet = new Set();
-
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const matched = sortedPlans.find((p) => !updatedSet.has(p.id) && line.includes(p.name));
-        if (!matched) continue;
-
-        // Check same line first, then next line in case pasted text wraps across lines
-        let numMatch = line.match(/\b(\d{1,3}(?:,\d{3})*\.\d{4})\b/);
-        if (!numMatch && i + 1 < lines.length) {
-          numMatch = lines[i + 1].match(/\b(\d{1,3}(?:,\d{3})*\.\d{4})\b/);
-        }
-        if (!numMatch) continue;
-
-        const val = parseFloat(numMatch[1].replace(/,/g, ''));
-        if (val > 0) {
-          if (matched.nav > 0 && val !== matched.nav) {
-            matched.chg1d = ((val - matched.nav) / matched.nav) * 100;
-          }
-          matched.nav = val;
-          updatedSet.add(matched.id);
-          count++;
-        }
-      }
-
-      if (count === 0) {
-        showToast('ไม่พบชื่อแผนและตัวเลขทศนิยม 4 ตำแหน่งที่ตรงกัน', 'error');
-        return;
-      }
-
-      state.navDate = getTodayISO();
-      state.navSyncStatus = 'manual';
-      if (Object.keys(state.holdings).length > 0) recordSnapshot(state.navDate);
-      saveState();
-      updateSyncStatusUI();
-      renderNavTable();
-      togglePasteBox();
-      document.getElementById('nav-paste-text').value = '';
-      showToast(`อัปเดตราคาจากข้อความสำเร็จ ${count} แผน`);
-    }
-
-    // =========================================================================
-    // 7.5 TAB 4: CIVIL SERVANT SALARY PROGRESSION & MASTER PLANNER
-    // =========================================================================
-    function getOcscLevel(id) {
-      return OCSC_TABLE.find((x) => x.id === id) || OCSC_TABLE[1];
-    }
-
-    function buildLevelOptionsHTML(selectedId) {
-      const cats = [
-        { key: 'academic', label: 'ประเภทวิชาการ' },
-        { key: 'general', label: 'ประเภททั่วไป' },
-        { key: 'managerial', label: 'ประเภทอำนวยการ' },
-        { key: 'executive', label: 'ประเภทบริหาร' },
-      ];
-      return cats
-        .map((c) => {
-          const opts = OCSC_TABLE.filter((l) => l.cat === c.key)
-            .map((l) => `<option value="${l.id}" ${l.id === selectedId ? 'selected' : ''}>${l.name} (เพดาน ${l.cap.toLocaleString()})</option>`)
-            .join('');
-          return `<optgroup label="${c.label}">${opts}</optgroup>`;
-        })
-        .join('');
-    }
-
-    function setSalarySubTab(sub) {
-      salarySubTab = sub;
-      ['sim', 'table', 'plan'].forEach((k) => {
-        const btn = document.getElementById('sal-subbtn-' + k);
-        const panel = document.getElementById('sal-panel-' + k);
-        const active = k === sub;
-        if (btn) {
-          btn.className = `py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-center ${
-            active ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm font-semibold' : 'text-slate-500 dark:text-slate-400'
-          }`;
-        }
-        if (panel) panel.classList.toggle('hidden', !active);
-      });
-      if (lastSalarySimResult) {
-        if (sub === 'sim') renderSalaryCompareChart(lastSalarySimResult);
-        if (sub === 'table') {
-          renderSalaryTable(lastSalarySimResult);
-          renderOcscRefTable();
-        }
-        if (sub === 'plan') renderCivilMasterPlanner(lastSalarySimResult);
-      }
-      lucide.createIcons();
-    }
-
-    function initSalaryUI() {
-      const sp = state.salaryPlan;
-      document.getElementById('sal-level').innerHTML = buildLevelOptionsHTML(sp.levelId);
-      document.getElementById('sal-current').value = sp.currentSalary;
-      document.getElementById('sal-age').value = sp.age;
-      document.getElementById('sal-retire-age').value = sp.retireAge;
-      document.getElementById('sal-next-month').value = sp.nextMonth;
-      document.getElementById('sal-next-year-be').value = sp.nextYearBE;
-      document.getElementById('sal-pct-apr').value = sp.pctApr;
-      document.getElementById('sal-pct-oct').value = sp.pctOct;
-      document.getElementById('tax-pos-allow').value = sp.taxPosAllowance ?? 0;
-      document.getElementById('tax-gpf-rate').value = sp.taxGpfRate ?? 15;
-      document.getElementById('tax-rmf').value = sp.taxRmf ?? 0;
-      document.getElementById('tax-thaiesg').value = sp.taxThaiEsg ?? 0;
-      document.getElementById('tax-other').value = sp.taxOther ?? 0;
-      document.getElementById('dsr-monthly-debt').value = sp.monthlyDebt ?? 8000;
-
-      updateSalOverflowButtons();
-      renderPromoRows();
-      setSalarySubTab(salarySubTab);
-      calcSalaryPlanner();
-    }
-
-    function setSalRaisePreset(pct) {
-      document.getElementById('sal-pct-apr').value = pct;
-      document.getElementById('sal-pct-oct').value = pct;
-      calcSalaryPlanner();
-    }
-
-    function setSalOverflowMode(isOverflow) {
-      state.salaryPlan.overflowMode = isOverflow;
-      updateSalOverflowButtons();
-      calcSalaryPlanner();
-    }
-
-    function updateSalOverflowButtons() {
-      const ov = !!state.salaryPlan.overflowMode;
-      const b1 = document.getElementById('sal-cap-strict');
-      const b2 = document.getElementById('sal-cap-overflow');
-      if (b1) b1.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${!ov ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'}`;
-      if (b2) b2.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${ov ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'}`;
-    }
-
-    function renderPromoRows() {
-      const container = document.getElementById('sal-promo-rows');
-      const promos = state.salaryPlan.promotions || [];
-      if (promos.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 italic">ยังไม่มีแผนการเลื่อนระดับ (จำลองอยู่ระดับเดิมจนเกษียณ)</p>`;
-        return;
-      }
-      container.innerHTML = promos
-        .map(
-          (pr, idx) => `
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 num px-1.5">#${idx + 1}</span>
-          <select onchange="updatePromoField(${idx}, 'month', Number(this.value))" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
-            <option value="4" ${pr.month === 4 ? 'selected' : ''}>1 เม.ย.</option>
-            <option value="10" ${pr.month === 10 ? 'selected' : ''}>1 ต.ค.</option>
-          </select>
-          <input type="number" min="2568" max="2610" value="${pr.yearBE}" oninput="updatePromoField(${idx}, 'yearBE', Number(this.value))" class="w-24 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs num font-medium" placeholder="พ.ศ." />
-          <select onchange="updatePromoField(${idx}, 'targetLevelId', this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
-            ${buildLevelOptionsHTML(pr.targetLevelId)}
-          </select>
-          <button type="button" onclick="removePromoRow(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `
-        )
-        .join('');
-      lucide.createIcons();
-    }
-
-    function updatePromoField(idx, field, val) {
-      if (!state.salaryPlan.promotions[idx]) return;
-      state.salaryPlan.promotions[idx][field] = val;
-      calcSalaryPlanner();
-    }
-
-    function addPromoRow() {
-      const curLvl = getOcscLevel(state.salaryPlan.levelId);
-      const nextTarget = curLvl.nextId || 'ac_sen';
-      const baseYear = Number(state.salaryPlan.nextYearBE) || 2570;
-      const offset = (state.salaryPlan.promotions.length + 1) * 5;
-      state.salaryPlan.promotions.push({ yearBE: baseYear + offset, month: 10, targetLevelId: nextTarget });
-      renderPromoRows();
-      calcSalaryPlanner();
-    }
-
-    function removePromoRow(idx) {
-      state.salaryPlan.promotions.splice(idx, 1);
-      renderPromoRows();
-      calcSalaryPlanner();
-    }
-
-    function clearPromoRows() {
-      state.salaryPlan.promotions = [];
-      renderPromoRows();
-      calcSalaryPlanner();
-    }
-
-    function applyPopularPromoPlan() {
-      const baseYear = Number(state.salaryPlan.nextYearBE) || 2570;
-      const curLvl = getOcscLevel(state.salaryPlan.levelId);
-      if (curLvl.cat === 'general') {
-        state.salaryPlan.promotions = [
-          { yearBE: baseYear + 5, month: 10, targetLevelId: 'gen_sen' },
-          { yearBE: baseYear + 13, month: 10, targetLevelId: 'gen_spec' },
-        ];
-      } else {
-        state.salaryPlan.promotions = [
-          { yearBE: baseYear + 6, month: 10, targetLevelId: 'ac_sen' },
-          { yearBE: baseYear + 14, month: 10, targetLevelId: 'ac_exp' },
-        ];
-      }
-      renderPromoRows();
-      calcSalaryPlanner();
-      showToast('โหลดแผนเลื่อนระดับยอดนิยมแล้ว');
-    }
-
-    /**
-     * Core Semi-Annual Civil Servant Salary Simulation Engine (1 เม.ย. & 1 ต.ค.)
-     * Implements OCSC Rule 12: Math.ceil((base * pct / 100) / 10) * 10
-     */
-    function simulateSalaryTrack(cfg, usePromotions = true) {
-      const totalRounds = Math.max(0, (cfg.retireAge - cfg.age) * 2);
-      const promos = usePromotions
-        ? [...(cfg.promotions || [])].sort((a, b) => a.yearBE * 100 + a.month - (b.yearBE * 100 + b.month))
-        : [];
-
-      let salary = cfg.currentSalary;
-      let activeLevel = getOcscLevel(cfg.levelId);
-      let yearBE = cfg.nextYearBE;
-      let month = cfg.nextMonth;
-      let appliedPromoIdx = new Set();
-
-      const rows = [];
-      let firstUpperTransition = null;
-      let firstCapHit = null;
-      let prevTier = salary <= activeLevel.lower.max ? 'ล่าง' : 'บน';
-
-      for (let i = 0; i < totalRounds; i++) {
-        const ageAtRound = cfg.age + i * 0.5;
-        const roundKey = yearBE * 100 + month;
-        const events = [];
-
-        // Check if any planned promotion takes effect on or before this round
-        promos.forEach((pr, idx) => {
-          if (!appliedPromoIdx.has(idx) && pr.yearBE * 100 + pr.month <= roundKey) {
-            const nextLvl = getOcscLevel(pr.targetLevelId);
-            if (nextLvl.id !== activeLevel.id) {
-              activeLevel = nextLvl;
-              events.push(`เลื่อนระดับ: ${activeLevel.name}`);
-              prevTier = salary <= activeLevel.lower.max ? 'ล่าง' : 'บน';
-            }
-            appliedPromoIdx.add(idx);
-          }
-        });
-
-        // Determine effective level & cap (strict vs overflow)
-        let calcLevel = activeLevel;
-        let effectiveCap = activeLevel.cap;
-        if (cfg.overflowMode && salary >= activeLevel.cap && activeLevel.nextId) {
-          calcLevel = getOcscLevel(activeLevel.nextId);
-          effectiveCap = activeLevel.overflowCap;
-        }
-
-        const isLower = salary <= calcLevel.lower.max;
-        const tierLabel = isLower ? 'ล่าง' : 'บน';
-        const baseUsed = isLower ? calcLevel.lower.base : calcLevel.upper.base;
-
-        if (prevTier === 'ล่าง' && tierLabel === 'บน') {
-          events.push(`ขยับฐานบน (${baseUsed.toLocaleString()})`);
-          if (!firstUpperTransition) {
-            firstUpperTransition = {
-              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
-              age: ageAtRound,
-              newBase: baseUsed,
-              jump: baseUsed - calcLevel.lower.base,
-              levelName: calcLevel.name,
-            };
-          }
-        }
-        prevTier = tierLabel;
-
-        const pct = month === 4 ? cfg.pctApr : cfg.pctOct;
-        const rawInc = baseUsed * (pct / 100);
-        const increase = rawInc > 0 ? Math.ceil(rawInc / 10) * 10 : 0;
-
-        let newSalary = salary;
-        let specialComp = 0;
-
-        if (salary >= effectiveCap) {
-          newSalary = effectiveCap;
-          specialComp = pct > 0 ? Math.ceil((effectiveCap * (pct / 100)) / 10) * 10 : 0;
-          events.push('เงินเดือนตัน');
-          if (!firstCapHit) {
-            firstCapHit = {
-              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
-              age: ageAtRound,
-              capVal: effectiveCap,
-              levelName: activeLevel.name,
-            };
-          }
-        } else if (salary + increase >= effectiveCap) {
-          newSalary = effectiveCap;
-          specialComp = Math.max(0, salary + increase - effectiveCap);
-          events.push('ชนเพดาน');
-          if (!firstCapHit) {
-            firstCapHit = {
-              roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
-              age: ageAtRound,
-              capVal: effectiveCap,
-              levelName: activeLevel.name,
-            };
-          }
-        } else {
-          newSalary = salary + increase;
-        }
-
-        const isLast60Months = i >= totalRounds - 10;
-        if (i === Math.max(0, totalRounds - 10) && totalRounds >= 10) {
-          events.push('เริ่มช่วง 60 เดือนสุดท้าย');
-        }
-
-        rows.push({
-          roundIdx: i,
-          yearBE,
-          month,
-          roundLabel: `${month === 4 ? '1 เม.ย.' : '1 ต.ค.'} ${yearBE}`,
-          age: ageAtRound,
-          levelId: activeLevel.id,
-          levelName: activeLevel.name,
-          tierLabel,
-          baseUsed,
-          pct,
-          increase: newSalary - salary,
-          newSalary,
-          specialComp,
-          isLast60Months,
-          events,
-        });
-
-        salary = newSalary;
-
-        // Advance to next semi-annual round
-        if (month === 4) {
-          month = 10;
-        } else {
-          month = 4;
-          yearBE += 1;
-        }
-      }
-
-      const finalSalary = rows.length > 0 ? rows[rows.length - 1].newSalary : cfg.currentSalary;
-      const last10 = rows.slice(-10);
-      let avg60Salary = cfg.currentSalary;
-      if (last10.length > 0) {
-        const padCount = Math.max(0, 10 - last10.length);
-        const sum10 = last10.reduce((acc, r) => acc + r.newSalary, 0) + padCount * cfg.currentSalary;
-        avg60Salary = sum10 / 10;
-      }
-
-      return {
-        rows,
-        firstUpperTransition,
-        firstCapHit,
-        finalSalary,
-        avg60Salary,
-      };
-    }
-
-    function calcSalaryPlanner() {
-      const sp = state.salaryPlan;
-      sp.levelId = document.getElementById('sal-level').value || 'ac_prof';
-      sp.currentSalary = Math.max(4870, safeFloat('sal-current', 25000));
-      sp.age = Math.max(18, Math.min(65, Math.round(safeFloat('sal-age', 30))));
-      sp.retireAge = Math.max(sp.age, Math.min(70, Math.round(safeFloat('sal-retire-age', 60))));
-      sp.nextMonth = Number(document.getElementById('sal-next-month').value) === 10 ? 10 : 4;
-      sp.nextYearBE = Math.max(2568, Math.round(safeFloat('sal-next-year-be', 2570)));
-      sp.pctApr = Math.max(0, Math.min(6, safeFloat('sal-pct-apr', 3.0)));
-      sp.pctOct = Math.max(0, Math.min(6, safeFloat('sal-pct-oct', 3.0)));
-
-      document.getElementById('sal-pct-apr-lbl').textContent = sp.pctApr.toFixed(1);
-      document.getElementById('sal-pct-oct-lbl').textContent = sp.pctOct.toFixed(1);
-      saveState();
-
-      const planSim = simulateSalaryTrack(sp, true);
-      const baseSim = simulateSalaryTrack(sp, false);
-      const result = { sp, planSim, baseSim };
-      lastSalarySimResult = result;
-
-      // Update 4 KPI Cards
-      const curLvl = getOcscLevel(sp.levelId);
-      const isLowerNow = sp.currentSalary <= curLvl.lower.max;
-      const curBase = isLowerNow ? curLvl.lower.base : curLvl.upper.base;
-      const effectiveCap = sp.overflowMode ? curLvl.overflowCap : curLvl.cap;
-      const pctProg = Math.max(0, Math.min(100, ((sp.currentSalary - curLvl.lower.min) / Math.max(1, effectiveCap - curLvl.lower.min)) * 100));
-
-      const tierBadge = document.getElementById('sal-kpi-tier-badge');
-      tierBadge.textContent = isLowerNow ? 'ฐานล่าง' : 'ฐานบน';
-      tierBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-        isLowerNow ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-      }`;
-      document.getElementById('sal-kpi-base-val').textContent = formatTHB(curBase, 0);
-      document.getElementById('sal-kpi-base-sub').textContent = isLowerNow
-        ? `เหลืออีก ${formatTHB(Math.max(0, curLvl.upper.min - sp.currentSalary), 0)} จะขยับใช้ฐานบน (${curLvl.upper.base.toLocaleString()})`
-        : sp.currentSalary >= effectiveCap
-        ? 'เงินเดือนถึงเพดานสูงสุดแล้ว'
-        : `เหลืออีก ${formatTHB(Math.max(0, effectiveCap - sp.currentSalary), 0)} จะชนเพดาน`;
-      document.getElementById('sal-kpi-progress').style.width = pctProg.toFixed(1) + '%';
-      document.getElementById('sal-kpi-min').textContent = curLvl.lower.min.toLocaleString();
-      document.getElementById('sal-kpi-cap').textContent = `เพดาน ${effectiveCap.toLocaleString()}`;
-
-      // KPI 2: Upper Base Transition
-      if (!isLowerNow) {
-        document.getElementById('sal-kpi-upper-when').textContent = 'ใช้ฐานบนแล้ว';
-        document.getElementById('sal-kpi-upper-desc').textContent = `ปัจจุบันใช้ฐานบน ${curLvl.upper.base.toLocaleString()} บาท (${curLvl.name})`;
-      } else if (planSim.firstUpperTransition) {
-        const u = planSim.firstUpperTransition;
-        document.getElementById('sal-kpi-upper-when').textContent = u.roundLabel;
-        document.getElementById('sal-kpi-upper-desc').textContent = `อายุ ${u.age.toFixed(1)} ปี • ฐานกระโดด +${u.jump.toLocaleString()} บ.`;
-      } else {
-        document.getElementById('sal-kpi-upper-when').textContent = 'ไม่ถึงฐานบน';
-        document.getElementById('sal-kpi-upper-desc').textContent = 'ตามอัตราเลื่อนเงินเดือนที่กำหนด';
-      }
-
-      // KPI 3: Cap Hit Prediction
-      const capEl = document.getElementById('sal-kpi-cap-when');
-      if (planSim.firstCapHit) {
-        const c = planSim.firstCapHit;
-        capEl.textContent = c.roundLabel;
-        capEl.className = `text-xl sm:text-2xl font-bold mt-2 tracking-tight ${c.age < 55 ? 'text-rose-500' : 'text-amber-500'}`;
-        document.getElementById('sal-kpi-cap-desc').textContent = `อายุ ${c.age.toFixed(1)} ปี (เพดาน ${c.capVal.toLocaleString()} บ.)`;
-      } else {
-        capEl.textContent = 'ไม่ตันก่อนเกษียณ';
-        capEl.className = 'text-xl sm:text-2xl font-bold mt-2 tracking-tight text-emerald-500';
-        document.getElementById('sal-kpi-cap-desc').textContent = baseSim.firstCapHit
-          ? `แต่ถ้าอยู่ระดับเดิมจะตัน ${baseSim.firstCapHit.roundLabel}`
-          : 'เติบโตได้ต่อเนื่องจนอายุ ' + sp.retireAge + ' ปี';
-      }
-
-      // KPI 4: Retirement Salary & Avg 60M
-      document.getElementById('sal-kpi-avg60').textContent = formatTHB(planSim.avg60Salary, 0);
-      document.getElementById('sal-kpi-final').textContent = `เดือนสุดท้าย: ${formatTHB(planSim.finalSalary, 0)}`;
-
-      // Render Milestones Strip
-      const ms = [];
-      ms.push({ label: `เริ่ม (${curLvl.name})`, sub: `${formatTHB(sp.currentSalary, 0)}`, cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' });
-      if (planSim.firstUpperTransition) {
-        ms.push({ label: `ขยับฐานบน`, sub: `${planSim.firstUpperTransition.roundLabel} (อายุ ${planSim.firstUpperTransition.age.toFixed(0)})`, cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' });
-      }
-      planSim.rows.forEach((r) => {
-        r.events.forEach((ev) => {
-          if (ev.startsWith('เลื่อนระดับ:')) {
-            ms.push({ label: ev, sub: `${r.roundLabel} (อายุ ${r.age.toFixed(0)})`, cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' });
-          }
-        });
-      });
-      if (planSim.firstCapHit) {
-        ms.push({ label: `เงินเดือนตัน`, sub: `${planSim.firstCapHit.roundLabel} (อายุ ${planSim.firstCapHit.age.toFixed(0)})`, cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' });
-      }
-      ms.push({ label: `เกษียณอายุ ${sp.retireAge} ปี`, sub: `เฉลี่ย 60 ด. ${formatTHB(planSim.avg60Salary, 0)}`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' });
-
-      document.getElementById('sal-milestones').innerHTML = ms
-        .map(
-          (m) => `
-        <div class="px-3 py-2 rounded-xl ${m.cls} text-xs">
-          <p class="font-semibold">${m.label}</p>
-          <p class="text-[11px] opacity-80 num">${m.sub}</p>
-        </div>
-      `
-        )
-        .join('');
-
-      if (salarySubTab === 'sim') renderSalaryCompareChart(result);
-      if (salarySubTab === 'table') {
-        renderSalaryTable(result);
-        renderOcscRefTable();
-      }
-      if (salarySubTab === 'plan') renderCivilMasterPlanner(result);
-      lucide.createIcons();
-    }
-
-    function renderSalaryCompareChart(res) {
-      const ctx = document.getElementById('salaryCompareChart');
-      if (!ctx) return;
-      if (salaryCompareChartInst) salaryCompareChartInst.destroy();
-
-      const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
-      const textColor = isDark ? '#94a3b8' : '#64748b';
-
-      const labels = res.planSim.rows.map((r) => `${r.month === 4 ? 'เม.ย.' : 'ต.ค.'}${String(r.yearBE).slice(-2)}`);
-      salaryCompareChartInst = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'ตามแผนของคุณ (รวมเลื่อนระดับ)',
-              data: res.planSim.rows.map((r) => r.newSalary),
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.12)',
-              borderWidth: 2.5,
-              fill: true,
-              tension: 0.2,
-              pointRadius: 2,
-            },
-            {
-              label: 'อยู่ระดับเดิมจนเกษียณ',
-              data: res.baseSim.rows.map((r) => r.newSalary),
-              borderColor: '#94a3b8',
-              borderDash: [5, 5],
-              borderWidth: 2,
-              fill: false,
-              tension: 0.2,
-              pointRadius: 1.5,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
-            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}` } },
-          },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: textColor, maxTicksLimit: 10, font: { family: 'Prompt', size: 11 } } },
-            y: {
-              grid: { color: gridColor },
-              ticks: { color: textColor, font: { family: 'Inter', size: 11 }, callback: (v) => '฿' + (v / 1000).toFixed(0) + 'k' },
-            },
-          },
-        },
-      });
-    }
-
-    function setSalTableView(v) {
-      salTableView = v;
-      document.getElementById('sal-tview-round').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        v === 'round' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
-      }`;
-      document.getElementById('sal-tview-year').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        v === 'year' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
-      }`;
-      if (lastSalarySimResult) renderSalaryTable(lastSalarySimResult);
-    }
-
-    function renderSalaryTable(res) {
-      document.getElementById('sal-tview-round').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        salTableView === 'round' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
-      }`;
-      document.getElementById('sal-tview-year').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        salTableView === 'year' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold' : 'text-slate-500'
-      }`;
-
-      const rows = salTableView === 'year' ? res.planSim.rows.filter((r, idx) => r.month === 10 || idx === res.planSim.rows.length - 1) : res.planSim.rows;
-      document.getElementById('sal-schedule-body').innerHTML = rows
-        .map((r) => {
-          const badges = r.events
-            .map((ev) => {
-              let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-              if (ev.includes('ฐานบน')) cls = 'bg-sky-500/15 text-sky-600 dark:text-sky-400';
-              else if (ev.includes('เลื่อนระดับ')) cls = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
-              else if (ev.includes('ตัน') || ev.includes('ชนเพดาน')) cls = 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
-              else if (ev.includes('60 เดือน')) cls = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
-              return `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold ${cls}">${ev}</span>`;
-            })
-            .join(' ');
-          return `
-          <tr class="${r.isLast60Months ? 'bg-amber-500/5' : ''} hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-            <td class="py-2.5 pr-2 font-medium num whitespace-nowrap">${r.roundLabel}</td>
-            <td class="py-2.5 text-center num text-slate-500">${r.age.toFixed(1)}</td>
-            <td class="py-2.5 pr-2">${r.levelName}</td>
-            <td class="py-2.5 pr-2 num text-slate-600 dark:text-slate-300">${r.tierLabel} (${r.baseUsed.toLocaleString()})</td>
-            <td class="py-2.5 text-right num text-emerald-600 dark:text-emerald-400">+${r.increase.toLocaleString()}</td>
-            <td class="py-2.5 text-right num font-semibold">${formatTHB(r.newSalary, 0)}</td>
-            <td class="py-2.5 text-right num ${r.specialComp > 0 ? 'text-amber-500 font-semibold' : 'text-slate-400'}">${r.specialComp > 0 ? formatTHB(r.specialComp, 0) : '-'}</td>
-            <td class="py-2.5 pl-3 space-x-1">${badges || '<span class="text-slate-400">-</span>'}</td>
-          </tr>
-        `;
-        })
-        .join('');
-    }
-
-    function renderOcscRefTable() {
-      const curId = state.salaryPlan.levelId;
-      document.getElementById('ocsc-ref-body').innerHTML = OCSC_TABLE.map((l) => {
-        const active = l.id === curId;
-        return `
-          <tr class="${active ? 'bg-emerald-500/15 font-semibold text-emerald-700 dark:text-emerald-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'}">
-            <td class="py-2.5 pr-2">${l.catLabel}</td>
-            <td class="py-2.5 pr-2">${l.name}</td>
-            <td class="py-2.5 text-right num">${l.lower.min.toLocaleString()} – ${l.lower.max.toLocaleString()}</td>
-            <td class="py-2.5 text-right num font-semibold">${l.lower.base.toLocaleString()}</td>
-            <td class="py-2.5 text-right num">${l.upper.min.toLocaleString()} – ${l.upper.max.toLocaleString()}</td>
-            <td class="py-2.5 text-right num font-semibold">${l.upper.base.toLocaleString()}</td>
-            <td class="py-2.5 text-right num font-bold">${l.cap.toLocaleString()}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function sendSalaryToRetirement() {
-      if (!lastSalarySimResult) calcSalaryPlanner();
-      const { sp, planSim } = lastSalarySimResult;
-      const curLvl = getOcscLevel(sp.levelId);
-
-      state.retirement.age = sp.age;
-      state.retirement.retireAge = sp.retireAge;
-      state.retirement.salary = sp.currentSalary;
-      state.retirement.salaryCap = sp.overflowMode ? curLvl.overflowCap : curLvl.cap;
-      state.retirement.pensionAvgMode = 'manual';
-      state.retirement.manualAvg60Salary = Math.round(planSim.avg60Salary);
-      saveState();
-
-      switchTab('retirement');
-      showToast(`ส่งเงินเดือนเฉลี่ย 60 เดือนสุดท้าย (${formatTHB(planSim.avg60Salary, 0)}) ไปหน้าจำลองบำนาญแล้ว`);
-    }
-
-    // --- SUB-TAB 3: CIVIL SERVANT MASTER PLANNER (5 PILLARS) ---
-    function renderCivilMasterPlanner(res) {
-      const { sp, planSim, baseSim } = res;
-      const estServiceYears = (state.retirement.currentServiceYears || 7) + Math.max(0, sp.retireAge - sp.age) + (state.retirement.bonusServiceYears || 0);
-      const calcPen = (avg60) => Math.min((avg60 * estServiceYears) / 50, avg60 * 0.7);
-      const penPlan = calcPen(planSim.avg60Salary);
-      const penBase = calcPen(baseSim.avg60Salary);
-      const extraLifetime20Y = Math.max(0, (penPlan - penBase) * 12 * 20);
-
-      // Pillar 1: Deadline & Impact
-      const deadlineEl = document.getElementById('pillar1-deadline-box');
-      if (baseSim.firstCapHit) {
-        const recYear = Math.max(sp.nextYearBE, Math.floor(baseSim.firstCapHit.age - sp.age) + sp.nextYearBE - 2);
-        deadlineEl.innerHTML = `<strong>คำแนะนำเวลาทำผลงาน:</strong> หากอยู่ระดับเดิม เงินเดือนจะชนเพดานรอบ <strong>${baseSim.firstCapHit.roundLabel} (อายุ ${baseSim.firstCapHit.age.toFixed(0)} ปี)</strong> แนะนำให้ยื่นผลงานเลื่อนระดับก่อนปี <strong>พ.ศ. ${recYear}</strong> เพื่อไม่ให้เสียโอกาสการโตของฐานเงินเดือนและบำนาญ`;
-      } else {
-        deadlineEl.innerHTML = `<strong>สถานะดีเยี่ยม:</strong> เงินเดือนระดับปัจจุบันยังไม่ชนเพดานก่อนเกษียณ แต่การเลื่อนระดับจะช่วยยกระดับฐานคำนวณและเงินประจำตำแหน่งได้เร็วขึ้น`;
-      }
-
-      document.getElementById('pillar1-compare-cards').innerHTML = `
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2 text-xs">
-          <p class="font-semibold text-slate-600 dark:text-slate-300">กรณีอยู่ระดับเดิมจนเกษียณ</p>
-          <div class="flex justify-between"><span>เงินเดือนสุดท้าย:</span><strong class="num">${formatTHB(baseSim.finalSalary, 0)}</strong></div>
-          <div class="flex justify-between"><span>เฉลี่ย 60 เดือนสุดท้าย:</span><strong class="num">${formatTHB(baseSim.avg60Salary, 0)}</strong></div>
-          <div class="flex justify-between"><span>บำนาญประมาณการ/เดือน:</span><strong class="num text-slate-700 dark:text-slate-200">${formatTHB(penBase, 0)}</strong></div>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2 text-xs">
-          <p class="font-semibold text-emerald-700 dark:text-emerald-300">ตามแผนเลื่อนระดับของคุณ</p>
-          <div class="flex justify-between"><span>เงินเดือนสุดท้าย:</span><strong class="num">${formatTHB(planSim.finalSalary, 0)}</strong></div>
-          <div class="flex justify-between"><span>เฉลี่ย 60 เดือนสุดท้าย:</span><strong class="num">${formatTHB(planSim.avg60Salary, 0)}</strong></div>
-          <div class="flex justify-between"><span>บำนาญประมาณการ/เดือน:</span><strong class="num text-emerald-600 dark:text-emerald-400">${formatTHB(penPlan, 0)}</strong></div>
-          <div class="pt-1.5 border-t border-emerald-500/20 flex justify-between text-emerald-700 dark:text-emerald-300">
-            <span>บำนาญเพิ่มขึ้นตลอด 20 ปีหลังเกษียณ:</span><strong class="num">+${formatTHB(extraLifetime20Y, 0)}</strong>
-          </div>
-        </div>
-      `;
-
-      // Pillar 2: Tax Optimizer
-      calcTaxOptimizer();
-
-      // Pillar 3: 3-Bucket Allocation
-      const emer6m = sp.currentSalary * 6;
-      const portVal = calcPortfolio().totalValue;
-      document.getElementById('pillar3-buckets').innerHTML = `
-        <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 space-y-1.5">
-          <p class="text-xs font-bold text-sky-600 dark:text-sky-400">ถังที่ 1: เงินสดฉุกเฉิน & สหกรณ์ออมทรัพย์</p>
-          <p class="text-lg font-bold num">${formatTHB(emer6m, 0)}</p>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300">สำรองฉุกเฉิน 6 เดือนของเงินเดือน เพื่อสภาพคล่องและรับปันผลมั่นคงโดยไม่ต้องกู้สหกรณ์</p>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
-          <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">ถังที่ 2: พอร์ต กบข. (โตระยะยาว)</p>
-          <p class="text-lg font-bold num">${formatTHB(portVal, 0)}</p>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300">อายุ ${sp.age} ปี แนะนำเน้นแผนหุ้นต่างประเทศ/เชิงรุกเพื่อเร่งดอกเบี้ยทบต้น และทยอยลดเสี่ยงหลังอายุ 55</p>
-        </div>
-        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
-          <p class="text-xs font-bold text-amber-600 dark:text-amber-400">ถังที่ 3: พอร์ตลงทุนส่วนตัวนอก กบข.</p>
-          <p class="text-lg font-bold num">เป้าหมาย ≥ 10% รายได้</p>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300">ลงทุน ETF / หุ้นปันผล / สินทรัพย์โลก สร้างกระแสเงินสดเสริมบำนาญและป้องกันเงินเฟ้อ</p>
-        </div>
-      `;
-
-      // Pillar 4: Welfare & Benefits Timeline
-      const deathBenefit30x = penPlan * 30;
-      document.getElementById('pillar4-timeline').innerHTML = [
-        { stage: 'อายุ 25–35 ปี', title: 'ช่วงสร้างฐาน & เร่งออม', desc: 'ตั้งออมเพิ่ม กบข. 10–15% เลือกแผนเชิงรุก/หุ้นโลก และสร้างเงินสำรอง 6 เดือน' },
-        { stage: 'อายุ 35–45 ปี', title: 'เร่งสปีด & เลื่อนระดับ', desc: 'ทำผลงานเลื่อนระดับก่อนเงินเดือนตัน ใช้สิทธิลดหย่อนภาษี กบข./RMF/ThaiESG เต็มที่' },
-        { stage: 'อายุ 45–55 ปี', title: 'เคลียร์หนี้ & พีคเงินเดือน', desc: 'ปิดหนี้บ้าน/รถ/สหกรณ์ให้จบก่อนอายุ 55 เพื่อให้บำนาญและบำเหน็จดำรงชีพเป็นเงินใช้จริง' },
-        { stage: 'อายุ 55–60 → 70 ปี', title: 'ล็อก 60 เดือน & สิทธิบำนาญ', desc: `รับบำเหน็จดำรงชีพ 3 ช่วง (60/65/70) และมีบำเหน็จตกทอด 30 เท่า (~${formatTHB(deathBenefit30x, 0)})` },
-      ]
-        .map(
-          (item) => `
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-1">
-          <span class="text-[11px] font-bold text-violet-600 dark:text-violet-400">${item.stage}</span>
-          <p class="text-xs font-semibold">${item.title}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${item.desc}</p>
-        </div>
-      `
-        )
-        .join('');
-
-      // Pillar 5: DSR & Checklist
-      calcDsrGuardrail();
-      renderCivilChecklist();
-    }
-
-    function calcThaiTax(netIncome) {
-      if (netIncome <= 150000) return { tax: 0, bracket: 0 };
-      const brackets = [
-        [150000, 0],
-        [300000, 0.05],
-        [500000, 0.10],
-        [750000, 0.15],
-        [1000000, 0.20],
-        [2000000, 0.25],
-        [5000000, 0.30],
-        [Infinity, 0.35],
-      ];
-      let tax = 0;
-      let prev = 0;
-      let topBracket = 0;
-      for (const [limit, rate] of brackets) {
-        if (netIncome > prev) {
-          const taxable = Math.min(netIncome, limit) - prev;
-          tax += taxable * rate;
-          topBracket = rate * 100;
-          prev = limit;
-        } else break;
-      }
-      return { tax, bracket: topBracket };
-    }
-
-    function calcTaxOptimizer() {
-      const sp = state.salaryPlan;
-      sp.taxPosAllowance = Math.max(0, safeFloat('tax-pos-allow', 0));
-      sp.taxGpfRate = Math.max(3, Math.min(30, safeFloat('tax-gpf-rate', 15)));
-      sp.taxRmf = Math.max(0, safeFloat('tax-rmf', 0));
-      sp.taxThaiEsg = Math.max(0, safeFloat('tax-thaiesg', 0));
-      sp.taxOther = Math.max(0, safeFloat('tax-other', 0));
-      saveState();
-
-      const annualIncome = (sp.currentSalary + sp.taxPosAllowance) * 12;
-      const gpfAnnual = sp.currentSalary * 12 * (sp.taxGpfRate / 100);
-      const retirementCap500k = Math.min(500000, gpfAnnual + sp.taxRmf);
-      const thaiEsgAllowed = Math.min(300000, annualIncome * 0.3, sp.taxThaiEsg);
-
-      const baseDeductions = 100000 + 60000 + sp.taxOther + thaiEsgAllowed;
-      const netWithGpf = Math.max(0, annualIncome - baseDeductions - retirementCap500k);
-      const netWithoutGpf = Math.max(0, annualIncome - baseDeductions - Math.min(500000, sp.taxRmf));
-
-      const resWith = calcThaiTax(netWithGpf);
-      const resWithout = calcThaiTax(netWithoutGpf);
-      const taxSavedByGpf = Math.max(0, resWithout.tax - resWith.tax);
-
-      document.getElementById('pillar2-tax-results').innerHTML = `
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-          <p class="text-[11px] text-slate-500">รายได้พึงประเมินต่อปี</p>
-          <p class="text-lg font-bold num mt-0.5">${formatTHB(annualIncome, 0)}</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-          <p class="text-[11px] text-slate-500">ฐานภาษีสูงสุดของคุณ</p>
-          <p class="text-lg font-bold num mt-0.5 text-sky-500">${resWith.bracket}%</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-          <p class="text-[11px] text-slate-500">ภาษีที่ต้องจ่ายประมาณ</p>
-          <p class="text-lg font-bold num mt-0.5">${formatTHB(resWith.tax, 0)}</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-          <p class="text-[11px] text-emerald-700 dark:text-emerald-300">ประหยัดภาษีจาก กบข. (${sp.taxGpfRate}%)</p>
-          <p class="text-lg font-bold num mt-0.5 text-emerald-600 dark:text-emerald-400">+${formatTHB(taxSavedByGpf, 0)} / ปี</p>
-        </div>
-      `;
-    }
-
-    function calcDsrGuardrail() {
-      const sp = state.salaryPlan;
-      sp.monthlyDebt = Math.max(0, safeFloat('dsr-monthly-debt', 0));
-      saveState();
-
-      const monthlyIncome = sp.currentSalary + (sp.taxPosAllowance || 0);
-      const dsr = monthlyIncome > 0 ? (sp.monthlyDebt / monthlyIncome) * 100 : 0;
-
-      let statusLabel = 'ปลอดภัย (สุขภาพหนี้ดี)';
-      let barCls = 'bg-emerald-500';
-      let txtCls = 'text-emerald-600 dark:text-emerald-400';
-      if (dsr >= 45) {
-        statusLabel = 'เสี่ยงสูง — ควรเร่งลดหนี้ด่วน';
-        barCls = 'bg-rose-500';
-        txtCls = 'text-rose-500';
-      } else if (dsr >= 35) {
-        statusLabel = 'เฝ้าระวัง — ไม่ควรกู้เพิ่ม';
-        barCls = 'bg-amber-500';
-        txtCls = 'text-amber-500';
-      }
-
-      document.getElementById('dsr-result-box').innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs text-slate-500">สัดส่วนภาระหนี้ต่อรายได้ (DSR)</span>
-          <span class="text-xl font-bold num ${txtCls}">${dsr.toFixed(1)}%</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-          <div class="h-full ${barCls} rounded-full transition-all duration-300" style="width:${Math.min(100, dsr).toFixed(1)}%"></div>
-        </div>
-        <p class="text-xs font-semibold ${txtCls}">${statusLabel}</p>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">เป้าหมายสำคัญ: ปิดหนี้ทั้งหมดให้ได้ก่อนอายุ 55 ปี เพื่อไม่ให้บำเหน็จดำรงชีพและบำนาญถูกหักใช้หนี้หลังเกษียณ</p>
-      `;
-    }
-
-    function renderCivilChecklist() {
-      const checks = state.civilChecklist || {};
-      const doneCount = CIVIL_CHECKLIST_ITEMS.filter((i) => checks[i.id]).length;
-      const pct = (doneCount / CIVIL_CHECKLIST_ITEMS.length) * 100;
-
-      document.getElementById('checklist-progress-badge').textContent = `${doneCount}/${CIVIL_CHECKLIST_ITEMS.length}`;
-      document.getElementById('checklist-progress-bar').style.width = pct.toFixed(0) + '%';
-
-      document.getElementById('civil-checklist-items').innerHTML = CIVIL_CHECKLIST_ITEMS.map((item) => {
-        const checked = !!checks[item.id];
-        return `
-          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${
-            checked
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-slate-700 dark:text-slate-200'
-              : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 hover:border-emerald-500/40'
-          }">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 shrink-0" />
-            <span class="text-xs leading-relaxed ${checked ? 'line-through opacity-75' : ''}">${item.title}</span>
-          </label>
-        `;
-      }).join('');
-    }
-
-    function toggleChecklistItem(id) {
-      if (!state.civilChecklist) state.civilChecklist = {};
-      state.civilChecklist[id] = !state.civilChecklist[id];
-      saveState();
-      renderCivilChecklist();
-    }
-
-    // =========================================================================
-    // 8. TAB 5: RETIREMENT & THAI CIVIL SERVANT PENSION SIMULATOR
-    // =========================================================================
-    function initRetirementUI() {
-      const r = state.retirement;
-      document.getElementById('ret-age').value = r.age;
-      document.getElementById('ret-target-age').value = r.retireAge;
-      document.getElementById('ret-service-now').value = r.currentServiceYears;
-      document.getElementById('ret-service-bonus').value = r.bonusServiceYears;
-      document.getElementById('ret-current-port').value = Math.round(r.currentPort);
-      document.getElementById('ret-salary').value = r.salary;
-      document.getElementById('ret-salary-growth').value = r.salaryGrowth;
-      document.getElementById('ret-salary-cap').value = r.salaryCap;
-      document.getElementById('ret-member-rate').value = r.memberRate;
-      document.getElementById('ret-gov-rate').value = r.govRate;
-      document.getElementById('ret-return').value = r.expectedReturn;
-      document.getElementById('ret-withdraw-rate').value = r.withdrawalRate;
-      document.getElementById('ret-manual-avg60').value = r.manualAvg60Salary;
-
-      updatePensionModeButtons();
-      calcRetirement();
-    }
-
-    function pullLivePortToRetirement() {
-      const val = Math.round(calcPortfolio().totalValue);
-      document.getElementById('ret-current-port').value = val;
-      calcRetirement();
-      showToast('ดึงมูลค่าพอร์ตปัจจุบันจากหน้าภาพรวมแล้ว');
-    }
-
-    function setSalaryCapPreset(capVal) {
-      document.getElementById('ret-salary-cap').value = capVal;
-      calcRetirement();
-    }
-
-    function setPensionAvgMode(mode) {
-      state.retirement.pensionAvgMode = mode;
-      updatePensionModeButtons();
-      calcRetirement();
-    }
-
-    function updatePensionModeButtons() {
-      const isAuto = state.retirement.pensionAvgMode !== 'manual';
-      document.getElementById('pen-mode-auto').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        isAuto ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold' : 'text-slate-500 dark:text-slate-400'
-      }`;
-      document.getElementById('pen-mode-manual').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-        !isAuto ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold' : 'text-slate-500 dark:text-slate-400'
-      }`;
-      document.getElementById('pen-manual-input-wrap').classList.toggle('hidden', isAuto);
-    }
-
-    function updateCapPresetButtons(activeCap) {
-      document.querySelectorAll('.cap-preset-btn').forEach((btn) => {
-        const val = Number(btn.dataset.cap);
-        const active = val === activeCap;
-        btn.className = `cap-preset-btn px-2.5 py-1 rounded-lg border transition num ${
-          active
-            ? 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-semibold'
-            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50'
-        }`;
-      });
-    }
-
-    function safeFloat(id, fallback) {
-      const raw = document.getElementById(id)?.value;
-      if (raw === '' || raw === null || raw === undefined) return fallback;
-      const n = parseFloat(raw);
-      return Number.isFinite(n) ? n : fallback;
-    }
-
-    function calcRetirement() {
-      const r = state.retirement;
-
-      // Read all inputs safely without NaN
-      r.age = Math.max(18, Math.min(70, Math.round(safeFloat('ret-age', 30))));
-      r.retireAge = Math.max(r.age, Math.min(75, Math.round(safeFloat('ret-target-age', 60))));
-      r.currentServiceYears = Math.max(0, safeFloat('ret-service-now', 0));
-      r.bonusServiceYears = Math.max(0, safeFloat('ret-service-bonus', 0));
-      r.currentPort = Math.max(0, safeFloat('ret-current-port', 0));
-      r.salary = Math.max(0, safeFloat('ret-salary', 0));
-      r.salaryGrowth = Math.max(0, Math.min(25, safeFloat('ret-salary-growth', 0)));
-      r.salaryCap = Math.max(0, safeFloat('ret-salary-cap', 0));
-      r.memberRate = Math.max(3, Math.min(30, safeFloat('ret-member-rate', 15)));
-      r.govRate = Math.max(3, Math.min(5, safeFloat('ret-gov-rate', 5)));
-      r.expectedReturn = Math.max(0, Math.min(20, safeFloat('ret-return', 7)));
-      r.withdrawalRate = Math.max(1, Math.min(15, safeFloat('ret-withdraw-rate', 4)));
-      r.manualAvg60Salary = Math.max(0, safeFloat('ret-manual-avg60', r.salary));
-
-      // Update slider value labels & cap preset buttons
-      document.getElementById('ret-member-lbl').textContent = r.memberRate;
-      document.getElementById('ret-gov-lbl').textContent = r.govRate;
-      document.getElementById('ret-return-lbl').textContent = r.expectedReturn.toFixed(1);
-      document.getElementById('ret-withdraw-lbl').textContent = r.withdrawalRate.toFixed(1);
-      updateCapPresetButtons(r.salaryCap);
-
-      saveState();
-
-      // Core timeline metrics
-      const yearsToRetire = Math.max(0, r.retireAge - r.age);
-      const totalServiceYears = r.currentServiceYears + yearsToRetire + r.bonusServiceYears;
-
-      document.getElementById('ret-service-total-badge').innerHTML = `
-        <i data-lucide="award" class="w-3.5 h-3.5"></i>
-        <span>อายุราชการรวม ณ วันเกษียณ: ${totalServiceYears.toFixed(1)} ปี</span>
-      `;
-
-      // =====================================================================
-      // PART A: MONTH-BY-MONTH GPF COMPOUNDING & SALARY TRAJECTORY
-      // =====================================================================
-      const applyCap = (s) => (r.salaryCap > 0 ? Math.min(s, r.salaryCap) : s);
-      const startSalary = applyCap(r.salary);
-
-      let balance = r.currentPort;
-      let totalPrincipal = r.currentPort;
-      let curYearSalary = startSalary;
-      const contribRateTotal = (r.memberRate + r.govRate) / 100;
-      const monthlyRate = Math.pow(1 + r.expectedReturn / 100, 1 / 12) - 1;
-
-      const labels = [];
-      const principalSeries = [];
-      const gainSeries = [];
-      const monthlySalaries = [];
-
-      for (let y = 1; y <= yearsToRetire; y++) {
-        const salThisYear = applyCap(curYearSalary);
-        for (let m = 1; m <= 12; m++) {
-          monthlySalaries.push(salThisYear);
-          const monthlyContrib = salThisYear * contribRateTotal;
-          totalPrincipal += monthlyContrib;
-          balance = (balance + monthlyContrib) * (1 + monthlyRate);
-        }
-        labels.push(`อายุ ${r.age + y}`);
-        principalSeries.push(Math.round(totalPrincipal));
-        gainSeries.push(Math.max(0, Math.round(balance - totalPrincipal)));
-
-        curYearSalary = applyCap(curYearSalary * (1 + r.salaryGrowth / 100));
-      }
-
-      if (yearsToRetire === 0) {
-        labels.push(`อายุ ${r.age}`);
-        principalSeries.push(Math.round(totalPrincipal));
-        gainSeries.push(0);
-      }
-
-      const lastMonthSalary = monthlySalaries.length > 0 ? monthlySalaries[monthlySalaries.length - 1] : startSalary;
-
-      // Calculate exact average of last 60 months (pad with current salary if < 5 years remaining)
-      let avg60Auto = startSalary;
-      if (monthlySalaries.length >= 60) {
-        const last60 = monthlySalaries.slice(-60);
-        avg60Auto = last60.reduce((acc, v) => acc + v, 0) / 60;
-      } else {
-        const padCount = 60 - monthlySalaries.length;
-        const sumMonths = monthlySalaries.reduce((acc, v) => acc + v, 0) + padCount * startSalary;
-        avg60Auto = sumMonths / 60;
-      }
-
-      const totalGains = Math.max(0, balance - totalPrincipal);
-      const gpfMonthlyWithdrawal = (balance * (r.withdrawalRate / 100)) / 12;
-
-      // Update Part A UI
-      document.getElementById('ret-out-age').textContent = r.retireAge;
-      document.getElementById('ret-out-years').textContent = yearsToRetire;
-      document.getElementById('ret-out-total').textContent = formatTHB(balance, 0);
-      document.getElementById('ret-out-principal').textContent = formatTHB(totalPrincipal, 0);
-      document.getElementById('ret-out-gain').textContent = formatTHB(totalGains, 0);
-      document.getElementById('ret-out-withdraw-desc').textContent = `ตามอัตราถอน ${r.withdrawalRate.toFixed(1)}% ต่อปี`;
-      document.getElementById('ret-out-monthly').textContent = formatTHB(gpfMonthlyWithdrawal, 0) + ' / เดือน';
-
-      // =====================================================================
-      // PART B: THAI CIVIL SERVANT PENSION (พ.ร.บ. กบข. มาตรา 63)
-      // =====================================================================
-      const avg60Salary = r.pensionAvgMode === 'manual' ? r.manualAvg60Salary : avg60Auto;
-      const isEligible = r.retireAge >= 60 ? totalServiceYears >= 10 : totalServiceYears >= 25;
-
-      const rawPension = (avg60Salary * totalServiceYears) / 50;
-      const maxPensionCap = avg60Salary * 0.70;
-      const isHittingCap = totalServiceYears >= 35 && rawPension >= maxPensionCap && avg60Salary > 0;
-      const monthlyPension = isEligible ? Math.min(rawPension, maxPensionCap) : 0;
-      const pensionPctOfAvg60 = avg60Salary > 0 ? (monthlyPension / avg60Salary) * 100 : 0;
-
-      // บำเหน็จดำรงชีพ (สูงสุด 15 เท่าของบำนาญ แต่ไม่เกิน 500,000 บาท แบ่งขอรับ 3 ช่วงอายุ)
-      const maxLivingAllowance = isEligible ? Math.min(monthlyPension * 15, 500000) : 0;
-      const tier1Living = Math.min(maxLivingAllowance, 200000); // อายุ < 65 ปี
-      const tier2Living = Math.min(maxLivingAllowance, 400000); // อายุ 65–69 ปี
-      const tier3Living = maxLivingAllowance; // อายุ 70 ปีขึ้นไป
-
-      // Eligibility & Cap Badges
-      const badgesEl = document.getElementById('pension-status-badges');
-      let badgesHTML = '';
-      if (isEligible) {
-        badgesHTML += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>มีสิทธิ์รับบำนาญรายเดือน</span>`;
-        if (isHittingCap) {
-          badgesHTML += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-semibold"><i data-lucide="crown" class="w-3.5 h-3.5"></i>ครบเพดานสูงสุด 70% (≥ 35 ปี)</span>`;
-        }
-      } else {
-        badgesHTML += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-semibold"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i>ยังไม่ครบเกณฑ์รับบำนาญ</span>`;
-      }
-      badgesEl.innerHTML = badgesHTML;
-
-      // Ineligible Warning Box
-      const warnBox = document.getElementById('pension-ineligible-alert');
-      if (!isEligible) {
-        const reqYears = r.retireAge >= 60 ? 10 : 25;
-        const gratuityEst = lastMonthSalary * totalServiceYears;
-        warnBox.classList.remove('hidden');
-        document.getElementById('pension-ineligible-text').innerHTML = `
-          <strong>อายุราชการยังไม่ครบเกณฑ์รับบำนาญ จะได้รับเป็นบำเหน็จแทน</strong> —
-          กรณีออกเมื่ออายุ ${r.retireAge} ปี ต้องมีอายุราชการรวมอย่างน้อย ${reqYears} ปี (ปัจจุบันคำนวณได้ ${totalServiceYears.toFixed(1)} ปี)
-          หากรับเป็นบำเหน็จเงินก้อนครั้งเดียวจะประมาณ <strong class="num">${formatTHB(gratuityEst, 0)}</strong> (เงินเดือนเดือนสุดท้าย × อายุราชการ)
-        `;
-      } else {
-        warnBox.classList.add('hidden');
-      }
-
-      // Update Part B KPIs
-      document.getElementById('pen-out-monthly').textContent = formatTHB(monthlyPension, 0) + ' / เดือน';
-      document.getElementById('pen-out-pct-desc').textContent = isEligible
-        ? `คิดเป็น ${pensionPctOfAvg60.toFixed(1)}% ของเฉลี่ย 60 เดือนสุดท้าย ${isHittingCap ? '(ติดเพดาน 70%)' : ''}`
-        : 'ยังไม่เข้าเกณฑ์รับบำนาญรายเดือน';
-      document.getElementById('pen-out-avg60').textContent = formatTHB(avg60Salary, 0);
-      document.getElementById('pen-out-last-salary').textContent = formatTHB(lastMonthSalary, 0);
-      document.getElementById('pen-out-living-max').textContent = formatTHB(maxLivingAllowance, 0);
-
-      document.getElementById('pen-out-living-tiers').innerHTML = `
-        <div class="flex justify-between"><span>• อายุ &lt; 65 ปี (งวดแรก):</span><span class="font-medium">${formatTHB(tier1Living, 0)}</span></div>
-        <div class="flex justify-between"><span>• อายุ 65–69 ปี (รวมไม่เกิน):</span><span class="font-medium">${formatTHB(tier2Living, 0)}</span></div>
-        <div class="flex justify-between"><span>• อายุ 70+ ปี (รวมไม่เกิน):</span><span class="font-medium">${formatTHB(tier3Living, 0)}</span></div>
-      `;
-
-      // Transparent Formula Box
-      document.getElementById('pen-formula-box').innerHTML = `
-        บำนาญคำนวณดิบ = (${formatTHB(avg60Salary, 0)} × ${totalServiceYears.toFixed(1)} ปี) ÷ 50 = <strong>${formatTHB(rawPension, 0)}</strong> / เดือน<br/>
-        เพดานสูงสุด 70% = ${formatTHB(avg60Salary, 0)} × 70% = <strong>${formatTHB(maxPensionCap, 0)}</strong> / เดือน<br/>
-        บำนาญที่ได้รับจริง = ${
-          isEligible
-            ? `min(${formatTHB(rawPension, 0)}, ${formatTHB(maxPensionCap, 0)}) = <strong class="text-sky-600 dark:text-sky-400">${formatTHB(monthlyPension, 0)} / เดือน</strong>`
-            : `<strong class="text-rose-500">฿0 / เดือน (อายุราชการไม่ครบเกณฑ์)</strong>`
-        }
-      `;
-
-      // =====================================================================
-      // PART C: COMBINED TOTAL RETIREMENT PICTURE
-      // =====================================================================
-      const totalMonthlyIncome = monthlyPension + gpfMonthlyWithdrawal;
-      const replacementRatio = lastMonthSalary > 0 ? (totalMonthlyIncome / lastMonthSalary) * 100 : 0;
-      const lumpSumAtRetirement = balance + tier1Living;
-
-      document.getElementById('comb-monthly-total').textContent = formatTHB(totalMonthlyIncome, 0);
-      document.getElementById('comb-monthly-split').textContent = `บำนาญ ${formatTHB(monthlyPension, 0)} + ถอน กบข. ${formatTHB(gpfMonthlyWithdrawal, 0)}`;
-      document.getElementById('comb-replace-ratio').textContent = `${replacementRatio.toFixed(1)}%`;
-
-      const repBadge = document.getElementById('comb-replace-badge');
-      if (replacementRatio >= 85) {
-        repBadge.textContent = 'ดีเยี่ยม / เกษียณสุขสบาย';
-        repBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-300';
-      } else if (replacementRatio >= 70) {
-        repBadge.textContent = 'ผ่านเกณฑ์ / เพียงพอ';
-        repBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/25 text-teal-200';
-      } else if (replacementRatio >= 50) {
-        repBadge.textContent = 'ปานกลาง / แนะนำออมเพิ่ม';
-        repBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/25 text-amber-200';
-      } else {
-        repBadge.textContent = 'ต่ำกว่าเกณฑ์แนะนำ (70%)';
-        repBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/25 text-rose-200';
-      }
-
-      document.getElementById('comb-lumpsum-total').textContent = formatTHB(lumpSumAtRetirement, 0);
-      document.getElementById('comb-lumpsum-split').textContent = `พอร์ต กบข. ${formatTHB(balance, 0)} + บำเหน็จดำรงชีพงวดแรก ${formatTHB(tier1Living, 0)}`;
-
-      // Render Both Retirement Charts
-      renderRetirementGrowthChart(labels, principalSeries, gainSeries);
-      renderIncomeCompareChart(lastMonthSalary, monthlyPension, gpfMonthlyWithdrawal);
-      lucide.createIcons();
-    }
-
-    function renderRetirementGrowthChart(labels, pSeries, gSeries) {
-      const ctx = document.getElementById('retirementChart');
-      if (!ctx) return;
-      if (retireChartInst) retireChartInst.destroy();
-
-      const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
-      const textColor = isDark ? '#94a3b8' : '#64748b';
-
-      retireChartInst = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            { label: 'เงินต้น + นำส่งสะสม', data: pSeries, backgroundColor: '#64748b', borderRadius: 3 },
-            { label: 'ผลตอบแทนทบต้น', data: gSeries, backgroundColor: '#10b981', borderRadius: 3 },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
-            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)}` } },
-          },
-          scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { color: textColor, maxTicksLimit: 8, font: { family: 'Prompt', size: 11 } } },
-            y: {
-              stacked: true,
-              grid: { color: gridColor },
-              ticks: {
-                color: textColor,
-                font: { family: 'Inter', size: 11 },
-                callback: (v) => (v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (v / 1000).toFixed(0) + 'k'),
-              },
-            },
-          },
-        },
-      });
-    }
-
-    function renderIncomeCompareChart(lastSalary, pensionMonthly, gpfMonthly) {
-      const ctx = document.getElementById('incomeCompareChart');
-      if (!ctx) return;
-      if (incomeCompareChartInst) incomeCompareChartInst.destroy();
-
-      const isDark = state.theme === 'dark';
-      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(148, 163, 184, 0.25)';
-      const textColor = isDark ? '#94a3b8' : '#64748b';
-
-      incomeCompareChartInst = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['เงินเดือนเดือนสุดท้ายก่อนเกษียณ', 'รายได้รวมหลังเกษียณ / เดือน'],
-          datasets: [
-            {
-              label: 'เงินเดือนเดือนสุดท้าย',
-              data: [Math.round(lastSalary), 0],
-              backgroundColor: '#64748b',
-              borderRadius: 8,
-              maxBarThickness: 72,
-            },
-            {
-              label: 'บำนาญรายเดือน (ตลอดชีพ)',
-              data: [0, Math.round(pensionMonthly)],
-              backgroundColor: '#0ea5e9',
-              borderRadius: 8,
-              maxBarThickness: 72,
-            },
-            {
-              label: 'เงินถอนจาก กบข. / เดือน',
-              data: [0, Math.round(gpfMonthly)],
-              backgroundColor: '#10b981',
-              borderRadius: 8,
-              maxBarThickness: 72,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { color: textColor, usePointStyle: true, boxWidth: 8, font: { family: 'Prompt', size: 12 } } },
-            tooltip: {
-              filter: (item) => item.parsed.y > 0,
-              callbacks: { label: (c) => `${c.dataset.label}: ${formatTHB(c.parsed.y, 0)} / เดือน` },
-            },
-          },
-          scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { color: textColor, font: { family: 'Prompt', size: 12, weight: '500' } } },
-            y: {
-              stacked: true,
-              grid: { color: gridColor },
-              ticks: {
-                color: textColor,
-                font: { family: 'Inter', size: 11 },
-                callback: (v) => '฿' + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v),
-              },
-            },
-          },
-        },
-      });
-    }
-
-    // =========================================================================
-    // 9. TAB 5: SETTINGS, EXPORT/IMPORT & RESET
-    // =========================================================================
-    function renderSettingsUI() {
-      document.getElementById('settings-feed-url').value = state.navFeedUrl || './data/nav-latest.json';
-      document.getElementById('settings-auto-fetch').checked = state.autoFetchNav !== false;
-    }
-
-    function saveAndTestFeed() {
-      state.navFeedUrl = document.getElementById('settings-feed-url').value.trim() || './data/nav-latest.json';
-      saveState();
-      fetchNavFromFeed(true);
-    }
-
-    function toggleAutoFetch() {
-      state.autoFetchNav = document.getElementById('settings-auto-fetch').checked;
-      saveState();
-      showToast(state.autoFetchNav ? 'เปิดการดึง NAV อัตโนมัติเมื่อเปิดแอปแล้ว' : 'ปิดการดึง NAV อัตโนมัติแล้ว');
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `gpf-journal-backup-${getTodayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์สำรอง JSON แล้ว');
-    }
-
-    function exportCSV() {
-      const headers = ['Date', 'Type', 'Summary', 'TotalValue', 'Personal', 'Gov', 'Note'];
-      const rows = state.transactions.map((t) => [
-        t.date,
-        t.type,
-        `"${(t.summary || '').replace(/"/g, '""')}"`,
-        t.totalValue || 0,
-        t.personal || 0,
-        t.gov || 0,
-        `"${(t.note || '').replace(/"/g, '""')}"`,
-      ]);
-      const csv = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `gpf-journal-history-${getTodayISO()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์ประวัติ CSV แล้ว');
-    }
-
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-          state = normalizeState(parsed);
-          saveState();
-          applyTheme();
-          renderDemoBanner();
-          updateSyncStatusUI();
-          refreshCurrentView();
-          showToast('นำเข้าข้อมูลสำรองเรียบร้อยแล้ว');
-        } catch {
-          showToast('ไฟล์สำรองไม่ถูกต้อง', 'error');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
-    // =========================================================================
-    // 10. MODALS & TOASTS
-    // =========================================================================
-    function openModal(id) {
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.add('hidden');
-      document.querySelectorAll('.modal-box').forEach((m) => m.classList.add('hidden'));
-    }
-
-    function openConfirm(title, message, onConfirm) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      document.getElementById('confirm-ok-btn').onclick = () => {
-        closeModal();
-        onConfirm();
-      };
-      openModal('modal-confirm');
-    }
-
-    function promptStartFresh() {
-      openConfirm(
-        'เริ่มบันทึกพอร์ตจริงของคุณ',
-        'ระบบจะล้างข้อมูลตัวอย่างทั้งหมด (แต่คงราคา NAV ล่าสุดไว้) เพื่อให้คุณเริ่มกรอกยอดพอร์ต กบข. จริงของคุณ ยืนยันหรือไม่?',
-        () => {
-          state = createEmptyState();
-          saveState();
-          renderDemoBanner();
-          goToJournalMode('sync');
-          showToast('ล้างข้อมูลเรียบร้อย กรอกยอดจากแอป My GPF ได้เลย');
-        }
-      );
-    }
-
-    function promptResetDemo() {
-      openConfirm(
-        'โหลดข้อมูลตัวอย่างอีกครั้ง',
-        'ข้อมูลพอร์ตปัจจุบันทั้งหมดจะถูกแทนที่ด้วยข้อมูลตัวอย่าง ยืนยันหรือไม่?',
-        () => {
-          const curTheme = state.theme;
-          state = createDemoState();
-          state.theme = curTheme;
-          saveState();
-          renderDemoBanner();
-          switchTab('dashboard');
-          if (state.autoFetchNav) fetchNavFromFeed(false);
-          showToast('โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว');
-        }
-      );
-    }
-
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium text-white transition-all duration-300 ${
-        type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
-      }`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-8px)';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
-    }
-
-    // =========================================================================
-    // 11. BOOTSTRAP
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      applyTheme();
-      renderDemoBanner();
-      renderNavigation();
-      updateSyncStatusUI();
-      renderDashboard();
-      if (state.autoFetchNav !== false) {
-        fetchNavFromFeed(false);
-      }
-    });
-  </script>
-</body>
-</html>
