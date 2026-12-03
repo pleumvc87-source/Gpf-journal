@@ -36,5 +36,24 @@
       "gold": 51.8305,
       "shariah": 11.5174
     }
+  },
+  {
+    "navDate": "2026-12-01",
+    "navs": {
+      "growth-20": 30.6382,
+      "target-date": 38.054,
+      "money-market": 21.7157,
+      "bond": 24.5229,
+      "main": 31.919,
+      "vayupak": 12.0933,
+      "global-bond": 27.9231,
+      "equity-plus": 36.1949,
+      "growth-65": 44.2517,
+      "thai-reit": 28.1199,
+      "global-equity": 36.9257,
+      "thai-equity": 29.4553,
+      "gold": 51.5475,
+      "shariah": 11.5746
+    }
   }
 ]
