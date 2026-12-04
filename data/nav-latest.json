@@ -1,32 +1,32 @@
 {
-  "navDate": "2026-12-01",
-  "updatedAt": "2026-12-03T16:43:19.157Z",
+  "navDate": "2026-12-02",
+  "updatedAt": "2026-12-04T05:10:43.996Z",
   "source": "https://www.gpf.or.th/thai2019/About/main.php?page=memberfund&lang=th&menu=statistic",
   "plans": [
     {
       "id": "growth-20",
       "name": "แผนเชิงรุก 20",
-      "nav": 30.6382
+      "nav": 30.7064
     },
     {
       "id": "target-date",
       "name": "แผนเชิงรุก 75",
-      "nav": 38.054
+      "nav": 38.2298
     },
     {
       "id": "money-market",
       "name": "แผนเงินฝากและตราสารหนี้ระยะสั้น",
-      "nav": 21.7157
+      "nav": 21.7167
     },
     {
       "id": "bond",
       "name": "แผนตราสารหนี้",
-      "nav": 24.5229
+      "nav": 24.5135
     },
     {
       "id": "main",
       "name": "แผนลงทุนพื้นฐานทั่วไป",
-      "nav": 31.919
+      "nav": 32.0141
     },
     {
       "id": "vayupak",
@@ -36,42 +36,42 @@
     {
       "id": "global-bond",
       "name": "แผนตราสารหนี้ต่างประเทศ",
-      "nav": 27.9231
+      "nav": 27.915
     },
     {
       "id": "equity-plus",
       "name": "แผนเชิงรุก 35",
-      "nav": 36.1949
+      "nav": 36.2894
     },
     {
       "id": "growth-65",
       "name": "แผนเชิงรุก 65",
-      "nav": 44.2517
+      "nav": 44.4303
     },
     {
       "id": "thai-reit",
       "name": "แผนกองทุนอสังหาริมทรัพย์ไทย",
-      "nav": 28.1199
+      "nav": 28.1102
     },
     {
       "id": "global-equity",
       "name": "แผนหุ้นต่างประเทศ",
-      "nav": 36.9257
+      "nav": 37.1824
     },
     {
       "id": "thai-equity",
       "name": "แผนหุ้นไทย",
-      "nav": 29.4553
+      "nav": 29.1547
     },
     {
       "id": "gold",
       "name": "แผนทองคำ",
-      "nav": 51.5475
+      "nav": 52.606
     },
     {
       "id": "shariah",
       "name": "แผนการลงทุนตามหลักชะรีอะฮ์",
-      "nav": 11.5746
+      "nav": 11.6105
     }
   ]
 }
